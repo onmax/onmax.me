@@ -21,7 +21,7 @@ useHead({
 })
 
 const title = 'Maxi García — Nuxt & Agent Engineer'
-const description = 'Nuxt and agent engineer in Copenhagen. I build product interfaces, AI agents, and the automations that tie them together.'
+const description = 'Nuxt and agent engineer based in Sweden. I build product interfaces, AI agents, and the automations that tie them together.'
 
 useSeoMeta({
   title,

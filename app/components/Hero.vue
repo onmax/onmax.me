@@ -27,7 +27,7 @@
           </UPopover>
         </h1>
         <p class="text-muted">
-          Nuxt &amp; agent engineer in Copenhagen, Denmark
+          Nuxt &amp; agent engineer in Sweden
         </p>
       </div>
     </div>

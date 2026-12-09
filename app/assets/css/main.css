@@ -199,6 +199,23 @@ section[id] {
   color: var(--ui-text-highlighted);
 }
 
+/* An audio clip in a table cell, like the Thai phrases in content/guides, shows only its play button: comark-media's
+   full bar sizes itself to its container, which a table cell doesn't give it */
+.article-body > table .cm-audio {
+  margin: 0;
+}
+
+.article-body > table .cm-bar {
+  container-type: normal;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.article-body > table .cm-bar > :not(.cm-play) {
+  display: none;
+}
+
 /* comark-details draws ::details. Same radius as code blocks; its own rules sit in a layer, so these win */
 .article-body .cdt {
   border-radius: calc(var(--ui-radius) * 3);

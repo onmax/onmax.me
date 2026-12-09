@@ -11,7 +11,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@comark/html": "0.9.2",
+    "@comark/html": "0.10.0",
     "@iconify-json/lucide": "^1.2.149",
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.101",
@@ -26,8 +26,8 @@
     "@vite-hub/email": "^0.3.1",
     "@vite-hub/forms": "^0.3.1",
     "@vite-hub/workspace": "^0.3.1",
-    "comark": "0.9.2",
-    "comark-ui": "0.12.1",
+    "comark": "0.10.0",
+    "comark-ui": "0.15.2",
     "drizzle-orm": "1.0.0-rc.5",
     "lru-cache": "^11.5.3",
     "nuxt": "npm:nuxt-nightly@5.0.0-2611052317-a04317f",

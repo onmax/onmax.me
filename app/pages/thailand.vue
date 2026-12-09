@@ -83,9 +83,6 @@ useHead({
       <h1 class="text-2xl font-semibold tracking-tight text-highlighted text-balance">
         {{ guide.title }}
       </h1>
-      <p class="mt-2 text-[15px] leading-7 text-muted text-pretty">
-        {{ guide.description }}
-      </p>
       <div class="mt-5 flex flex-wrap gap-2">
         <AskAi
           :path="path"

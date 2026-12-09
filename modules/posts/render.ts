@@ -3,11 +3,9 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { renderHtmlFromDocument } from '@comark/html'
-import shiki from '@comark/html/plugins/shiki'
 import { parseMarkdown } from 'comark'
 import comarkUi from 'comark-ui/html'
-import githubDark from 'shiki/themes/github-dark.mjs'
-import githubLight from 'shiki/themes/github-light.mjs'
+import { createLazyHighlighter } from 'comark-ui/shiki'
 
 export interface Post {
   path: string
@@ -22,12 +20,27 @@ export interface Post {
   scripts: string[]
 }
 
+// Shiki loads only the grammars the posts' fences use; a fence in another language stays plain.
+const shiki = createLazyHighlighter({
+  languages: {
+    bash: () => import('shiki/langs/bash.mjs'),
+    css: () => import('shiki/langs/css.mjs'),
+    markdown: () => import('shiki/langs/markdown.mjs'),
+    typescript: () => import('shiki/langs/typescript.mjs')
+  },
+  aliases: { ts: 'typescript', sh: 'bash', md: 'markdown' },
+  themes: {
+    light: () => import('shiki/themes/github-light.mjs'),
+    dark: () => import('shiki/themes/github-dark.mjs')
+  }
+})
+
 // Every comark-ui block, minus the plugins that restyle plain Markdown the posts already have: app/assets/css/main.css
 // styles the article text (typeset), code keeps the site's own Shiki output (code), and @mentions, link favicons and
 // heading anchors stay plain (chips, github references, links).
-const ui = () => comarkUi({ typeset: false, chips: false, code: false, links: false, github: { references: false } })
+const ui = () => comarkUi({ shiki, typeset: false, chips: false, code: false, links: false, github: { references: false } })
 const { components } = ui()
-const plugins = () => [shiki({ themes: { light: githubLight, dark: githubDark } }), ...ui().plugins]
+const plugins = () => ui().plugins
 
 // Comark's runtimes (zoom, carousel, annotate's copy button) come inline as <script> tags, which v-html never runs.
 // They're pulled out here and the page adds them to its head; each one starts once per page and ignores a second run.

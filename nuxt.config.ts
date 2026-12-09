@@ -11,6 +11,11 @@ export default defineNuxtConfig({
     '/': { prerender: true },
     '/ai-workflows': { prerender: true },
     '/posts/**': { prerender: true },
+    // content/guides, in English and Spanish, and their Markdown for the Ask AI menu
+    '/thailand': { prerender: true },
+    '/tailandia': { prerender: true },
+    '/thailand.md': { prerender: true },
+    '/tailandia.md': { prerender: true },
     '/hire': { redirect: { to: '/', status: 301 } }
   },
   compatibilityDate: '2026-10-01',
@@ -49,14 +54,20 @@ export default defineNuxtConfig({
       icons: [
         'lucide:bot',
         'lucide:chart-spline',
+        'lucide:check',
         'lucide:copy',
         'lucide:focus',
         'lucide:hash',
+        'lucide:map-pin',
         'lucide:moon',
         'lucide:orbit',
+        'lucide:sparkles',
         'lucide:sun',
         'simple-icons:betterauth',
+        'simple-icons:claude',
+        'simple-icons:googlegemini',
         'simple-icons:nuxtdotjs',
+        'simple-icons:openai',
         'simple-icons:vite'
       ]
     }

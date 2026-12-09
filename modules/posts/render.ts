@@ -43,13 +43,19 @@ const splitScripts = (html: string) => {
 const date = (value: unknown) =>
   value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'string' ? value : undefined
 
-export async function renderPost(source: string, slug: string): Promise<Post> {
+// `file` names the source in errors, such as content/posts/nimiq-icons.md
+async function render(source: string, file: string) {
   const document = await parseMarkdown(source, { plugins: plugins() })
-  const { title, description, publishedAt, cover } = document.frontmatter as Record<string, unknown>
-  if (typeof title !== 'string') throw new Error(`content/posts/${slug}.md needs a title in its frontmatter.`)
+  const frontmatter = document.frontmatter as Record<string, unknown>
+  const { title } = frontmatter
+  if (typeof title !== 'string') throw new Error(`${file} needs a title in its frontmatter.`)
   const issues = (document.meta as { issues?: string[] }).issues ?? []
-  if (issues.length) throw new Error(`content/posts/${slug}.md:\n${issues.join('\n')}`)
-  const { body, scripts } = splitScripts(await renderHtmlFromDocument(document, { components }))
+  if (issues.length) throw new Error(`${file}:\n${issues.join('\n')}`)
+  return { title, frontmatter, ...splitScripts(await renderHtmlFromDocument(document, { components })) }
+}
+
+export async function renderPost(source: string, slug: string): Promise<Post> {
+  const { title, frontmatter: { description, publishedAt, cover }, body, scripts } = await render(source, `content/posts/${slug}.md`)
   return {
     // Nuxt Content lowercased paths, so old links such as /posts/the-evolution-of-nimiq-ui keep working
     path: `/posts/${slug.toLowerCase()}`,
@@ -80,4 +86,35 @@ export async function renderPosts(dir: string): Promise<Post[]> {
     return { ...post, ogVersion: await ogVersion(root, post) }
   }))
   return posts.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
+}
+
+// A guide is one page in one language, at /<file name>, such as content/guides/thailand.md at /thailand
+export interface Guide {
+  path: string
+  lang: 'en' | 'es'
+  title: string
+  description: string
+  // The source without frontmatter, served at <path>.md for the chat apps the page's Ask AI menu opens
+  markdown: string
+  html: string
+  scripts: string[]
+}
+
+export async function renderGuides(dir: string): Promise<Guide[]> {
+  const files = (await readdir(dir)).filter(file => file.endsWith('.md'))
+  return Promise.all(files.map(async (file) => {
+    const source = await readFile(join(dir, file), 'utf8')
+    const { title, frontmatter, body, scripts } = await render(source, `content/guides/${file}`)
+    const { description, lang } = frontmatter as Partial<Guide>
+    if (!description || !lang) throw new Error(`content/guides/${file} needs a description and lang in its frontmatter.`)
+    return {
+      path: `/${file.slice(0, -3)}`,
+      lang,
+      title,
+      description,
+      markdown: `# ${title}\n\n${source.replace(/^---\n[\s\S]*?\n---\n/, '').trim()}\n`,
+      html: body,
+      scripts
+    }
+  }))
 }

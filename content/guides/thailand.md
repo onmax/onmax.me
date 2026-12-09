@@ -27,8 +27,6 @@ Get travel insurance with medical cover. Private hospitals are very good, and ve
 
 ## What to bring
 
-![Illustration: a packing checklist on a yellow device, with a passport, baht, sandals, sunscreen and an umbrella](/images/thailand/before-you-go.webp)
-
 - Light cotton or linen clothes. Humidity sits around 70–80%.
 - Something that covers shoulders and knees for temples, and shoes that slip off easily. You'll take them off a lot.
 - A small umbrella or rain jacket, sunscreen, a hat and mosquito repellent.
@@ -73,8 +71,6 @@ EU roaming doesn't cover Thailand. Buy an AIS or True SIM at the airport with yo
 
 ## Where to stay for a month
 
-![Illustration: a laptop and a yellow device by a window over the river at dusk, reading work by day, out by night, with Ari, Thong Lo, Silom and Old Town](/images/thailand/work-and-nights.webp)
-
 For a month, look for a condo or serviced apartment instead of a hotel. Airbnb and Agoda both show monthly prices, and a stay of 28 nights or more usually costs a lot less per night. Before you book, check three things: a building with a pool and gym, the distance to a BTS or MRT station, and a recent review that mentions the Wi-Fi.
 
 In Bangkok, what matters most is being near the sky train (BTS) or the metro (MRT). Traffic is bad, and a 1 km walk in the heat feels like 3.
@@ -110,8 +106,6 @@ Keep a 4G SIM with a big data plan as backup. It's cheap, and phone hotspots are
 ::
 
 ## Food and restaurants
-
-![Illustration: a street food cart at night with pad kra pao, som tam, grilled skewers and mango sticky rice, and a 50 ฿ sign](/images/thailand/street-food.webp)
 
 Eat on the street. I call the stalls "the Doraemon restaurant": a cart, plastic stools, and the best food of your trip for 60 ฿. Go where the locals queue and the food is cooked in front of you.
 

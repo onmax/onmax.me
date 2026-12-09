@@ -20,10 +20,10 @@ const languages = [
 const { lang, path, html } = guide.value
 
 const savedPlaces = { en: 'My saved places', es: 'Mis sitios guardados' }
-// Generated in ChatGPT in the style of the site's work illustrations
+// Drawn like the illustrations on /work, from Natural Earth borders
 const mapAlt = {
-  en: 'Illustration: a yellow and black device on a desk showing a map of Thailand, with a toy tuk-tuk, a passport, baht notes and a Thai iced tea',
-  es: 'Ilustración: un dispositivo amarillo y negro en un escritorio con un mapa de Tailandia, un tuk-tuk de juguete, un pasaporte, billetes de baht y un té tailandés helado'
+  en: 'Map of Thailand with a dashed route from Chiang Rai through Chiang Mai, Sukhothai, Ayutthaya, Bangkok and Hua Hin to Koh Samui',
+  es: 'Mapa de Tailandia con una ruta discontinua de Chiang Rai a Koh Samui, pasando por Chiang Mai, Sukhothai, Ayutthaya, Bangkok y Hua Hin'
 }
 
 const title = `${guide.value.title} — Maxi García`
@@ -103,16 +103,15 @@ useHead({
       </div>
     </header>
 
-    <NuxtImg
-      src="/images/thailand/map.webp"
+    <img
+      src="/images/thailand/map.svg"
       :alt="mapAlt[lang]"
-      width="1536"
-      height="1024"
-      sizes="100vw sm:672px"
+      width="1200"
+      height="750"
+      fetchpriority="high"
       class="enter mt-10 w-full rounded-sm ring-1 ring-default"
       style="--i: 2"
-      preload
-    />
+    >
 
     <div
       class="article-body enter mt-10"

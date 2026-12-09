@@ -27,8 +27,6 @@ Hazte un seguro de viaje con cobertura médica. Los hospitales privados son muy 
 
 ## Qué llevar
 
-![Ilustración: una lista de equipaje en un dispositivo amarillo, con un pasaporte, baht, sandalias, crema solar y un paraguas](/images/thailand/before-you-go.webp)
-
 - Ropa ligera de algodón o lino. La humedad ronda el 70–80%.
 - Algo que tape hombros y rodillas para los templos, y calzado fácil de quitar. Te descalzarás mucho.
 - Un paraguas pequeño o un chubasquero, crema solar, gorra y repelente de mosquitos.
@@ -73,8 +71,6 @@ El roaming de la UE no cubre Tailandia. Compra una SIM de AIS o True en el aerop
 
 ## Dónde quedarse un mes
 
-![Ilustración: un portátil y un dispositivo amarillo junto a una ventana sobre el río al atardecer, con work by day, out by night, Ari, Thong Lo, Silom y Old Town](/images/thailand/work-and-nights.webp)
-
 Para un mes, busca un condo o un apartamento con servicios en vez de un hotel. Airbnb y Agoda muestran precios mensuales, y a partir de 28 noches la noche suele salir bastante más barata. Antes de reservar, mira tres cosas: que el edificio tenga piscina y gimnasio, la distancia a una estación de BTS o MRT, y una reseña reciente que hable del wifi.
 
 En Bangkok lo que más importa es estar cerca del tren elevado (BTS) o del metro (MRT). El tráfico es malo, y un kilómetro andando con este calor parecen tres.
@@ -110,8 +106,6 @@ Ten una SIM 4G con muchos datos de reserva. Es barata, y compartir datos desde e
 ::
 
 ## Comida y restaurantes
-
-![Ilustración: un carrito de comida callejera de noche con pad kra pao, som tam, brochetas a la brasa y mango sticky rice, y un cartel de 50 ฿](/images/thailand/street-food.webp)
 
 Come en la calle. Yo llamo a los puestos "el restaurante de Doraemon": un carrito, taburetes de plástico y la mejor comida del viaje por 60 ฿. Ve donde hace cola la gente de allí y donde cocinan delante de ti.
 

@@ -132,27 +132,27 @@ export const projectGroups = [
     ]
   },
   {
-    title: 'Apps for ChatGPT',
-    icon: 'i-simple-icons-openai',
+    title: 'MCP apps',
+    icon: 'i-lucide-blocks',
     projects: [
       {
         title: 'Lesson Video',
-        description: 'Turn a question, link or PDF into a short video lesson with a check question.',
+        description: 'Turn notes into video lessons.',
         href: 'https://lessons.onmax.me/'
       },
       {
         title: 'Card Mailer',
-        description: 'Preview a photo postcard and mail it to US addresses.',
+        description: 'Mail photo postcards to US addresses.',
         href: 'https://cards.onmax.me/'
       },
       {
         title: 'Inkbind',
-        description: 'Turn a story or family recipes into a printed book.',
+        description: 'Print a story or recipe book.',
         href: 'https://inkbind.onmax.me/'
       },
       {
         title: 'Remite',
-        description: 'Prepare a burofax between two addresses in Spain and review the PDF before paying.',
+        description: 'Send a burofax within Spain.',
         href: 'https://burofax.onmax.me/es/'
       }
     ]

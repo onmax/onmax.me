@@ -8,6 +8,14 @@ export const featuredProjects = [
     icon: 'i-lucide-chart-spline'
   },
   {
+    title: 'Handfast Studio',
+    description: 'Personalized software and AI workshops',
+    href: 'https://handfaststudio.com/',
+    detail: 'Founder',
+    logo: '/logos/handfast-studio.svg',
+    icon: 'i-lucide-sparkles'
+  },
+  {
     title: 'Nuxt ecosystem',
     description: 'Core, UI, Content, and modules',
     href: 'https://nuxters.nuxt.com/onmax',

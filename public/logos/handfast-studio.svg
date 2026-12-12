@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" role="img" aria-labelledby="t">
+  <title id="t">Handfast Studio</title>
+  <style>.i{fill:#0a0a0b}.a{fill:#1f4fe0}@media (prefers-color-scheme:dark){.i{fill:#f4f4f3}.a{fill:#4f7bff}}</style>
+  <rect class="i" x="5" y="3" width="4.2" height="18" rx="1"/>
+  <rect class="i" x="14.8" y="3" width="4.2" height="18" rx="1"/>
+  <g class="a">
+    <rect x="1" y="10.8" width="2.8" height="2.4" rx=".6"/>
+    <rect x="10.4" y="10.8" width="3.2" height="2.4" rx=".6"/>
+    <rect x="20.2" y="10.8" width="2.8" height="2.4" rx=".6"/>
+  </g>
+</svg>

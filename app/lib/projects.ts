@@ -138,5 +138,31 @@ export const projectGroups = [
         href: 'https://github.com/onmax/nimiq-mcp'
       }
     ]
+  },
+  {
+    title: 'MCP apps',
+    icon: 'i-lucide-blocks',
+    projects: [
+      {
+        title: 'Lesson Video',
+        description: 'Turn notes into video lessons.',
+        href: 'https://lessons.onmax.me/'
+      },
+      {
+        title: 'Card Mailer',
+        description: 'Mail photo postcards to US addresses.',
+        href: 'https://cards.onmax.me/'
+      },
+      {
+        title: 'Inkbind',
+        description: 'Print a story or recipe book.',
+        href: 'https://inkbind.onmax.me/'
+      },
+      {
+        title: 'Remite',
+        description: 'Send a burofax within Spain.',
+        href: 'https://burofax.onmax.me/es/'
+      }
+    ]
   }
 ] as const

@@ -60,7 +60,7 @@ const packages = computed(() => Object.entries(project.value?.packages ?? {})
   .sort((a, b) => Number(b.name === project.value?.main) - Number(a.name === project.value?.main) || b.current - a.current))
 
 function percent({ prior, change }: ReturnType<typeof compare>) {
-  return prior ? ` (${signed(Math.round(change / prior * 100))}%)` : ''
+  return `${signed(Math.round(change / prior * 100))}%`
 }
 </script>
 
@@ -112,8 +112,8 @@ function percent({ prior, change }: ReturnType<typeof compare>) {
       >Handfast Studio</a> has no public repositories of its own yet.
     </p>
     <template v-else>
-      <p class="mt-4 text-[15px] leading-7 text-muted">
-        {{ period.current }} <span class="inline-block">compared with {{ period.previous }}</span>
+      <p class="mt-4 text-sm leading-7 text-muted sm:text-[15px]">
+        {{ period.previous }} → <span class="inline-block text-highlighted">{{ period.current }}</span>
       </p>
       <div
         role="group"
@@ -155,21 +155,12 @@ function percent({ prior, change }: ReturnType<typeof compare>) {
           <strong class="inline-block font-medium text-highlighted sm:min-w-17 sm:text-base">{{ number(line.data.current) }}</strong>
         </span>
       </div>
-      <div class="grid text-xs text-muted sm:grid-cols-[1fr_176px] sm:gap-4 sm:pl-[161px]">
-        <span class="flex justify-between">
-          <span
-            v-for="date in period.ticks"
-            :key="date"
-          >{{ date }}</span>
-        </span>
-        <span class="hidden text-right sm:block">Prior 28 days → Last 28 days</span>
+      <div class="flex justify-between text-xs text-muted sm:mr-[192px] sm:ml-[161px]">
+        <span
+          v-for="date in period.ticks"
+          :key="date"
+        >{{ date }}</span>
       </div>
-      <p class="mt-5 text-[13px] leading-6 text-muted">
-        <template v-if="metrics.count">
-          {{ metrics.count }} npm {{ metrics.count === 1 ? 'package' : 'packages' }}{{ percent(metrics.downloads) }} ·
-        </template>
-        {{ project ? '1 repository' : `${repoCount} public repositories` }} <span class="block sm:inline"><span class="hidden sm:inline">· </span>{{ number(metrics.total) }} stars to date</span>
-      </p>
       <div class="mt-5 text-[15px] leading-7 text-muted">
         <p v-if="project">
           <a
@@ -183,49 +174,57 @@ function percent({ prior, change }: ReturnType<typeof compare>) {
               class="link wrap-anywhere"
             >{{ project.main }}</a>
           </template>
-          <template v-else>
-            · No linked npm package
-          </template>
         </p>
         <p v-else-if="mode === 'all'">
-          One install can download several packages from the same project, including plugins and dependencies.
+          One install can download multiple packages.
+        </p>
+        <p v-else-if="growth.existing.length > 1">
+          <strong class="font-medium text-highlighted">{{ growth.grew }} of {{ growth.existing.length }} existing packages grew.</strong>
+          Combined downloads {{ percent(growth.downloads) }}.
+        </p>
+        <p v-else-if="growth.existing[0]">
+          {{ growth.existing[0].name }} downloads {{ percent(growth.downloads) }}.
         </p>
         <p v-else>
-          <template v-if="growth.existing.length > 1">
-            <strong class="font-medium text-highlighted">
-              {{ growth.grew }} of {{ growth.existing.length }} existing packages grew.
-            </strong>
-            Together they had {{ number(growth.downloads.current) }} downloads{{ percent(growth.downloads) }}.
-          </template>
-          <template v-else-if="growth.existing[0]">
-            Only <strong class="font-medium text-highlighted">{{ growth.existing[0].name }}</strong> had downloads in the prior period.
-            It went from {{ number(growth.downloads.prior) }} to {{ number(growth.downloads.current) }}{{ percent(growth.downloads) }}.
-          </template>
-          <template v-else>
-            No main packages had downloads in the prior 28 days.
-          </template>
-          <template v-if="mode === 'main' && growth.added">
-            Another {{ growth.added }} {{ growth.added === 1 ? 'package' : 'packages' }} recorded {{ number(growth.extra) }} downloads, up from zero.
-          </template>
+          No downloads in the previous 28 days.
         </p>
       </div>
       <details class="group mt-3 leading-6 text-muted">
         <summary class="flex w-fit cursor-pointer list-none items-center gap-1 hover:text-highlighted">
-          How the numbers work <UIcon
+          See the breakdown <UIcon
             name="i-lucide-chevron-down"
             class="group-open:rotate-180"
           />
         </summary>
         <p class="mt-3">
-          Each bar covers seven days in UTC. The last four weeks are in solid color. The two numbers compare consecutive 28-day periods ending with the latest complete day from npm.
+          <template v-if="metrics.downloads.prior">
+            Downloads {{ percent(metrics.downloads) }} ·
+          </template>
+          <template v-if="metrics.count">
+            {{ metrics.count }} npm {{ metrics.count === 1 ? 'package' : 'packages' }} ·
+          </template>
+          {{ project ? '1 repository' : `${repoCount} public repositories` }} · {{ number(metrics.total) }} stars to date
+        </p>
+        <p
+          v-if="!project && mode === 'main' && growth.added"
+          class="mt-3"
+        >
+          <template v-if="growth.existing.length">
+            {{ growth.existing.length === 1 ? 'One existing package' : 'Existing packages' }} had {{ number(growth.downloads.current) }} downloads.
+          </template>
+          {{ growth.added }} {{ growth.added === 1 ? 'package' : 'packages' }} went from zero to {{ number(growth.extra) }} downloads.
         </p>
         <p class="mt-3">
-          By default I count one main npm package per repository. Choose Existing only to keep packages with downloads in the prior period, or All packages to count every linked package I maintain on npm. Downloads include automated installs and repeat installs.
+          Each bar is one week in UTC. The totals compare the previous 28 days with the latest 28 complete days.
         </p>
         <p class="mt-3">
-          I count public repositories I own or build with ViteHub, Words with Agents and Handfast Studio, excluding forks.
-          GitHub reports when current stargazers starred each repo. Removed stars disappear from the history. Package filters leave stars unchanged.
-          Projects with no stars or linked packages are left out of the list.
+          I count one main npm package per repository by default. Existing packages had downloads in the previous period.
+          Choose All packages to include plugins and dependencies. Downloads include repeat and automated installs.
+        </p>
+        <p class="mt-3">
+          Stars cover public repositories excluding forks. Package filters don’t affect them.
+          GitHub only reports current stargazers, so removed stars disappear from the history.
+          Projects with no stars or linked packages are hidden.
         </p>
       </details>
 

@@ -9,6 +9,7 @@ export default defineNuxtConfig({
   srcDir: 'app/',
   routeRules: {
     '/': { prerender: true },
+    '/oss': { prerender: false },
     '/ai-workflows': { prerender: true },
     '/posts/**': { prerender: true },
     // content/guides, in English and Spanish, and their Markdown for the Ask AI menu

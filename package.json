@@ -33,6 +33,7 @@
     "nuxt": "npm:nuxt-nightly@5.0.0-2611052317-a04317f",
     "nuxt-og-image": "7.0.7",
     "shiki": "^4.5.0",
+    "tailwindcss": "^4.3.5",
     "tegaki": "^1.1.0",
     "vite-hub": "^0.3.1",
     "zod": "^4.6.7"

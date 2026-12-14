@@ -48,7 +48,11 @@ import { featuredProjects } from '~/lib/projects'
       <NuxtLink
         to="/work"
         class="link"
-      >Read the case studies</NuxtLink>
+      >Read the case studies</NuxtLink>,
+      <NuxtLink
+        to="/oss"
+        class="link"
+      >explore my open source projects</NuxtLink>,
       or browse
       <a
         href="https://prs.onmax.me"

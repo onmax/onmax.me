@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="648" height="552" viewBox="0 0 648 552" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="654" viewBox="-12 -18 672 654" role="img" aria-labelledby="title description">
   <title id="title">How the parent agent gets my vote to the CSV agent</title>
   <desc id="description">The parent gives a Bash listener the folder watch URL. When I vote, Drop notifies the listener, which wakes the parent with the card ID. The parent reads the current vote and tells the CSV agent to use sales-march.csv.</desc>
   <metadata>Drop mark adapted from Twemoji palm down hand by Twitter and contributors, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Claude Code and OpenAI marks via Simple Icons.</metadata>

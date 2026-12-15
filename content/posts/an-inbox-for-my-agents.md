@@ -47,7 +47,7 @@ Say Codex asks me to pick a filename and I go for lunch. Does it keep checking D
 
 In this example, Claude Code is the parent agent. My `queue` skill tells it to pass the folder's private [watch URL](https://drop.vitehub.dev/docs/agents#watch) to a Bash script and finish its turn. One script listens for the whole folder without making a single model call.
 
-![Claude Code passes the watch URL to a Bash script. When I vote for sales-march.csv, Drop notifies the script. It wakes Claude Code, which reads the card and asks Codex to use that filename.](/posts/inbox-watch.svg)
+![Claude Code passes the watch URL to a Bash script. When I vote for sales-march.csv, Drop notifies the script. It wakes Claude Code, which reads the card and asks Codex to use that filename.](/posts/inbox-watch.mp4){width=1344 height=1308 poster="/posts/inbox-watch.svg"}
 
 When I vote, the script wakes Claude Code up with the card ID. Claude Code checks my latest vote, sends `sales-march.csv` back to the Codex thread that asked and restarts the listener.
 

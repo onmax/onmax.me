@@ -43,13 +43,11 @@ I also have a private `input` folder for notes like “Try the export on mobile.
 
 ### Who waits for my answer?
 
-> Watch Drop for my votes in Decisions.
+I ask Claude Code to watch one folder for my votes. Drop's [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch) returns instructions and a private URL with those filters built in. A comment on another card won't wake the agent up.
 
-That's all I type. In this example, Claude Code asks Drop for the [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch). Drop sends back instructions and a private URL. The URL already has the filters I asked for. A comment on another card won't wake the agent up.
+![I ask Claude Code to watch Drop. The MCP prompt returns a filtered URL. Haiku listens and tells Claude Code when I vote. Claude Code checks the card and delegates the filename change to Codex.](/posts/inbox-watch.mp4){width=1344 height=888 poster="/posts/inbox-watch.svg"}
 
-![I ask Claude Code to watch Drop. The MCP prompt returns a filtered URL. Haiku listens and tells Claude Code when I vote. Claude Code checks the card and delegates the filename change to Codex.](/posts/inbox-watch.mp4){width=1344 height=1440 poster="/posts/inbox-watch.svg"}
-
-I can use a cheap model like Haiku to listen. When I vote, Haiku tells the parent which card changed. The parent checks my answer and asks the agent working on the export to use `sales-march.csv`. Here that's Codex. You choose which model does each job.
+I can use a cheap model like Haiku to listen. When I vote, Haiku tells Claude Code which card changed. Claude Code checks my answer and hands the edit to Codex. You choose which model does each job.
 
 My own `queue` skill uses a Bash script for the listening part, so waiting costs zero model calls. An hourly task catches missed replies and picks up notes from `input`.
 

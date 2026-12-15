@@ -20,11 +20,13 @@ Say I download the March sales report in April. Should the file be called **sale
 
 Here's what that looks like in Drop.
 
-![Using 1 and J to answer three questions in Drop Inbox as the queue empties](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
+![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the queue](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-I press `1` for `sales-march.csv`, then `J` to see the two layouts. I want Export next to the date range, so it's `1` and `J` again. I don't like either label on the last card, so I dictate “Use Download CSV. Save the settings automatically.”
+I click `sales-march.csv`, then hit `J` to see the two layouts. I click “Next to the date range” and hit `J` again. I don't like either label on the last card, so I dictate “Use Download CSV. Save the settings automatically.”
 
-Watch the list on the left. Each card disappears when the agent finishes the work and marks it as Done. I sped that part up for the demo. The questions are made up and the dictation simulates my shortcut, which sends the reply when I stop talking.
+Watch the list on the left. I've answered all three questions and the cards are still there. I can get back to work. Each card disappears once the agent has made the change, checked it and marked it as Done.
+
+I made up the questions for the demo. The clock skips ahead two minutes, and the dictation simulates my shortcut, which sends the reply when I stop talking.
 
 I can open a card on my phone, read it and leave it pending. If I want it back tomorrow, I snooze it. If I want to put it aside indefinitely, I move it into a subfolder. In Done I can see who finished a card and restore it. Publishing a new version brings it back to the inbox.
 

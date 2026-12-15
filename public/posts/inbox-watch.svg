@@ -1,40 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="648" height="164" viewBox="0 0 648 164" role="img" aria-labelledby="title description">
-  <title id="title">How my answer gets back to the agent</title>
-  <desc id="description">I pick March in Drop Inbox. The folder watch tells my listener about the answer. The agent in the original thread resumes work.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="196" viewBox="0 0 648 196" role="img" aria-labelledby="title description">
+  <title id="title">One radio for the whole folder</title>
+  <desc id="description">I choose March in Drop Inbox. One script listens for the whole folder. Queue routes my answer to the CSV filename thread. The other two threads stay idle.</desc>
   <style>
     svg { color: #18181b; background: #fff }
     text { font: 600 20px Geist, system-ui, sans-serif; fill: currentColor; text-anchor: middle }
     .note { font-size: 17px; font-weight: 400; fill: #52525b }
-    .line { stroke: #a1a1aa }
-    .accent { stroke: #7c3aed }
+    .thread { font-size: 19px; text-anchor: start }
+    .idle { color: #71717a }
+    .accent { color: #6d28d9 }
     @media (prefers-color-scheme: dark) {
       svg { color: #fafafa; background: #181818 }
       .note { fill: #d4d4d8 }
-      .line { stroke: #71717a }
-      .accent { stroke: #a78bfa }
+      .idle { color: #a1a1aa }
+      .accent { color: #a78bfa }
     }
   </style>
-  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path class="line" stroke-dasharray="2 6" d="M143 45h130m94 0h130"/>
-    <path class="line" d="m268 39 7 6-7 6m224-12 7 6-7 6"/>
-    <g transform="translate(100 45)">
-      <rect x="-23" y="-19" width="46" height="38" rx="6"/>
-      <path d="M-23 4h13l4 6H6l4-6h13"/>
-      <path class="accent" d="m-7-7 5 5 9-10"/>
+  <defs>
+    <g id="thread" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 0h24a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H13l-9 7v-7a5 5 0 0 1-4-5V5a5 5 0 0 1 5-5Z"/>
+      <path d="m8 8 5 5-5 5m10-1h7"/>
     </g>
-    <g transform="translate(324 45)">
-      <circle r="4" class="accent"/>
-      <path d="M-10-10a14 14 0 0 0 0 20m20-20a14 14 0 0 1 0 20M-17-17a24 24 0 0 0 0 34m34-34a24 24 0 0 1 0 34"/>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(82 98)">
+      <path d="M-25 1l8-21h34l8 21v15q0 5-5 5h-40q-5 0-5-5z"/>
+      <path d="M-25 1h14l5 7H6l5-7h14"/>
+      <path class="accent" d="m-7-10 5 5 9-10"/>
     </g>
-    <g transform="translate(548 45)">
-      <path d="M-15-19h30a7 7 0 0 1 7 7V8a7 7 0 0 1-7 7H-8l-12 8v-9a7 7 0 0 1-2-6v-20a7 7 0 0 1 7-7Z"/>
-      <path class="accent" d="m-11-8 6 6-6 6M1 4h10"/>
+    <g class="accent">
+      <path d="M145 90a12 12 0 0 1 0 16m8-24a23 23 0 0 1 0 32m8-40a34 34 0 0 1 0 48"/>
+      <path d="M189 98h34" stroke-dasharray="2 7"/>
     </g>
+    <g transform="translate(278 98)">
+      <path d="m-21-13 37-21"/>
+      <rect x="-28" y="-13" width="56" height="36" rx="6"/>
+      <circle cx="10" cy="5" r="10" class="accent"/>
+      <path d="M-19-2h10m-10 7h10m-10 7h10"/>
+    </g>
+    <path class="idle" d="M371 98V55q0-12 12-12h36m-48 55v43q0 12 12 12h36" stroke-dasharray="2 7" opacity=".55"/>
+    <path class="accent" d="M327 98h94m-8-8 8 8-8 8"/>
   </g>
-  <text x="100" y="105">Drop Inbox</text>
-  <text x="100" y="133" class="note">I pick March</text>
-  <text x="324" y="105">Folder watch</text>
-  <text x="324" y="133" class="note">My script wakes up</text>
-  <text x="548" y="105">Original thread</text>
-  <text x="548" y="133" class="note">The agent resumes</text>
+  <text x="82" y="46">Drop Inbox</text>
+  <text x="82" y="161" class="note">I pick March</text>
+  <text x="278" y="46">Folder watch</text>
+  <text x="278" y="161" class="note">One listener</text>
+  <g class="idle">
+    <use href="#thread" x="445" y="30"/>
+    <text class="thread" x="492" y="50">Export layout</text>
+    <use href="#thread" x="445" y="140"/>
+    <text class="thread" x="492" y="160">Button label</text>
+  </g>
+  <g class="accent">
+    <use href="#thread" x="445" y="85"/>
+    <text class="thread" x="492" y="105">CSV filename</text>
+  </g>
 </svg>

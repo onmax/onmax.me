@@ -6,9 +6,11 @@ publishedAt: 2026-12-15
 
 I had an agent whose job was to go through my other agents' conversations and figure out which ones were waiting for me.
 
-It took me a while to realize how silly that was. The agent asking the question already knows what it needs. And even when the other agent found the right thread, I still had to scroll up to figure out what “the second option” was. Answering took ten seconds.
+I would still end up opening a thread and scrolling up to figure out what “the second option” was. Once I found it, answering took 10 seconds.
 
-So now I ask each agent to put the question and both options in my [Drop Inbox](https://drop.vitehub.dev/inbox). I go through them a few times a day. I make better decisions when I sit down to answer a bunch of them together. In between, I can get back to work.
+At some point I realized how silly this was. The agent that asked me already had both options in front of it. Why was I sending another agent to look for them?
+
+So now I ask each agent to put the question and both options in my [Drop Inbox](https://drop.vitehub.dev/inbox). I go through them a few times a day. I make better decisions when I sit down to answer a bunch of them together, and I can do it without opening a single thread.
 
 ## Going through my inbox
 
@@ -39,13 +41,19 @@ One decision per card. Put both layouts side by side, tell me which one you'd sh
 
 I also have a private `input` folder for notes like “Try the export on mobile.” A second skill, `queue`, routes that work to an agent and brings back any decisions I need to make.
 
-### How my answer gets back to the agent
+### How does the agent know I replied?
 
-A little script listens to the folder using Drop's private [watch URL](https://drop.vitehub.dev/docs/agents#watch). It costs me no model calls while it waits.
+Imagine each question in the video came from a different agent. If I go for lunch, do all 3 keep asking “Has Maxi replied yet?”
 
-![I pick March in Drop Inbox. The folder watch wakes my script, which routes the answer to the original thread.](/posts/inbox-watch.svg)
+They can all finish their turns. Think of the folder as a radio station. Each vote or comment is a short broadcast. I leave one radio on.
 
-The agent checks my answer is still current before acting. An hourly check catches missed replies, picks up notes from `input` and renews the watch.
+![I pick March in Drop Inbox. One listener hears the vote and only the CSV filename thread resumes. The layout and button label threads stay idle.](/posts/inbox-watch.svg)
+
+My radio is a tiny script tuned to the folder's private [watch URL](https://drop.vitehub.dev/docs/agents#watch). Listening costs zero model calls.
+
+When I click March, Drop tells the script which card changed. `queue` reads the card and passes my answer to the CSV agent. The other 2 stay asleep.
+
+An hourly task catches missed replies, picks up notes from `input` and renews the watch.
 
 ## Set it up
 
@@ -53,18 +61,15 @@ Paste this into your agent.
 
 ```text
 Read https://onmax.me/posts/an-inbox-for-my-agents and set up
-the inbox skill for me. Check which Drop account is connected.
-Create or reuse a private Decisions folder and follow it as a queue.
-Install the skill and its activation rule for this agent. Preserve
-my existing skills and instructions. Run the filename test twice
-and show me the one card in my inbox.
+the inbox skill and its activation rule for me. Run the filename
+test twice and show me the one card in my inbox.
 ```
 
 The copy below works on its own. You tell the agent when to check for answers. I use `queue` to automate that part.
 
 ### If you'd rather set it up by hand
 
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions`. Ask the agent to find it with `list_folders`, call `inbox_follow` with its `folderId` and `queue` set to `true`, then confirm it appears in `inbox_list`.
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions` if you don't have one yet. Ask the agent to find it with `list_folders`, call `inbox_follow` with its `folderId` and `queue` set to `true`, then confirm it appears in `inbox_list`.
 
 Save the skill below in `~/.agents/skills/inbox/SKILL.md` for Codex or `~/.claude/skills/inbox/SKILL.md` for Claude Code.
 

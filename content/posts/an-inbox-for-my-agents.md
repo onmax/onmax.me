@@ -27,7 +27,7 @@ The agent can check how we name other reports. If this is our first one, both na
 
 ![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the queue](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-*I click March, hit `J` to compare two layouts, then dictate my own answer on the last card. The questions and dictation are simulated.*
+*I choose `sales-march.csv`, hit `J` to compare two layouts, then dictate my own answer on the last card. The questions and dictation are simulated.*
 
 As I answer each question, its card disappears from the list on the left. The agent picks up my answer later.
 
@@ -41,17 +41,15 @@ One decision per card. Put both layouts side by side, tell me which one you'd sh
 
 I also have a private `input` folder for notes like “Try the export on mobile.” A second skill, `queue`, routes that work to an agent and brings back any decisions I need to make.
 
-### How does the agent know I replied?
+### Who waits for my answer?
 
-Imagine each question in the video came from a different agent. If I go for lunch, do all 3 keep asking “Has Maxi replied yet?”
+Say Codex asks me to pick a filename and I go for lunch. Does it keep checking Drop until I come back?
 
-They can all finish their turns. Think of the folder as a radio station. Each vote or comment is a short broadcast. I leave one radio on.
+In this example, Claude Code is the parent agent. My `queue` skill tells it to pass the folder's private [watch URL](https://drop.vitehub.dev/docs/agents#watch) to a Bash script and finish its turn. One script listens for the whole folder without making a single model call.
 
-![I pick March in Drop Inbox. One listener hears the vote and only the CSV filename thread resumes. The layout and button label threads stay idle.](/posts/inbox-watch.svg)
+![Claude Code passes the watch URL to a Bash script. When I vote for sales-march.csv, Drop notifies the script. It wakes Claude Code, which reads the card and asks Codex to use that filename.](/posts/inbox-watch.svg)
 
-My radio is a tiny script tuned to the folder's private [watch URL](https://drop.vitehub.dev/docs/agents#watch). Listening costs zero model calls.
-
-When I click March, Drop tells the script which card changed. `queue` reads the card and passes my answer to the CSV agent. The other 2 stay asleep.
+When I vote, the script wakes Claude Code up with the card ID. Claude Code checks my latest vote, sends `sales-march.csv` back to the Codex thread that asked and restarts the listener.
 
 An hourly task catches missed replies, picks up notes from `input` and renews the watch.
 

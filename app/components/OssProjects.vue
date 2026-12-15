@@ -88,8 +88,8 @@ const rows = computed(() => {
               v-if="row.logo"
               :src="row.logo"
               alt=""
-              class="size-3.5 object-contain"
-              :class="{ 'dark:invert': row.logo.endsWith('.svg') && !row.logo.includes('nimiq') }"
+              class="size-3.5 object-contain scheme-light dark:scheme-dark"
+              :class="{ 'dark:invert': ['/logos/readerly.svg', '/logos/vitehub.svg', '/logos/comark-ui.svg'].includes(row.logo) }"
             >
             <UIcon
               v-else

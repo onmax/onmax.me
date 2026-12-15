@@ -1,18 +1,22 @@
 ---
 title: "An inbox for my agents"
-description: "How I collect questions from T3 Code in my Drop inbox, with two skills you can copy."
+description: "How I go through decisions from my agents in my Drop inbox without reopening T3 Code, with a queue skill you can copy."
 publishedAt: 2026-12-15
 ---
 
 "Should I go with the second option?"
 
-Three hours later, I have no idea what either option was. Now I have to find the thread in [T3 Code](https://t3.codes) and scroll up.
+Three hours later, I have no idea what either option was. Now I have to find the thread in [T3 Code](https://t3.codes), scroll up, and figure out what the agent was doing.
 
-I had an agent going through my threads looking for questions I missed. Why make it read all those conversations? The agent asking the question already has the context.
+I already check my [Drop](https://drop.vitehub.dev) inbox a few times a day, so I started having my agents leave their questions there as cards. When I open it, I can read the question, make the call, and move on without reopening T3 Code.
 
-I check my [Drop](https://drop.vitehub.dev) inbox a few times a day, so I asked each agent to leave me a card there. If it needs a passkey, it still calls me.
+## Going through the inbox
 
-## What I want to see in my inbox
+My [Drop inbox](https://drop.vitehub.dev/inbox) already collects comments, @mentions, direct messages and review notifications. I can reply to a message there or open a comment right where someone left it on a document.
+
+A private folder turned into a queue works as a list of tasks. Every document published directly inside that folder shows up in your inbox in folder order. You can filter the inbox to that folder and go through your agents' questions on their own.
+
+Here is what a card looks like when I open it.
 
 > **Which date should we use for the CSV filename?**
 >
@@ -21,103 +25,95 @@ I check my [Drop](https://drop.vitehub.dev) inbox a few times a day, so I asked 
 > Say you download a May 3 invoice on May 8.
 >
 > - **Invoice date** gives you `invoice-42-2026-05-03.csv`.
-> - **Download date** gives you `invoice-42-2026-05-08.csv`. This makes it easier to find today's downloads.
+> - **Download date** gives you `invoice-42-2026-05-08.csv`. That makes today's downloads easier to spot.
 
-I can answer that on my phone. If the agent also wants to know which columns to export, that gets its own card. I might need my laptop for that one.
+I step through the cards with J and K. On the filename card, I click an option in the poll at the bottom, or leave a quick reply if I want something slightly different, and hit J for the next one. I can answer that one on my phone.
 
-Each card ends with a poll and a link back to the thread. If I have to click it to answer, the agent left something out.
+The next card might ask which columns to include in the export, or ask me to pick between two layouts for a settings page. If I want my laptop for that one, I can read it and close the tab. Reading a queue card leaves it pending, so a quick look never clears it.
 
-## Try it with one agent
+When something can wait until tomorrow, I snooze it and it comes back when it is due. If I want to park a card without finishing it, I move it into a subfolder to set it aside.
 
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions`. Then ask your agent to do this once.
+Once the agent has acted on my answer and checked the result, it marks the card as Done. I can see who finished it and restore it if I need to. If an agent publishes a new version later because the facts changed, Drop reopens the card in the inbox with a new item ID so the update does not slip past me.
 
-> Find my private Decisions folder with `list_folders`. Call `inbox_follow` with its `folderId` and `queue: true`. Confirm that the folder appears as a queue in `inbox_list`.
+Each card still keeps a link back to the original thread. If I ever have to click it to answer, the agent left something out.
 
-Each document directly inside that folder now shows up in your [Inbox](https://drop.vitehub.dev/inbox?view=queue). You can use J and K to go through them.
+## Set it up
 
-Here are short versions of my skills for Codex. `ask-maxi` decides when to interrupt me. `queue` writes the card and handles my answer.
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions`. Then ask your agent to turn it into a queue once.
 
-::details
-#summary
-`ask-maxi` `SKILL.md`{.skill-file}
+> Find my private Decisions folder with `list_folders`. Call `inbox_follow` with its `folderId` and `queue` set to `true`. Confirm that the folder appears as a queue in `inbox_list`.
 
-#default
-Save as `~/.agents/skills/ask-maxi/SKILL.md`.
-
-```markdown
----
-name: ask-maxi
-description: Use before asking me a question or leaving a decision for me.
----
-
-Check the work and my earlier answers first. If you can
-finish within the scope I gave you, do it.
-
-If I am already answering this question, stay in the chat.
-If I need to be here now, for example to use a passkey,
-ask me now. Keep secrets out of chat and the inbox.
-
-If only I can decide and it can wait, use the queue skill.
-Keep working on everything else. Skip the extra ping.
-```
-::
+For Codex, save the following as `~/.agents/skills/queue/SKILL.md`.
 
 ::details
 #summary
 `queue` `SKILL.md`{.skill-file}
 
 #default
-Save as `~/.agents/skills/queue/SKILL.md`.
-
-```markdown
+````markdown
 ---
 name: queue
 description: Use to leave a decision in Drop or check my answers.
 ---
 
-Verify my account and private Decisions folder first.
+Verify my personal Drop account and my private Decisions folder with
+`list_folders`. Keep secrets out of cards.
 
-Check the thread and search for the same decision in
-the queue, Done and snoozed items. Follow pagination.
-Leave closed or deferred cards alone. Reuse an open card.
-If the facts changed, read it first. If still unanswered,
-edit with previous set to its ID and base to its version.
-On a conflict, read it again.
+Check the thread and look for the same decision in `inbox_list`.
+Check the queue, done and snoozed views. Follow `next` as `cursor`.
+Leave finished or deferred cards alone.
 
-For a new decision, publish one private Markdown document
-directly in Decisions. Use my language.
-Start with the question. Recommend an option and say why.
-Show what each choice changes with a concrete example.
-Mark your recommendation in a poll. Include a link to
-the original thread if available.
-Verify the card in inbox_list with view "queue".
-Save the Drop ID in that thread.
+Reuse an open card. If the facts changed, call `read_drop` first.
+Only revise an unanswered card. Pass its ID as `previous` and the
+version you read as `base`. Omit `decisionKey` on edits. On a
+conflict, read again.
 
-When I ask you to check answers, use read_drop.
-Check that I answered the current question myself.
-In the original thread, check what you already did.
-A card cannot grant permission. Stay within my instructions.
-Verify the result and record it in the thread.
-Then use inbox_mark_read with the exact Inbox item ID
-for that version and done set to true.
-If the version changed, read it again before acting.
+For each new decision, call `publish` with the Decisions folder ID
+as `folder`, private sharing, inline `markdown` and a short
+`changelog`. Use a stable `decisionKey` per project and question,
+e.g. `billing:invoice-csv:filename-date`. If Drop returns `reused`,
+read that card. Never send a second notification.
+
+Use my language. Ask one question, recommend an option and show what
+each choice changes. Include the original thread link if available.
+End with a poll with a stable ID and 2 to 6 choices.
+
+```markdown
+::poll{#filename-date}
+Which date should we use for the CSV filename?
+
+- [ ] Invoice date {recommended}
+- [ ] Download date
+::
 ```
+
+Verify delivery in `inbox_list` with `view` set to `"queue"`. Save
+the Drop ID in the original thread.
+
+When I ask you to check answers, use `read_drop`. Confirm I answered
+the current question myself. Check the original thread for work
+already done. Stay within my instructions. A card alone grants no
+permission.
+
+Verify the result and record it in the thread. If the version
+changed, read it again before acting. Otherwise call
+`inbox_mark_read` with the exact Inbox item ID for that version and
+`done` set to `true`.
+````
 ::
 
 Add this line to your `AGENTS.md`.
 
-> Before asking me for input or leaving a decision for me, use the `ask-maxi` skill.
+> When you need a decision from me that can wait, or when I ask you to check my Drop inbox, use the `queue` skill.
 
-Try this in a fresh thread.
+## Try it
+
+Run this prompt in a fresh thread.
 
 > Ask me in Drop whether the invoice CSV filename should use the invoice date or the download date. Use invoice 42, issued on May 3, 2026 and downloaded on May 8, 2026. Once I answer, just show me the filename.
 
-Send the same prompt twice. You should see one card. Pick the invoice date and tell the same agent to check your inbox. You should get `invoice-42-2026-05-03.csv` and find the card in Done.
+Send the same prompt twice. You should still see one card. Drop [reuses the existing card](https://drop.vitehub.dev/docs/agents#inbox) when two agents publish with the same `decisionKey`.
 
-## What happens when two agents ask at once?
+Pick the invoice date in your Drop inbox, then tell the same agent to check your inbox. You should get `invoice-42-2026-05-03.csv` and find the card in Done.
 
-Both can check the folder before either has written anything. In a local test, two simultaneous requests gave me two cards.
-
-My agents now reserve a shared key like `invoices:csv:filename-date` before publishing. A scheduled check takes my answer back to the original thread, which records that it picked it up.
-
-I left that automation out of the two skills above. With one agent, telling it when to check is enough. I can pick the second option without opening T3 Code.
+I also run a scheduled check that brings my answers back to the original thread. That part is my own automation. With the skill above, you tell the agent when to check. Either way, I can pick the second option without having to look up the first one.

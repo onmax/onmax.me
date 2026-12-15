@@ -14,60 +14,54 @@ So now I ask each agent to put the question and both options in my [Drop Inbox](
 
 ## Going through my inbox
 
-[Drop](https://drop.vitehub.dev) already puts comments, mentions, direct messages and review notifications in my inbox. I can reply there or jump to the exact paragraph someone commented on.
+Say a teammate is trying the app we are building and the export button disappears on mobile. With the Drop extension for [Chrome](https://chromewebstore.google.com/detail/drop/odjfncmfkicfogfdjhpoccoadbmpfhdc) or [Firefox](https://addons.mozilla.org/firefox/addon/vitehub-drop/), they can click where the button should be and leave a comment.
 
-I can also follow a private folder as a queue. Every drop directly inside it becomes a card. I filter my inbox to that folder, open the first card and use `J` and `K` to move to the next or previous card.
+I follow that [site review](https://drop.vitehub.dev/docs/sites) in Drop. The comment lands in my inbox with a screenshot and a link to the page. I can reply there, alongside my mentions and direct messages.
+
+I wanted my agents' questions in that same list. For that, you can follow a private folder as a queue. I will call it `Inbox` here. Each drop an agent puts there shows up as a card. I can filter down to just those cards and go through them with `J` and `K`.
 
 Here's one I'd want an agent to ask me. I'm downloading the March sales report in April. What am I going to search for six months from now?
 
 - `sales-march.csv` if I remember which month the report covers.
 - `sales-april.csv` if I remember when I downloaded it.
 
-The agent can check how we name other reports. If this is our first one, both names work. Only I know that I file them by sales month.
+If we already have 20 reports, the agent can look at the filenames and follow the convention. But what if this is our first one? I would pick March. Someone in accounting might look for April. I want to ask them before we name every report we send them.
 
 ![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the queue](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-*I choose `sales-march.csv`, hit `J` to compare two layouts, then dictate my own answer on the last card. The questions and dictation are simulated.*
+*I choose `sales-march.csv`, hit `J` to compare two layouts, then dictate my own answer on the last card.*
 
 As I answer each question, its card disappears from the list on the left. The agent picks up my answer later.
 
-Reading a card on my phone leaves it pending. I can snooze it until tomorrow or move it to my `backlog` subfolder if I haven't picked a date. I can restore a card from Done, and a new version brings it back to my inbox.
+On my phone it feels a bit like Tinder. I go through the cards one at a time and swipe left on the ones I am done with. I can read a card and leave it pending, snooze it until tomorrow or move it to my `backlog` folder. I can restore a card from Done. If the agent posts a new version, the card comes back on its own.
 
 ## What I put in my inbox skill
 
-I use [T3 Code](https://t3.codes), but Claude Code, Codex or any agent connected to Drop can do this. My `inbox` skill has one rule I keep coming back to. If I have to open the original thread to answer, the agent left something out.
+If an agent asks me “Which layout do you prefer?” and leaves the screenshots in [T3 Code](https://t3.codes), I still have to go and find them. So my `inbox` skill tells the agent to put both screenshots on the card, say which one it would ship and explain why.
 
-One decision per card. Put both layouts side by side, tell me which one you'd ship and why. If another agent asks the same question, the same [decision key](https://drop.vitehub.dev/docs/agents#inbox) gets it the existing card.
+The filename gets its own card. If Claude Code and Codex both ask about it, I only want to answer once. They send Drop the same [decision key](https://drop.vitehub.dev/docs/agents#inbox) for that question. Drop gives the second agent a link to the first card.
 
-I also have a private `input` folder for notes like “Try the export on mobile.” A second skill, `queue`, routes that work to an agent and brings back any decisions I need to make.
-
-### Who waits for my answer?
+## How my vote gets back to the agent
 
 I type `watch "drop url"` in Claude Code, with the link to the card between the quotes. Claude Code requests Drop's [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch) with a filter for my votes. Drop sends back instructions and a private URL.
 
-![I ask Claude Code to watch a Drop link. Drop MCP returns a private URL. Haiku listens and tells Claude Code when I vote. Claude Code checks my vote and asks Codex to use sales-march.csv.](/posts/inbox-watch.mp4){width=1344 height=1536 poster="/posts/inbox-watch.svg"}
+::inbox-watch
+::
 
-I can use a cheap model like Haiku to listen. When I vote, Haiku tells Claude Code which card changed. Claude Code checks my answer and hands the edit to Codex. You choose which model does each job.
+In this example Haiku listens. When I vote, it tells Claude Code which card changed. Claude Code reads my answer and asks Codex to use `sales-march.csv`.
 
-My own `queue` skill uses a Bash script for the listening part, so waiting costs zero model calls. An hourly task catches missed replies and picks up notes from `input`.
+In my setup, a Bash script does the listening. It costs me nothing in model calls while I wait. I also schedule a prompt to check for missed replies every hour during the day.
 
 ## Set it up
 
-Paste this into your agent.
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents), then paste this into a chat.
 
 ```text
-Read https://onmax.me/posts/an-inbox-for-my-agents and set up
-the inbox skill and its activation rule for me. Run the filename
-test twice and show me the one card in my inbox.
+Read https://onmax.me/posts/an-inbox-for-my-agents and install
+the inbox skill. Follow my private Inbox folder as a queue.
+Create it if needed. Run the filename test twice and show me
+the one card in my inbox.
 ```
-
-The copy below works on its own. You tell the agent when to check for answers. I use `queue` to automate that part.
-
-### If you'd rather set it up by hand
-
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions` if you don't have one yet. Ask the agent to find it with `list_folders`, call `inbox_follow` with its `folderId` and `queue` set to `true`, then confirm it appears in `inbox_list`.
-
-Save the skill below in `~/.agents/skills/inbox/SKILL.md` for Codex or `~/.claude/skills/inbox/SKILL.md` for Claude Code.
 
 ::details
 #summary
@@ -77,11 +71,16 @@ Save the skill below in `~/.agents/skills/inbox/SKILL.md` for Codex or `~/.claud
 ````markdown
 ---
 name: inbox
-description: Use to leave a decision in Drop or check my answers.
+description: >-
+  Use when a decision needs my input and can wait, when I ask you
+  to put something in my Drop inbox, or when I ask you to check
+  my votes or replies and continue the original task.
 ---
 
-Confirm the connected Drop account. Use `list_folders` to verify my
-private Decisions folder. Keep secrets out of cards.
+Confirm the Drop account. Find my private Inbox folder with
+`list_folders`. On setup, use `create_folder` if needed and
+`inbox_follow` with its `folderId` and `queue` set to true.
+Keep secrets out of cards.
 
 Check the thread and project conventions first. If you can settle
 the question yourself, do it. Otherwise look in `inbox_list`.
@@ -93,14 +92,15 @@ Only revise an unanswered card. Pass its ID as `previous` and the
 version you read as `base`. Omit `decisionKey` on edits. On a
 conflict, read again.
 
-For each new decision, call `publish` with the Decisions folder ID
+For each new decision, call `publish` with the Inbox folder ID
 as `folder`, private sharing, inline `markdown` and a short
 `changelog`. Use a stable `decisionKey` per project and question,
 e.g. `analytics:sales-csv:filename-month`. If Drop returns `reused`,
 read that card. Never send a second notification.
 
 Use my language. Ask one question, recommend an option and show what
-each choice changes using the same example. Link the original thread.
+each choice changes using the same example. For a layout question,
+put both screenshots on the card. Link the original thread.
 End with a poll with a stable ID and 2 to 6 choices.
 
 ```markdown
@@ -127,10 +127,6 @@ changed, read it again before acting. If still pending, call
 `done` set to `true`.
 ````
 ::
-
-Add this line to `AGENTS.md` for Codex or `CLAUDE.md` for Claude Code.
-
-> When you need a decision from me that can wait, or when I ask you to check my Drop inbox, use the `inbox` skill.
 
 ### Try it
 

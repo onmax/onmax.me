@@ -216,36 +216,6 @@ section[id] {
   display: none;
 }
 
-/* Keep the controls below the last arrow when the silent diagram is paused. */
-.article-body .cm-video[data-media-ready]:not([data-error]):has(> video[src="/posts/inbox-watch.mp4"]) > .cm-bar {
-  display: flex;
-  inset: auto 0.25rem 0.125rem;
-  container-type: inline-size;
-  flex-wrap: nowrap;
-  padding: 0.25rem;
-  background: var(--ui-bg);
-
-  &::before,
-  > .cm-sound {
-    display: none;
-  }
-
-  > .cm-play {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  > .cm-seek {
-    flex-basis: 0;
-    order: 0;
-  }
-
-  .cm-menu {
-    top: auto;
-    bottom: calc(100% + 0.5rem);
-  }
-}
-
 /* comark-details draws ::details. Same radius as code blocks; its own rules sit in a layer, so these win */
 .article-body .cdt {
   border-radius: calc(var(--ui-radius) * 3);

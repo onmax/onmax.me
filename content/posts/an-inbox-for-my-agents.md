@@ -4,13 +4,15 @@ description: "How I answer questions from Claude Code, Codex and other agents in
 publishedAt: 2026-12-15
 ---
 
-I had an agent whose job was to go through my other agents' conversations and figure out which ones were waiting for me.
+I think I just reinvented email for my agents.
 
-I would still end up opening a thread and scrolling up to figure out what “the second option” was. Once I found it, answering took 10 seconds.
+All my agents send their questions to the same [Drop Inbox](https://drop.vitehub.dev/inbox). I go through it a few times a day. I reply there and the agent that asked me gets back to work.
 
-At some point I realized how silly this was. The agent that asked me already had both options in front of it. Why was I sending another agent to look for them?
+I used to have an agent read through all my other agents' conversations to figure out who was waiting for me. Then I would open [T3 Code](https://t3.codes) and scroll up to find out what “the second option” was.
 
-So now I ask each agent to put the question and both options in my [Drop Inbox](https://drop.vitehub.dev/inbox). I go through them a few times a day. I make better decisions when I sit down to answer a bunch of them together, and I can do it without opening a single thread.
+At some point I realized how silly this was. The agent asking me already had both options in front of it. Why didn't it just send them to me?
+
+I make better decisions when I sit down to answer a few questions together. And I can do that without opening a single T3 Code thread.
 
 ## Going through my inbox
 
@@ -18,9 +20,9 @@ Say a teammate opens our sales dashboard on their laptop to download the March r
 
 With the Drop extension for [Chrome](https://chromewebstore.google.com/detail/drop/odjfncmfkicfogfdjhpoccoadbmpfhdc) or [Firefox](https://addons.mozilla.org/firefox/addon/vitehub-drop/), they pin a comment to the menu. “I have to hunt for this every month. Can we put Export next to the date range?”
 
-I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so the comment lands in my inbox with a screenshot and a link to the page. I ask my agent to show me both layouts side by side. That's the second card in the video below.
+I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so I get the comment in Drop with a screenshot and a link to the page. I ask my agent to try the change and send me both layouts.
 
-To get those cards alongside my teammates' comments, mentions and direct messages, I follow a private folder as a queue. Let's call it `Inbox`. Each drop an agent puts there becomes a card. I can filter down to just those cards and go through them with `J` and `K`.
+A few minutes later, there's a message from the agent in the same inbox as my teammate's comment. “Where should Export go?” I can see the two screenshots and pick one right there. That's the second card in the video.
 
 The first card is about the file itself. If I download the March report in April, what am I going to search for six months from now?
 
@@ -33,15 +35,17 @@ If we already have 20 reports, the agent can look at the filenames and follow th
 
 *I choose `sales-march.csv`, hit `J` to compare two layouts, then dictate my own answer on the last card.*
 
-As I answer each question, its card disappears from the list on the left. The agent picks up my answer later.
+I use `J` and `K` to move between messages. Each question leaves the list on the left as I answer it. I can also reply to comments, mentions and direct messages here.
 
-On my phone it feels a bit like Tinder. I go through the cards one at a time and swipe left on the ones I am done with. I can read a card and leave it pending, snooze it until tomorrow or move it to my `backlog` folder. I can restore a card from Done. If the agent posts a new version, the card comes back on its own.
+On my phone it feels a bit like Tinder. I go through the cards one at a time and swipe left on the ones I am done with. I can read a card and leave it pending, snooze it until tomorrow or move it to a subfolder. I can restore a card from Done. If the agent posts a new version, the card comes back on its own.
 
 ## What I put in my inbox skill
 
-If an agent asks me “Which layout do you prefer?” and leaves the screenshots in [T3 Code](https://t3.codes), I still have to go and find them. So my `inbox` skill tells the agent to put both screenshots on the card, say which one it would ship and explain why.
+I give every agent the same `inbox` skill. It tells them how to send me a private message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox).
 
-The filename gets its own card. If Claude Code and Codex both ask about it, I only want to answer once. They send Drop the same [decision key](https://drop.vitehub.dev/docs/agents#inbox) for that question. Drop gives the second agent a link to the first card.
+The question goes in the subject. The agent puts everything I need to answer in the body, including what it would do and why. If I can answer the filename question now but want to ask a teammate about the layout, I can leave just the layout in my inbox.
+
+If Claude Code already asked me about the filename, Codex can find that message and use my answer. I only have to answer once.
 
 ## How my vote gets back to the agent
 
@@ -52,17 +56,16 @@ I type `watch "drop url"` in Claude Code, with the link to the card between the 
 
 In this example Haiku listens. When I vote, it tells Claude Code which card changed. Claude Code reads my answer and asks Codex to use `sales-march.csv`.
 
-In my setup, a Bash script does the listening. It costs me nothing in model calls while I wait. I also schedule a prompt to check for missed replies every hour during the day.
+I use a Bash script to listen so I can leave it running without paying for model calls. I also schedule a prompt to check for missed replies every hour during the day.
 
 ## Set it up
 
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents), then paste this into a chat.
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and send it this once.
 
 ```text
 Read https://onmax.me/posts/an-inbox-for-my-agents and install
-the inbox skill. Follow my private Inbox folder as a queue.
-Create it if needed. Run the filename test twice and show me
-the one card in my inbox.
+the inbox skill. Set up delivery to my private Drop inbox.
+Run the filename test twice and show me the one message.
 ```
 
 ::details
@@ -79,10 +82,18 @@ description: >-
   my votes or replies and continue the original task.
 ---
 
-Confirm the Drop account. Find my private Inbox folder with
-`list_folders`. On setup, use `create_folder` if needed and
-`inbox_follow` with its `folderId` and `queue` set to true.
-Keep secrets out of cards.
+Send all my agents' questions to the same private Drop inbox.
+Confirm the account. Use `inbox_list` to get `queues` and verify
+ownership and privacy with `list_folders`. Reuse the configured
+destination by ID, regardless of its name. If several fit and
+none is configured, ask once which to use.
+
+Only during setup, if none exists, call `create_folder` with a
+descriptive `title`, `share` set to `private`, `lifetime` set to
+`keep` and a `keepReason` explaining what the folder stores.
+Follow it with `inbox_follow` using its `folderId` and `queue`
+set to true. Verify it in `queues`. Save the ID for this account.
+Keep secrets out of messages.
 
 Check the thread and project conventions first. If you can settle
 the question yourself, do it. Otherwise look in `inbox_list`.
@@ -94,15 +105,16 @@ Only revise an unanswered card. Pass its ID as `previous` and the
 version you read as `base`. Omit `decisionKey` on edits. On a
 conflict, read again.
 
-For each new decision, call `publish` with the Inbox folder ID
+For each new decision, call `publish` with the verified ID
 as `folder`, private sharing, inline `markdown` and a short
-`changelog`. Use a stable `decisionKey` per project and question,
+`changelog`. Use a stable lowercase `decisionKey` per project and question,
 e.g. `analytics:sales-csv:filename-month`. If Drop returns `reused`,
-read that card. Never send a second notification.
+read that card. Omit `notify` and `images`. Use private links to
+already uploaded images in the Markdown.
 
-Use my language. Ask one question, recommend an option and show what
-each choice changes using the same example. For a layout question,
-put both screenshots on the card. Link the original thread.
+Use my language. Make the question the title. Recommend an option
+and show what each choice changes using the same example. For a
+layout question, include both screenshots. Link the original thread.
 End with a poll with a stable ID and 2 to 6 choices.
 
 ```markdown
@@ -134,6 +146,6 @@ changed, read it again before acting. If still pending, call
 
 In a fresh thread, send this twice before answering.
 
-> Ask me in Drop which filename to use for the March sales report downloaded in April. Show me how I would find it by report month or download month. Offer sales-march.csv and sales-april.csv. Use the decision key analytics:sales-csv:filename-month. Once I answer, just show me the filename.
+> Send me a question in Drop. I downloaded the March report in April. Should we call it sales-march.csv or sales-april.csv? Once I answer, show me the filename.
 
 You should see one card. Pick `sales-march.csv`, then tell the agent to check your inbox. It should reply with `sales-march.csv` and you should find the card in Done.

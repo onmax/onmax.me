@@ -14,13 +14,15 @@ So now I ask each agent to put the question and both options in my [Drop Inbox](
 
 ## Going through my inbox
 
-Say a teammate is trying the app we are building and the export button disappears on mobile. With the Drop extension for [Chrome](https://chromewebstore.google.com/detail/drop/odjfncmfkicfogfdjhpoccoadbmpfhdc) or [Firefox](https://addons.mozilla.org/firefox/addon/vitehub-drop/), they can click where the button should be and leave a comment.
+Say a teammate opens our sales dashboard on their laptop to download the March report. It takes them a minute to find Export in the three-dot menu.
 
-I follow that [site review](https://drop.vitehub.dev/docs/sites) in Drop. The comment lands in my inbox with a screenshot and a link to the page. I can reply there, alongside my mentions and direct messages.
+With the Drop extension for [Chrome](https://chromewebstore.google.com/detail/drop/odjfncmfkicfogfdjhpoccoadbmpfhdc) or [Firefox](https://addons.mozilla.org/firefox/addon/vitehub-drop/), they pin a comment to the menu. “I have to hunt for this every month. Can we put Export next to the date range?”
 
-I wanted my agents' questions in that same list. For that, you can follow a private folder as a queue. I will call it `Inbox` here. Each drop an agent puts there shows up as a card. I can filter down to just those cards and go through them with `J` and `K`.
+I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so the comment lands in my inbox with a screenshot and a link to the page. I ask my agent to show me both layouts side by side. That's the second card in the video below.
 
-Here's one I'd want an agent to ask me. I'm downloading the March sales report in April. What am I going to search for six months from now?
+To get those cards alongside my teammates' comments, mentions and direct messages, I follow a private folder as a queue. Let's call it `Inbox`. Each drop an agent puts there becomes a card. I can filter down to just those cards and go through them with `J` and `K`.
+
+The first card is about the file itself. If I download the March report in April, what am I going to search for six months from now?
 
 - `sales-march.csv` if I remember which month the report covers.
 - `sales-april.csv` if I remember when I downloaded it.

@@ -43,15 +43,15 @@ I also have a private `input` folder for notes like “Try the export on mobile.
 
 ### Who waits for my answer?
 
-Say Codex asks me to pick a filename and I go for lunch. Does it keep checking Drop until I come back?
+> Watch Drop for my votes in Decisions.
 
-In this example, Claude Code is the parent agent. My `queue` skill tells it to pass the folder's private [watch URL](https://drop.vitehub.dev/docs/agents#watch) to a Bash script and finish its turn. One script listens for the whole folder without making a single model call.
+That's all I type. In this example, Claude Code asks Drop for the [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch). Drop sends back instructions and a private URL. The URL already has the filters I asked for. A comment on another card won't wake the agent up.
 
-![Claude Code passes the watch URL to a Bash script. When I vote for sales-march.csv, Drop notifies the script. It wakes Claude Code, which reads the card and asks Codex to use that filename.](/posts/inbox-watch.mp4){width=1344 height=1308 poster="/posts/inbox-watch.svg"}
+![I ask Claude Code to watch Drop. The MCP prompt returns a filtered URL. Haiku listens and tells Claude Code when I vote. Claude Code checks the card and delegates the filename change to Codex.](/posts/inbox-watch.mp4){width=1344 height=1440 poster="/posts/inbox-watch.svg"}
 
-When I vote, the script wakes Claude Code up with the card ID. Claude Code checks my latest vote, sends `sales-march.csv` back to the Codex thread that asked and restarts the listener.
+I can use a cheap model like Haiku to listen. When I vote, Haiku tells the parent which card changed. The parent checks my answer and asks the agent working on the export to use `sales-march.csv`. Here that's Codex. You choose which model does each job.
 
-An hourly task catches missed replies, picks up notes from `input` and renews the watch.
+My own `queue` skill uses a Bash script for the listening part, so waiting costs zero model calls. An hourly task catches missed replies and picks up notes from `input`.
 
 ## Set it up
 

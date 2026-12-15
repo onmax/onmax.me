@@ -39,7 +39,11 @@ const shiki = createLazyHighlighter({
 // styles the article text (typeset), code keeps the site's own Shiki output (code), and @mentions, link favicons and
 // heading anchors stay plain (chips, github references, links).
 const ui = () => comarkUi({ shiki, typeset: false, chips: false, code: false, links: false, github: { references: false } })
-const { components } = ui()
+const components = {
+  ...ui().components,
+  'inbox-watch': () => `<iframe src="/posts/inbox-watch.html" title="How a Drop vote gets back to Claude Code"
+    loading="lazy" style="display:block;width:100%;aspect-ratio:7/9;border:0"></iframe>`
+}
 const plugins = () => ui().plugins
 
 // Comark's runtimes (zoom, carousel, annotate's copy button) come inline as <script> tags, which v-html never runs.

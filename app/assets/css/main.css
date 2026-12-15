@@ -166,7 +166,8 @@ section[id] {
   color: var(--ui-text-highlighted);
 }
 
-.article-body > :where(pre) {
+.article-body > :where(pre),
+.article-body :where([data-tabs-code] > .ct-panel > pre) {
   overflow-x: auto;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ui-border);
@@ -175,6 +176,12 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
+}
+
+.article-body :where([data-tabs-code] > .ct-panel > pre) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  padding-inline: 0.875rem;
 }
 
 /* Shiki writes the light theme inline and the dark one as --shiki-dark */

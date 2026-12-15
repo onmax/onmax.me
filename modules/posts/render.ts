@@ -25,10 +25,11 @@ const shiki = createLazyHighlighter({
   languages: {
     bash: () => import('shiki/langs/bash.mjs'),
     css: () => import('shiki/langs/css.mjs'),
+    javascript: () => import('shiki/langs/javascript.mjs'),
     markdown: () => import('shiki/langs/markdown.mjs'),
     typescript: () => import('shiki/langs/typescript.mjs')
   },
-  aliases: { ts: 'typescript', sh: 'bash', md: 'markdown' },
+  aliases: { js: 'javascript', ts: 'typescript', sh: 'bash', md: 'markdown' },
   themes: {
     light: () => import('shiki/themes/github-light.mjs'),
     dark: () => import('shiki/themes/github-dark.mjs')

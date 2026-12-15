@@ -43,9 +43,9 @@ I also have a private `input` folder for notes like “Try the export on mobile.
 
 ### Who waits for my answer?
 
-I ask Claude Code to watch one folder for my votes. Drop's [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch) returns instructions and a private URL with those filters built in. A comment on another card won't wake the agent up.
+I type `watch "drop url"` in Claude Code, with the link to the card between the quotes. Claude Code requests Drop's [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch) with a filter for my votes. Drop sends back instructions and a private URL.
 
-![I ask Claude Code to watch Drop. The MCP prompt returns a filtered URL. Haiku listens and tells Claude Code when I vote. Claude Code checks the card and delegates the filename change to Codex.](/posts/inbox-watch.mp4){width=1344 height=888 poster="/posts/inbox-watch.svg"}
+![I ask Claude Code to watch a Drop link. Drop MCP returns a private URL. Haiku listens and tells Claude Code when I vote. Claude Code checks my vote and asks Codex to use sales-march.csv.](/posts/inbox-watch.mp4){width=1344 height=1536 poster="/posts/inbox-watch.svg"}
 
 I can use a cheap model like Haiku to listen. When I vote, Haiku tells Claude Code which card changed. Claude Code checks my answer and hands the edit to Codex. You choose which model does each job.
 

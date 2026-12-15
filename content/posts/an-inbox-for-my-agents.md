@@ -35,21 +35,23 @@ I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so 
 
 A few minutes later, there's a message from the agent in the same inbox as my teammate's comment. “Where should Export go?” I can see the two screenshots and pick one right there. That's the second card in the video.
 
-![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the queue](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
+![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the inbox](/posts/drop-inbox.mp4){width=1360 height=850 poster="/posts/drop-inbox.webp"}
 
 *I vote for no semicolons, hit `J` to compare two layouts, then dictate my own answer on the last card.*
 
-I use `J` and `K` to move between messages. Each question leaves the list on the left as I answer it. I can also reply to comments, mentions and direct messages here.
+I use `J` and `K` to move between messages. Once I answer a question and move on, Drop marks it as done after a few seconds. I can also reply to comments, mentions and direct messages here.
 
-On my phone it feels a bit like Tinder. I go through the cards one at a time and swipe left on the ones I am done with. I can read a card and leave it pending, snooze it until tomorrow or move it to a subfolder. I can restore a card from Done. If the agent posts a new version, the card comes back on its own.
+On my phone it feels a bit like Tinder. I go through the cards one at a time and swipe left on the ones I am done with. I can read a card and leave it pending, snooze it until tomorrow or move it to a subfolder. I can restore a card from Done. If the agent sends me a revised question, it comes back to my inbox.
 
 ## What I put in my inbox skill
 
-I give every agent the same `inbox` skill. It tells them how to send me a private message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox).
+I give every agent the same `inbox` skill. It tells them how to send me a message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox). A short heads-up is just a notification. When I need to pick an option, the agent attaches a private Drop with a poll. Both land in the same inbox.
 
 The question goes in the subject. The agent puts everything I need to answer in the body, including what it would do and why. If I can answer the Prettier question now but want to ask a teammate about the layout, I can leave just the layout in my inbox.
 
 If Claude Code already asked me about semicolons, Codex can find that message and use my answer. I only have to answer once.
+
+You can edit the skill locally. For example, I ask my agents to write to me in Spanish and put their recommendation first.
 
 ## How my vote gets back to the agent
 
@@ -68,7 +70,7 @@ I use a Bash script to listen so I can leave it running without paying for model
 
 ```text
 Read https://onmax.me/posts/an-inbox-for-my-agents and install
-the inbox skill. Set up delivery to my private Drop inbox.
+the inbox skill. Use it to send me questions in Drop.
 Run the Prettier test twice and show me the one message.
 ```
 
@@ -81,40 +83,33 @@ Run the Prettier test twice and show me the one message.
 ---
 name: inbox
 description: >-
-  Use when a decision needs my input and can wait, when I ask you
-  to put something in my Drop inbox, or when I ask you to check
-  my votes or replies and continue the original task.
+  Use when a decision needs my input and can wait, when I ask
+  for a message or notification in Drop, or when I ask you to
+  check my votes or replies and continue the original task.
 ---
 
-Send all my agents' questions to the same private Drop inbox.
-Confirm the account. Use `inbox_list` to get `queues` and verify
-ownership and privacy with `list_folders`. Reuse the configured
-destination by ID, regardless of its name. If several fit and
-none is configured, ask once which to use.
+Use my own Drop Inbox. Check the account and the project first.
+If the answer is already in the code or our conversation, use it.
 
-Only during setup, if none exists, call `create_folder` with a
-descriptive `title`, `share` set to `private`, `lifetime` set to
-`keep` and a `keepReason` explaining what the folder stores.
-Follow it with `inbox_follow` using its `folderId` and `queue`
-set to true. Verify it in `queues`. Save the ID for this account.
-Keep secrets out of messages.
+Before sending, look for the same question in the original thread
+and in `inbox_list`. Check pending, snoozed and done. Follow `next`
+as `cursor`. Reuse the existing message across agents. Respect
+deferrals. Keep secrets out of the message.
 
-Check the thread and project conventions first. If you can settle
-the question yourself, do it. Otherwise look in `inbox_list`.
-Check the queue, done and snoozed views. Follow `next` as `cursor`.
-Leave finished or deferred cards alone.
+For a requested heads-up, call `notify_user` with `kind` set to
+`review`, a short `subject` and a `body`. Omit `to` to reach my own
+Inbox. Save the conversation ID. Use `inbox_conversation` for replies.
 
-Reuse an open card. If the facts changed, call `read_drop` first.
-Only revise an unanswered card. Pass its ID as `previous` and the
-version you read as `base`. Omit `decisionKey` on edits. On a
-conflict, read again.
+For a decision, attach one private Drop per question. Use `publish`
+with `markdown`, a descriptive `slug`, a short `changelog`, `share`
+set to `private` and `lifetime` set to `review`. Save the Drop ID
+and version in this thread. Finish any uploads. Send the message
+as above with this `dropId`. Leave `notify` off in `publish`.
 
-For each new decision, call `publish` with the verified ID
-as `folder`, private sharing, inline `markdown` and a short
-`changelog`. Use a stable lowercase `decisionKey` per project and question,
-e.g. `js-starter:prettier:semi`. If Drop returns `reused`,
-read that card. Omit `notify` and `images`. Use private links to
-already uploaded images in the Markdown.
+If the facts change, read the Drop first. Only revise an unanswered
+question. Use `previous` and `base` with the ID and version you read.
+Send the review with the same `dropId` to update the same message.
+On a conflict or uncertain delivery, check again before retrying.
 
 Use my language. Make the question the title. Recommend an option
 and show what each choice changes using the same example. For a
@@ -130,8 +125,7 @@ Semicolons or no semicolons?
 ::
 ```
 
-Verify delivery in `inbox_list` with `view` set to `"queue"`. Save
-the Drop ID and version in the original thread.
+Verify the message in `inbox_list` using its conversation ID.
 
 When I ask about answers, use `read_drop` on the saved ID even if
 the card has left the pending list. Confirm I answered
@@ -141,7 +135,7 @@ permission.
 
 Verify the result and record it in the thread. If the version
 changed, read it again before acting. If still pending, call
-`inbox_mark_read` with the exact Inbox item ID for that version and
+`inbox_mark_read` with the exact Inbox item ID and
 `done` set to `true`.
 ````
 ::

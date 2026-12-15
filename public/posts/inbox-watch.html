@@ -8,6 +8,8 @@
   svg { display: block; width: 100%; height: auto }
   footer { position: absolute; inset: auto 0 0; display: flex; justify-content: center; gap: 8px; padding: 4px }
   button { font: 500 14px system-ui; padding: 0 16px; height: 40px; border: 0; border-radius: 8px; background: #f4f4f5; color: #27272a; cursor: pointer }
+  #replay { padding: 0; width: 40px }
+  #replay svg { width: 19px; margin: auto }
   button:hover { background: #e4e4e7 }
   button:focus-visible { outline: 2px solid #6d28d9 }
   text { font: 500 20px Geist, Arial, sans-serif; fill: #18181b }
@@ -137,11 +139,16 @@
   </g>
 </svg>
 <footer>
+  <button hidden id="replay" aria-label="Replay" title="Replay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 3v6h6M3 9a9 9 0 1 1 0 6" />
+    </svg>
+  </button>
   <button hidden>Pause</button>
   <button hidden>Show all</button>
 </footer>
 <script>
-  const [toggle, skip] = document.querySelectorAll('button')
+  const [replay, toggle, skip] = document.querySelectorAll('button')
   const diagram = document.querySelector('svg')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const animations = []
@@ -173,8 +180,9 @@
   let paused = false
   function sync() {
     const complete = last.playState === 'finished'
-    toggle.textContent = complete ? 'Replay' : paused ? 'Resume' : 'Pause'
-    toggle.hidden = false
+    replay.hidden = false
+    toggle.textContent = paused ? 'Resume' : 'Pause'
+    toggle.hidden = complete
     skip.hidden = complete
     for (const animation of animations) {
       if (animation.playState === 'finished') continue
@@ -187,13 +195,13 @@
     for (const animation of animations) animation.finish()
     sync()
   }
+  replay.onclick = () => {
+    for (const animation of animations) animation.currentTime = 0
+    paused = false
+    sync()
+  }
   toggle.onclick = () => {
-    if (last.playState === 'finished') {
-      for (const animation of animations) animation.currentTime = 0
-      paused = false
-    } else {
-      paused = !paused
-    }
+    paused = !paused
     sync()
   }
   skip.onclick = showAll

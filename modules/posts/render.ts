@@ -42,7 +42,7 @@ const ui = () => comarkUi({ shiki, typeset: false, chips: false, code: false, li
 const components = {
   ...ui().components,
   'inbox-watch': () => `<iframe src="/posts/inbox-watch.html" title="How a Drop vote gets back to Claude Code"
-    loading="lazy" style="display:block;width:100%;aspect-ratio:7/8;border:0"></iframe>`
+    loading="lazy" style="display:block;width:100%;aspect-ratio:7/9;border:0"></iframe>`
 }
 const plugins = () => ui().plugins
 

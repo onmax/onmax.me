@@ -16,7 +16,18 @@ I make better decisions when I sit down to answer a few questions together. And 
 
 ## Going through my inbox
 
-Say a teammate opens our sales dashboard on their laptop to download the March report. It takes them a minute to find Export in the three-dot menu.
+Say I'm setting up a new JavaScript starter. I ask Claude Code to install Prettier and send me any style choices we haven't agreed on yet.
+
+The first question in my inbox is “Semicolons or no semicolons?”
+
+- `orderPizza('pineapple')`
+- `orderPizza('pineapple');`
+
+If you want to argue about the pineapple, send me a separate card.
+
+If there's already a Prettier config, the agent can just read it. Here we're picking the default for every project we start from this template. I vote for no semicolons.
+
+The next message is about a completely different project. A teammate opens our sales dashboard on their laptop to download the March report. It takes them a minute to find Export in the three-dot menu.
 
 With the Drop extension for [Chrome](https://chromewebstore.google.com/detail/drop/odjfncmfkicfogfdjhpoccoadbmpfhdc) or [Firefox](https://addons.mozilla.org/firefox/addon/vitehub-drop/), they pin a comment to the menu. “I have to hunt for this every month. Can we put Export next to the date range?”
 
@@ -24,16 +35,9 @@ I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so 
 
 A few minutes later, there's a message from the agent in the same inbox as my teammate's comment. “Where should Export go?” I can see the two screenshots and pick one right there. That's the second card in the video.
 
-The first card is about the file itself. If I download the March report in April, what am I going to search for six months from now?
-
-- `sales-march.csv` if I remember which month the report covers.
-- `sales-april.csv` if I remember when I downloaded it.
-
-If we already have 20 reports, the agent can look at the filenames and follow the convention. But what if this is our first one? I would pick March. Someone in accounting might look for April. I want to ask them before we name every report we send them.
-
 ![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the queue](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-*I choose `sales-march.csv`, hit `J` to compare two layouts, then dictate my own answer on the last card.*
+*I vote for no semicolons, hit `J` to compare two layouts, then dictate my own answer on the last card.*
 
 I use `J` and `K` to move between messages. Each question leaves the list on the left as I answer it. I can also reply to comments, mentions and direct messages here.
 
@@ -43,9 +47,9 @@ On my phone it feels a bit like Tinder. I go through the cards one at a time and
 
 I give every agent the same `inbox` skill. It tells them how to send me a private message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox).
 
-The question goes in the subject. The agent puts everything I need to answer in the body, including what it would do and why. If I can answer the filename question now but want to ask a teammate about the layout, I can leave just the layout in my inbox.
+The question goes in the subject. The agent puts everything I need to answer in the body, including what it would do and why. If I can answer the Prettier question now but want to ask a teammate about the layout, I can leave just the layout in my inbox.
 
-If Claude Code already asked me about the filename, Codex can find that message and use my answer. I only have to answer once.
+If Claude Code already asked me about semicolons, Codex can find that message and use my answer. I only have to answer once.
 
 ## How my vote gets back to the agent
 
@@ -54,7 +58,7 @@ I type `watch "drop url"` in Claude Code, with the link to the card between the 
 ::inbox-watch
 ::
 
-In this example Haiku listens. When I vote, it tells Claude Code which card changed. Claude Code reads my answer and asks Codex to use `sales-march.csv`.
+In this example Haiku listens. When I vote, it tells Claude Code which card changed. Claude Code reads my answer and asks Codex to set `semi` to `false` in the starter's Prettier config.
 
 I use a Bash script to listen so I can leave it running without paying for model calls. I also schedule a prompt to check for missed replies every hour during the day.
 
@@ -65,7 +69,7 @@ I use a Bash script to listen so I can leave it running without paying for model
 ```text
 Read https://onmax.me/posts/an-inbox-for-my-agents and install
 the inbox skill. Set up delivery to my private Drop inbox.
-Run the filename test twice and show me the one message.
+Run the Prettier test twice and show me the one message.
 ```
 
 ::details
@@ -108,7 +112,7 @@ conflict, read again.
 For each new decision, call `publish` with the verified ID
 as `folder`, private sharing, inline `markdown` and a short
 `changelog`. Use a stable lowercase `decisionKey` per project and question,
-e.g. `analytics:sales-csv:filename-month`. If Drop returns `reused`,
+e.g. `js-starter:prettier:semi`. If Drop returns `reused`,
 read that card. Omit `notify` and `images`. Use private links to
 already uploaded images in the Markdown.
 
@@ -118,11 +122,11 @@ layout question, include both screenshots. Link the original thread.
 End with a poll with a stable ID and 2 to 6 choices.
 
 ```markdown
-::poll{#filename-month}
-Which filename should we use?
+::poll{#prettier-semi}
+Semicolons or no semicolons?
 
-- [ ] sales-march.csv {recommended}
-- [ ] sales-april.csv
+- [ ] No semicolons {recommended}
+- [ ] Use semicolons
 ::
 ```
 
@@ -146,6 +150,6 @@ changed, read it again before acting. If still pending, call
 
 In a fresh thread, send this twice before answering.
 
-> Send me a question in Drop. I downloaded the March report in April. Should we call it sales-march.csv or sales-april.csv? Once I answer, show me the filename.
+> We're setting up a new JavaScript starter. Ask me in Drop whether Prettier should add semicolons. Show me both versions of `orderPizza('pineapple')`. Once I answer, tell me which Prettier setting you'd use.
 
-You should see one card. Pick `sales-march.csv`, then tell the agent to check your inbox. It should reply with `sales-march.csv` and you should find the card in Done.
+You should see one card. Pick “No semicolons”, then tell the agent to check your inbox. It should reply with `semi: false` and you should find the card in Done.

@@ -1,49 +1,77 @@
 ---
 title: "An inbox for my agents"
-description: "How I go through decisions from my agents in my Drop inbox without reopening T3 Code, with a queue skill you can copy."
+description: "How I answer questions from Claude Code, Codex and other agents in Drop Inbox, with a video and a Queue skill you can copy."
 publishedAt: 2026-12-15
 ---
 
-"Should I go with the second option?"
+I had an agent whose job was to go through my other agents' conversations and figure out which ones were waiting for me.
 
-Three hours later, I have no idea what either option was. Now I have to find the thread in [T3 Code](https://t3.codes), scroll up, and figure out what the agent was doing.
+It took me a while to realize how silly that was. The agent asking the question already knows what it needs. And even when the other agent found the right thread, I still had to scroll up to figure out what “the second option” was. Answering took ten seconds.
 
-I already check my [Drop](https://drop.vitehub.dev) inbox a few times a day, so I started having my agents leave their questions there as cards. When I open it, I can read the question, make the call, and move on without reopening T3 Code.
+So now I ask each agent to put the question and both options in my [Drop Inbox](https://drop.vitehub.dev/inbox). I go through them a few times a day. I make better decisions when I sit down to answer a bunch of them together. In between, I can get back to work.
 
-## Going through the inbox
+## Going through my inbox
 
-My [Drop inbox](https://drop.vitehub.dev/inbox) already collects comments, @mentions, direct messages and review notifications. I can reply to a message there or open a comment right where someone left it on a document.
+[Drop](https://drop.vitehub.dev) already puts comments, @mentions, direct messages and review notifications in my inbox. I can reply there or jump to the exact paragraph someone commented on.
 
-A private folder turned into a queue works as a list of tasks. Every document published directly inside that folder shows up in your inbox in folder order. You can filter the inbox to that folder and go through your agents' questions on their own.
+I can also follow a private folder as a queue. Every drop directly inside it becomes a card. I filter my inbox to that folder, open the first card and use `J` and `K` to move to the next or previous card.
 
-Here is what a card looks like when I open it.
+Say I download the March sales report in April. Should the file be called **sales-march.csv** or **sales-april.csv**? I'd pick March. If I download the report again next month, I want the same filename.
 
-> **Which date should we use for the CSV filename?**
->
-> I recommend the invoice date. If you download the same invoice twice, you get the same filename.
->
-> Say you download a May 3 invoice on May 8.
->
-> - **Invoice date** gives you `invoice-42-2026-05-03.csv`.
-> - **Download date** gives you `invoice-42-2026-05-08.csv`. That makes today's downloads easier to spot.
+Here's what that looks like in Drop.
 
-I step through the cards with J and K. On the filename card, I click an option in the poll at the bottom, or leave a quick reply if I want something slightly different, and hit J for the next one. I can answer that one on my phone.
+![Answering three questions in Drop Inbox with a poll, a before and after comparison and a dictated reply](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-The next card might ask which columns to include in the export, or ask me to pick between two layouts for a settings page. If I want my laptop for that one, I can read it and close the tab. Reading a queue card leaves it pending, so a quick look never clears it.
+I pick `sales-march.csv`, hit `J`, zoom in on the two layouts and choose the one with Export next to the date range. One more `J` and I don't like either label, so I dictate “Use Download CSV. Save the settings automatically.”
 
-When something can wait until tomorrow, I snooze it and it comes back when it is due. If I want to park a card without finishing it, I move it into a subfolder to set it aside.
+I made up the questions for the demo. The dictation and automatic send are simulated here. That shortcut is part of my own setup.
 
-Once the agent has acted on my answer and checked the result, it marks the card as Done. I can see who finished it and restore it if I need to. If an agent publishes a new version later because the facts changed, Drop reopens the card in the inbox with a new item ID so the update does not slip past me.
+I can open a card on my phone, read it and leave it pending. If I want it back tomorrow, I snooze it. If I want to put it aside indefinitely, I move it into a subfolder. In Done I can see who finished a card and restore it. Publishing a new version brings it back to the inbox.
 
-Each card still keeps a link back to the original thread. If I ever have to click it to answer, the agent left something out.
+## What I put in my Queue skill
+
+I use [T3 Code](https://t3.codes), but Drop doesn't need a special integration with it. Claude Code, Codex or any agent connected to Drop can write the same card.
+
+The part I keep tweaking is a local skill called `queue`. My favorite rule is that if I have to open the original thread to answer, the agent left something out.
+
+For the report above I'd want three separate cards. I can settle the filename from my phone while I'm still thinking about the layout. Each card gets one question, the agent's recommendation, enough context to disagree with it and a link back to the thread. For a layout decision, that means putting both screenshots right there.
+
+If two agents ask about the filename, I want **one** card. They use the same `decisionKey`, like `analytics:sales-csv:filename-month`, and [Drop reuses the card](https://drop.vitehub.dev/docs/agents#inbox). If the facts change, the agent can update the unanswered card in place.
+
+I use the same skill in the other direction too. I have a private subfolder called `input` where I can dump a note like “Try the export on mobile and send me a couple of layouts if the button doesn't fit.” The agent can try the export straight away. I only get a card if there's a layout to pick.
+
+### How my answer gets back to the agent
+
+I don't want to pay an agent to keep asking whether I've answered yet.
+
+When an agent publishes a drop, it gets a private [watch URL](https://drop.vitehub.dev/docs/agents#watch). You can also use Drop's `watch` prompt to listen to a whole folder. I use one watch for the whole queue.
+
+I start the watch before reading the folder so I don't miss an answer that comes in while I'm going through it. A tiny script adds `&wait=25` to the URL. Drop holds the request open for up to 25 seconds and responds as soon as there's activity. The script follows the `Next` URL to pick up where it left off. No model calls while it waits.
+
+When I answer, the script wakes an agent that sends the answer back to the thread that asked. That thread checks the answer is still current, does the work I've authorized, verifies it and marks that version of the card as Done.
+
+The URL expires after two hours. I run an hourly check. It picks up missed answers, checks `input` and starts a fresh watch. The two paths share a record of who's handling each answer so they don't do the work twice.
 
 ## Set it up
 
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions`. Then ask your agent to turn it into a queue once.
+Paste this into your agent.
 
-> Find my private Decisions folder with `list_folders`. Call `inbox_follow` with its `folderId` and `queue` set to `true`. Confirm that the folder appears as a queue in `inbox_list`.
+```text
+Read https://onmax.me/posts/an-inbox-for-my-agents and set up
+the short Queue skill for me. Check which Drop account is connected.
+Create or reuse a private Decisions folder and follow it as a queue.
+Install the skill and its activation rule for this agent. Preserve
+my existing skills and instructions. Run the filename test twice
+and show me the one card in my inbox.
+```
 
-For Codex, save the following as `~/.agents/skills/queue/SKILL.md`.
+This version waits for you to tell the agent to check for answers. My listener, hourly check and `input` rules are personal additions.
+
+### If you'd rather set it up by hand
+
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and create a private folder called `Decisions`. Ask the agent to find it with `list_folders`, call `inbox_follow` with its `folderId` and `queue` set to `true`, then confirm it appears in `inbox_list`.
+
+Save the skill below in `~/.agents/skills/queue/SKILL.md` for Codex or `~/.claude/skills/queue/SKILL.md` for Claude Code.
 
 ::details
 #summary
@@ -56,8 +84,8 @@ name: queue
 description: Use to leave a decision in Drop or check my answers.
 ---
 
-Verify my personal Drop account and my private Decisions folder with
-`list_folders`. Keep secrets out of cards.
+Confirm the connected Drop account. Use `list_folders` to verify my
+private Decisions folder. Keep secrets out of cards.
 
 Check the thread and look for the same decision in `inbox_list`.
 Check the queue, done and snoozed views. Follow `next` as `cursor`.
@@ -71,7 +99,7 @@ conflict, read again.
 For each new decision, call `publish` with the Decisions folder ID
 as `folder`, private sharing, inline `markdown` and a short
 `changelog`. Use a stable `decisionKey` per project and question,
-e.g. `billing:invoice-csv:filename-date`. If Drop returns `reused`,
+e.g. `analytics:sales-csv:filename-month`. If Drop returns `reused`,
 read that card. Never send a second notification.
 
 Use my language. Ask one question, recommend an option and show what
@@ -79,11 +107,11 @@ each choice changes. Include the original thread link if available.
 End with a poll with a stable ID and 2 to 6 choices.
 
 ```markdown
-::poll{#filename-date}
-Which date should we use for the CSV filename?
+::poll{#filename-month}
+Which filename should we use?
 
-- [ ] Invoice date {recommended}
-- [ ] Download date
+- [ ] sales-march.csv {recommended}
+- [ ] sales-april.csv
 ::
 ```
 
@@ -102,18 +130,14 @@ changed, read it again before acting. Otherwise call
 ````
 ::
 
-Add this line to your `AGENTS.md`.
+Add this line to `AGENTS.md` for Codex or `CLAUDE.md` for Claude Code.
 
 > When you need a decision from me that can wait, or when I ask you to check my Drop inbox, use the `queue` skill.
 
-## Try it
+### Try it
 
-Run this prompt in a fresh thread.
+In a fresh thread, send this twice before answering.
 
-> Ask me in Drop whether the invoice CSV filename should use the invoice date or the download date. Use invoice 42, issued on May 3, 2026 and downloaded on May 8, 2026. Once I answer, just show me the filename.
+> Ask me in Drop which filename to use for the March sales report downloaded in April. Offer sales-march.csv and sales-april.csv. Use the decision key analytics:sales-csv:filename-month. Once I answer, just show me the filename.
 
-Send the same prompt twice. You should still see one card. Drop [reuses the existing card](https://drop.vitehub.dev/docs/agents#inbox) when two agents publish with the same `decisionKey`.
-
-Pick the invoice date in your Drop inbox, then tell the same agent to check your inbox. You should get `invoice-42-2026-05-03.csv` and find the card in Done.
-
-I also run a scheduled check that brings my answers back to the original thread. That part is my own automation. With the skill above, you tell the agent when to check. Either way, I can pick the second option without having to look up the first one.
+You should see one card. Pick `sales-march.csv`, then tell the agent to check your inbox. It should reply with `sales-march.csv` and you should find the card in Done.

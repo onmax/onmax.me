@@ -16,16 +16,23 @@ I make better decisions when I sit down to answer a few questions together. And 
 
 ## Going through my inbox
 
-Say I'm setting up a new JavaScript starter. I ask Claude Code to install Prettier and send me any style choices we haven't agreed on yet.
+Say I'm setting up a new JavaScript starter. I ask Claude Code to add Prettier and go work on something else. There's no config to copy yet. Whatever we pick will be the default for every project we start from this template.
 
-The first question in my inbox is “Semicolons or no semicolons?”
+When I open Drop later, the first card asks “Semicolons or no semicolons?” Claude Code shows me the same two lines from `src/index.js` formatted both ways.
 
-- `orderPizza('pineapple')`
-- `orderPizza('pineapple');`
+::code-group
+```js [No semicolons]
+import { createApp } from './app'
+export const app = createApp()
+```
 
-If you want to argue about the pineapple, send me a separate card.
+```js [Use semicolons]
+import { createApp } from './app';
+export const app = createApp();
+```
+::
 
-If there's already a Prettier config, the agent can just read it. Here we're picking the default for every project we start from this template. I vote for no semicolons.
+Claude Code recommends skipping them to match the examples in our docs. I vote for no semicolons and move on.
 
 The next message is about a completely different project. A teammate opens our sales dashboard on their laptop to download the March report. It takes them a minute to find Export in the three-dot menu.
 
@@ -35,7 +42,7 @@ I follow the dashboard's [site review](https://drop.vitehub.dev/docs/sites), so 
 
 A few minutes later, there's a message from the agent in the same inbox as my teammate's comment. “Where should Export go?” I can see the two screenshots and pick one right there. That's the second card in the video.
 
-![Clicking two poll options and dictating a reply in Drop Inbox, then seeing the completed tasks leave the inbox](/posts/drop-inbox.mp4){width=1360 height=850 poster="/posts/drop-inbox.webp"}
+![Comparing Prettier settings in tabs, voting on two questions and dictating a reply in Drop Inbox](/posts/drop-inbox.mp4){width=1360 height=850 poster="/posts/drop-inbox.webp"}
 
 *I vote for no semicolons, hit `J` to compare two layouts, then dictate my own answer on the last card.*
 
@@ -144,6 +151,6 @@ changed, read it again before acting. If still pending, call
 
 In a fresh thread, send this twice before answering.
 
-> We're setting up a new JavaScript starter. Ask me in Drop whether Prettier should add semicolons. Show me both versions of `orderPizza('pineapple')`. Once I answer, tell me which Prettier setting you'd use.
+> We're setting up a new JavaScript starter. Ask me in Drop whether Prettier should add semicolons. Use Comark UI code tabs to show both versions of the `src/index.js` example from https://onmax.me/posts/an-inbox-for-my-agents. Once I answer, tell me which Prettier setting you'd use.
 
 You should see one card. Pick “No semicolons”, then tell the agent to check your inbox. It should reply with `semi: false` and you should find the card in Done.

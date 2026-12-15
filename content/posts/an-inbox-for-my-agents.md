@@ -20,11 +20,11 @@ Say I download the March sales report in April. Should the file be called **sale
 
 Here's what that looks like in Drop.
 
-![Answering three questions in Drop Inbox with a poll, a before and after comparison and a dictated reply](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
+![Using 1 and J to answer three questions in Drop Inbox as the queue empties](/posts/queue-inbox.mp4){width=1360 height=850 poster="/posts/queue-inbox.webp"}
 
-I pick `sales-march.csv`, hit `J`, and compare the two layouts. I want Export next to the date range. One more `J` and I don't like either label, so I dictate “Use Download CSV. Save the settings automatically.”
+I press `1` for `sales-march.csv`, then `J` to see the two layouts. I want Export next to the date range, so it's `1` and `J` again. I don't like either label on the last card, so I dictate “Use Download CSV. Save the settings automatically.”
 
-I made up the questions and simulated my dictation shortcut for the demo. When I stop talking, it pastes the text and sends the reply automatically.
+Watch the list on the left. Each card disappears when the agent finishes the work and marks it as Done. I sped that part up for the demo. The questions are made up and the dictation simulates my shortcut, which sends the reply when I stop talking.
 
 I can open a card on my phone, read it and leave it pending. If I want it back tomorrow, I snooze it. If I want to put it aside indefinitely, I move it into a subfolder. In Done I can see who finished a card and restore it. Publishing a new version brings it back to the inbox.
 

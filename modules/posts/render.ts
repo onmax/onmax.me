@@ -37,9 +37,9 @@ const shiki = createLazyHighlighter({
 })
 
 // Every comark-ui block, minus the plugins that restyle plain Markdown the posts already have: app/assets/css/main.css
-// styles the article text (typeset), code keeps the site's own Shiki output (code), and @mentions, link favicons and
-// heading anchors stay plain (chips, github references, links).
-const ui = () => comarkUi({ shiki, typeset: false, chips: false, code: false, links: false, github: { references: false } })
+// styles the article text (typeset), and @mentions, link favicons and heading anchors stay plain (chips, github
+// references, links).
+const ui = () => comarkUi({ shiki, typeset: false, chips: false, links: false, github: { references: false } })
 const components = {
   ...ui().components,
   'inbox-watch': () => `<iframe src="/posts/inbox-watch.html" title="How a Drop vote gets back to Claude Code"

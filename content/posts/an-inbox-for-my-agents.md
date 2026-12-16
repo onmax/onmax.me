@@ -52,7 +52,7 @@ On my phone it feels a bit like Tinder. I go through the cards one at a time and
 
 ## What I put in my inbox skill
 
-I give every agent the same `inbox` skill. It tells them how to send me a message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox). A short heads-up is just a notification. When I need to pick an option, the agent attaches a private Drop with a poll. Both land in the same inbox.
+I give every agent the same `inbox` skill. [Everyplace](https://everyplace.dev) keeps it in sync across Claude Code, Codex and all my computers. The skill tells them how to send me a message through [Drop's MCP server](https://drop.vitehub.dev/docs/agents#inbox). A short heads-up is just a notification. When I need to pick an option, the agent attaches a private Drop with a poll. Both land in the same inbox.
 
 The question goes in the subject. The agent puts everything I need to answer in the body, including what it would do and why. If I can answer the Prettier question now but want to ask a teammate about the layout, I can leave just the layout in my inbox.
 
@@ -151,6 +151,6 @@ changed, read it again before acting. If still pending, call
 
 In a fresh thread, send this twice before answering.
 
-> We're setting up a new JavaScript starter. Ask me in Drop whether Prettier should add semicolons. Use Comark UI code tabs to show both versions of the `src/index.js` example from https://onmax.me/posts/an-inbox-for-my-agents. Once I answer, tell me which Prettier setting you'd use.
+> Ask me in Drop whether Prettier should add semicolons. Once I answer, tell me which setting you'd use.
 
 You should see one card. Pick “No semicolons”, then tell the agent to check your inbox. It should reply with `semi: false` and you should find the card in Done.

@@ -166,8 +166,9 @@ section[id] {
   color: var(--ui-text-highlighted);
 }
 
-.article-body > :where(pre),
-.article-body :where([data-tabs-code] > .ct-panel > pre) {
+/* comark-code wraps each block in .ck to hold its Copy and Wrap buttons */
+.article-body > :where(.ck) > :where(pre),
+.article-body :where([data-tabs-code] > .ct-panel > .ck > pre) {
   overflow-x: auto;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ui-border);
@@ -178,10 +179,22 @@ section[id] {
   line-height: 1.7;
 }
 
-.article-body :where([data-tabs-code] > .ct-panel > pre) {
+.article-body :where([data-tabs-code] > .ct-panel > .ck > pre) {
   border-start-start-radius: 0;
   border-start-end-radius: 0;
   padding-inline: 0.875rem;
+}
+
+/* The buttons float over the block's top right corner: same surface as the block, inside its border */
+.article-body .ck {
+  --ck-surface: var(--ui-bg-muted);
+}
+
+@media (hover: hover) {
+  .article-body .ck > .ck-bar {
+    margin: 1px;
+    border-start-end-radius: calc(var(--ui-radius) * 3 - 1px);
+  }
 }
 
 /* Shiki writes the light theme inline and the dark one as --shiki-dark */
@@ -232,7 +245,7 @@ section[id] {
   border-radius: calc(var(--ui-radius) * 3);
 }
 
-.article-body .cdt-summary > span {
+.article-body .cdt-summary > span:not(.cdt-chevron) {
   display: flex;
   flex: 1;
   align-items: baseline;

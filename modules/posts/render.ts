@@ -27,7 +27,10 @@ const shiki = createLazyHighlighter({
     css: () => import('shiki/langs/css.mjs'),
     javascript: () => import('shiki/langs/javascript.mjs'),
     markdown: () => import('shiki/langs/markdown.mjs'),
-    typescript: () => import('shiki/langs/typescript.mjs')
+    svelte: () => import('shiki/langs/svelte.mjs'),
+    tsx: () => import('shiki/langs/tsx.mjs'),
+    typescript: () => import('shiki/langs/typescript.mjs'),
+    vue: () => import('shiki/langs/vue.mjs')
   },
   aliases: { js: 'javascript', ts: 'typescript', sh: 'bash', md: 'markdown' },
   themes: {

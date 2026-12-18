@@ -52,6 +52,10 @@ defineProps(propsOf(TrailCard))
   background: var(--ink) url(/images/posts/markshape/vista.webp) no-repeat center top / 100% auto;
   color: var(--paper);
   text-align: center;
+  box-shadow: 0 6px 12px -5px #09061566, 0 38px 70px -24px #080718aa;
+}
+
+.trail[data-variant='outline'] {
   box-shadow: 0 0 0 1px #fff3, 0 6px 12px -5px #09061566, 0 38px 70px -24px #080718aa;
 }
 

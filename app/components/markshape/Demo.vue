@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EditorPreview } from 'vitehub-ui/editor-preview'
+import { EditorPreview } from '@vite-hub/ui/editor-preview'
 import { createMarkdownParser } from 'comark'
 import { nodesOf, safeParse, type Issue, type Node } from 'markshape'
 import { comark, sourceOf, type ComarkChild, type ComarkNode } from 'markshape/comark'
@@ -129,7 +129,7 @@ function stay(event: MouseEvent) {
 
 <style>
 @import "@vite-hub/kit/styles/default.scoped.css" layer(kit);
-@import "vitehub-ui/styles/core.css";
+@import "@vite-hub/ui/styles/core.css";
 
 /* On a phone the block's name would break at its hyphen */
 .md-demo .cev-name {

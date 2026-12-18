@@ -1,4 +1,3 @@
-import { cms } from 'vite-hub/cms'
 import { defineContent } from 'vite-hub/content'
 import { documents } from 'vite-hub/content/collections'
 import { z } from 'zod'
@@ -42,7 +41,7 @@ const posts = documents({
 })
 
 export default defineContent({
-  extends: [cms, { repo: 'onmax/onmax.me', branch: 'main' }],
+  store: { repo: 'onmax/onmax.me', branch: 'main' },
   collections: { posts },
   // Posts are public, so the readers skip authorize and keep their cache headers
   access: 'public',

@@ -168,7 +168,7 @@ section[id] {
 
 /* comark-code wraps each block in .ck to hold its Copy and Wrap buttons */
 .article-body > :where(.ck) > :where(pre),
-.article-body :where([data-tabs-code] > .ct-panel > .ck > pre) {
+.article-body :where(.ct-panel > .ck > pre) {
   overflow-x: auto;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ui-border);

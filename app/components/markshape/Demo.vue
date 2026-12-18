@@ -2,7 +2,7 @@
 import { EditorPreview } from 'vitehub-ui/editor-preview'
 import { createMarkdownParser } from 'comark'
 import { nodesOf, safeParse, type Issue, type Node } from 'markshape'
-import { comark, sourceOf, type ComarkChild } from 'markshape/comark'
+import { comark, sourceOf, type ComarkChild, type ComarkNode } from 'markshape/comark'
 import { Nodes } from 'markshape/vue'
 import { TrailCard, type Trail } from './trail-card'
 
@@ -28,7 +28,8 @@ const issues = shallowRef<Pick<Issue, 'message'>[]>([])
 const paths = shallowRef<{ card: string, title?: string, stats?: string, body: (string | undefined)[] }>()
 const parse = createMarkdownParser({ autoUnwrap: false, headingIds: false, autoClose: false })
 const reader = comark()
-const elements = (nodes: ComarkChild[]) => nodes.filter(node => Array.isArray(node))
+// A comment is an array too, with null where an element has its name
+const elements = (nodes: ComarkChild[]) => nodes.filter((node): node is ComarkNode => Array.isArray(node) && node[0] !== null)
 let run = 0
 
 watch(source, async (markdown) => {
@@ -45,7 +46,7 @@ watch(source, async (markdown) => {
   const result = safeParse(TrailCard, reader.from(node))
   issues.value = result.issues
   if (!result.success) return
-  const inside = elements(node.slice(2))
+  const inside = elements(node.slice(2) as ComarkChild[])
   const at = (part?: Node) => {
     const child = part ? inside.indexOf(sourceOf(part)!) : -1
     return child < 0 ? undefined : `${index}.${child}`

@@ -155,6 +155,16 @@ function stay(event: MouseEvent) {
   margin-inline: 0;
   padding-inline: 0;
 }
+
+/* The editor's grain texture tints only the block's width, which reads as a patch of another color */
+.md-demo .vh-markdown-editor-content {
+  background-image: none;
+}
+
+/* The block's line already sits above the title, so the title's own top margin is only a gap */
+.md-demo .cev-body > :first-child {
+  margin-top: 0.25rem;
+}
 </style>
 
 <style scoped>

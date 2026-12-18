@@ -238,6 +238,23 @@ section[id] {
 
 /* A live demo (app/pages/posts/[...slug].vue mounts it) is wider than the text column on a wide screen. The box has its
    size before the demo loads, so the text under it stays where it is. */
+/* comark-ui's script collapses the tabs to the active panel once it runs. Until then the server's markup stacks every
+   panel, and the page below jumps up by their height. Draw the collapsed state from the first paint. */
+@media (scripting: enabled) {
+  .article-body .ct .ct-list {
+    display: flex;
+  }
+
+  .article-body .ct .ct-caption,
+  .article-body .ct .ct-panel[data-inactive] {
+    display: none;
+  }
+
+  .article-body .ct .ct-panel {
+    margin-top: var(--ct-gap, 0.75rem);
+  }
+}
+
 .live-demo {
   display: grid;
   min-height: 56rem;

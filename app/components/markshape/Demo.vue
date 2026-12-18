@@ -88,7 +88,6 @@ function stay(event: MouseEvent) {
     v-if="trail && paths"
     v-model="source"
     class="ui-sdk md-demo"
-    window-url="console.vitehub.dev/cms/trails/marmot-ridge-loop"
     :url="`trails.example${trail.href ?? ''}`"
     editor-label="Markdown of the trail card"
     preview-label="The trail card it renders"
@@ -135,11 +134,35 @@ function stay(event: MouseEvent) {
 .md-demo .cev-name {
   white-space: nowrap;
 }
+
+/* The block is the document here, so its box goes and its name and props stay as a line above the Markdown */
+.md-demo .cev-block {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.md-demo .cev-bar {
+  padding-inline: 0;
+  border-bottom: 0;
+}
+
+.md-demo .cev-body {
+  padding-inline: 0;
+}
+
+.md-demo .cev-block [data-comark-slot] {
+  margin-inline: 0;
+  padding-inline: 0;
+}
 </style>
 
 <style scoped>
 .md-demo {
   height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
 }
 
 .md-issues {

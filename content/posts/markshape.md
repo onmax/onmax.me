@@ -14,7 +14,7 @@ The code is at [words-with-agents/markshape](https://github.com/words-with-agent
 
 ## One trail card, end to end
 
-One block, five views: the schema that describes it, the component in Vue and in React, the Markdown a person or agent writes, and the card a reader sees.
+One block, six views: the schema that describes it, the component in Vue and in React, the Markdown a person or agent writes, the same Markdown in a rich editor, and the card a reader sees.
 
 ::tabs
 :::tabs-item{label="Schema" icon="logos:typescript-icon"}
@@ -97,6 +97,10 @@ Save the [map](/map) offline.
 ```
 :::
 
+:::tabs-item{label="Editor" icon="lucide:square-pen"}
+![The same trail card open in the ViteHub CMS rich editor: the block name and its props on top, then the heading, the paragraph, the list and the quote as editable text, with a formatting toolbar over the selected words.](/images/posts/markshape-trail-editor.webp){width=440 height=495}
+:::
+
 :::tabs-item{label="Rendered" icon="lucide:eye"}
 ![A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks.](/images/posts/markshape-trail-card.webp){width=440 height=495}
 :::
@@ -127,38 +131,19 @@ Options narrow the grammar inside a fragment, such as `m.entry({ label: m.text()
 
 ### The reader
 
-Pass a parsed block to `m.safeParse(TrailCard, block)`:
-
 ```ts
 const { output, issues } = m.safeParse(TrailCard, block);
 ```
 
-`safeParse` returns the typed output and an array of issues, and never throws. When a block has a mistake, it keeps every valid fragment and records the problems in `issues`, so the page still renders what it can.
+`safeParse` never throws. A block with a mistake keeps every valid fragment and lists the problems in `issues`, so the page still renders what it can.
 
 ### Component props
 
-The schema types your renderer's props, as the Vue and React tabs above show. In Vue, `defineProps(propsOf(TrailCard))` declares the props from the schema, because Vue's compiler cannot resolve an inferred type inside `defineProps<Trail>()`. In React, `Trail` plugs into `Props<Trail>`, where `body` arrives as `children`. `<Nodes>` renders inline fragments (named `Nodes` since React uses `Fragment`).
-
-Svelte gets them from `markshape/svelte`, with `body` mapped to a snippet:
-
-```svelte
-<script lang="ts">
-  import { Nodes, type Props } from "markshape/svelte";
-  import type { Trail } from "./trail-card";
-  let { variant, href, title, stats, children }: Props<Trail> = $props();
-</script>
-<article data-variant={variant}>
-  <h2>{#if href}<a {href}>{title}</a>{:else}{title}{/if}</h2>
-  <dl>{#each stats as s (s.label)}<div><dt>{s.label}</dt><dd><Nodes of={s.value} /></dd></div>{/each}</dl>
-  {@render children?.()}
-</article>
-```
-
-`stats` arrives as `{ label: string; value: Nodes }[]`, and only `m.rest()` goes to the default slot. One rule splits them: if the component branches on it, it is data; if a writer can bold it, it is nodes. Bold `**9 km**` reaches `<dd>` without parsing text or `:deep(ul)`.
+`stats` arrives as `{ label: string; value: Nodes }[]` and only `m.rest()` goes to the default slot. If the component branches on a value, it is data; if a writer can bold it, it is nodes, and `<Nodes>` renders them. Vue declares the props with `defineProps(propsOf(TrailCard))`; React and Svelte type them with `Props<Trail>`.
 
 ### Agent instructions
 
-`m.library([TrailCard]).prompt()` generates short Markdown instructions per block: its description, its props, and its fragments in order with their limits:
+`m.library([TrailCard]).prompt()` writes what an agent needs to know about each block:
 
 ```md
 ### `::trail-card`
@@ -167,21 +152,21 @@ Props: `href` (optional URL), `variant` (`"plain"` | `"outline"`, default `"plai
 Fragments: heading (`title`), 1 to 4 bullet items as `Label: value` (`stats`), optional body (`body`).
 ```
 
-Give the block an `example` and it is checked against the schema and printed below these lines. Instructions load per block when an agent writes that block or hits a diagnostic, keeping unused specs out of the prompt.
+The instructions load per block, when an agent writes that block or hits a diagnostic.
 
 ### Diagnostics
 
-If a writer or agent forgets the colon in the second stat and writes `- Climb **640 m** rocky climb`, `markshape` produces:
+Forget the colon in the second stat and you get one sentence that names the block and the fix:
 
 ```text
 trail-card "Marmot Ridge Loop", stats item 2: "Climb 640 m rocky climb" has no colon. Write it as "Climb: 640 m rocky climb".
 ```
 
-Each diagnostic is one sentence that names the block the way a reader finds it and states the fix. Every issue also carries a structured path such as `["stats", 1]` for linters and editors.
+Every issue also carries a path such as `["stats", 1]` for linters and editors.
 
 ### Writing Markdown
 
-`m.write(TrailCard, data)` writes a block back to Markdown from typed data through the same adapter. An editor form updates `variant` or a stat without touching the rest of the file.
+`m.write(TrailCard, data)` writes typed data back to Markdown, so an editor form can change `variant` or a stat without touching the rest of the file.
 
 ## Where a block lives: three adapters
 

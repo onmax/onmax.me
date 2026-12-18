@@ -14,7 +14,7 @@ The code is at [words-with-agents/markshape](https://github.com/words-with-agent
 
 ## One trail card, end to end
 
-One block, six views: the schema that describes it, the component in Vue and in React, the Markdown a person or agent writes, the same Markdown in a rich editor, and the card a reader sees.
+One block, four views: the schema that describes it, the component in Vue and in React, and the Markdown a person or agent writes. Under them that Markdown is live: edit it on the left and the card on the right follows.
 
 ::tabs
 :::tabs-item{label="Schema" icon="logos:typescript-icon"}
@@ -96,14 +96,9 @@ Save the [map](/map) offline.
 ::
 ```
 :::
+::
 
-:::tabs-item{label="Editor" icon="lucide:square-pen"}
-![The same trail card open in the ViteHub CMS rich editor: the block name and its props on top, then the heading, the paragraph, the list and the quote as editable text, with a formatting toolbar over the selected words.](/images/posts/markshape-trail-editor.webp){width=440 height=495}
-:::
-
-:::tabs-item{label="Rendered" icon="lucide:eye"}
-![A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks.](/images/posts/markshape-trail-card.webp){width=440 height=495}
-:::
+::markshape-demo
 ::
 
 That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.rest()` collects any remaining Markdown.

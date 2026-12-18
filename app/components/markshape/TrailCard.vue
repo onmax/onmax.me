@@ -85,13 +85,13 @@ h2 a::after {
 .trail :deep(> p) {
   margin: 0;
   color: #fffbef;
-  font: 510 calc(30 * var(--u)) / 1.35 Geist, sans-serif;
+  font: 500 calc(30 * var(--u)) / 1.35 Geist, sans-serif;
   letter-spacing: -0.01em;
 }
 
 .trail :deep(> p a) {
   color: #ffe39c;
-  font-weight: 620;
+  font-weight: 600;
   text-decoration-thickness: calc(2 * var(--u));
   text-underline-offset: calc(5 * var(--u));
 }
@@ -143,15 +143,16 @@ dt {
 
 dd {
   display: grid;
+  gap: calc(6 * var(--u));
   margin: 0;
   color: #ced5db;
-  font: 460 calc(26 * var(--u)) / 1.1 Geist, sans-serif;
+  font: 400 calc(26 * var(--u)) / 1.1 Geist, sans-serif;
   letter-spacing: -0.02em;
 }
 
 dd :deep(strong) {
   color: var(--paper);
-  font: 700 calc(49 * var(--u)) / 1.08 Geist, sans-serif;
+  font: 600 calc(49 * var(--u)) / 1.08 Geist, sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.05em;
 }
@@ -168,6 +169,7 @@ dd :deep(strong) {
 }
 
 .trail :deep(> blockquote p) {
+  position: relative;
   margin: 0 0 calc(15 * var(--u)) calc(3 * var(--u));
   max-width: 62%;
   font: 600 calc(51 * var(--u)) / 1.1 Caveat, cursive;
@@ -176,6 +178,18 @@ dd :deep(strong) {
 
 .trail :deep(> blockquote em) {
   font-style: normal;
+}
+
+/* The arrow from the quote to the marmot. Out of the flow, so it never wraps the quote. */
+.trail :deep(> blockquote p)::after {
+  content: '';
+  position: absolute;
+  bottom: calc(-22 * var(--u));
+  left: calc(100% + 18 * var(--u));
+  width: calc(105 * var(--u));
+  height: calc(49 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 49'%3E%3Cpath d='M3 19 Q42 47 97 6M77 6l22-2-9 21' fill='none' stroke='%23ffba7d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  rotate: 4deg;
 }
 
 .trail :deep(> blockquote)::after {

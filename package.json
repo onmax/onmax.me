@@ -30,6 +30,7 @@
     "comark-ui": "0.16.1",
     "drizzle-orm": "1.0.0-rc.5",
     "lru-cache": "^11.5.3",
+    "markshape": "0.0.1",
     "nuxt": "npm:nuxt-nightly@5.0.0-2611052317-a04317f",
     "nuxt-og-image": "7.0.7",
     "shiki": "^4.5.0",

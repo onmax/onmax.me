@@ -34,6 +34,18 @@ useHead({
   // Comark's runtimes for what the post uses, such as annotate's copy button and zoom
   script: post.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' }))
 })
+
+// A post component such as ::markshape-demo leaves a <div data-live="name"> around a picture. Its live version mounts
+// inside once the page runs, in its own chunk, so only the posts that have one load it.
+const live: Record<string, Component> = {
+  'markshape-demo': defineAsyncComponent(() => import('~/components/markshape/Demo.vue'))
+}
+const body = useTemplateRef('body')
+const mounts = shallowRef<{ to: HTMLElement, is: Component }[]>([])
+onMounted(() => {
+  mounts.value = [...body.value!.querySelectorAll<HTMLElement>('[data-live]')]
+    .map(to => ({ to, is: live[to.dataset.live!]! }))
+})
 </script>
 
 <template>
@@ -54,10 +66,18 @@ useHead({
     </header>
 
     <div
+      ref="body"
       class="article-body enter mt-10"
       style="--i: 1"
       v-html="post.html"
     />
+    <Teleport
+      v-for="mount in mounts"
+      :key="mount.to.dataset.live"
+      :to="mount.to"
+    >
+      <component :is="mount.is" />
+    </Teleport>
 
     <NuxtLink
       to="/posts"

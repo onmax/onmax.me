@@ -65,6 +65,9 @@ importers:
       lru-cache:
         specifier: ^11.5.3
         version: 11.5.3
+      markshape:
+        specifier: 0.0.1
+        version: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       nuxt:
         specifier: npm:nuxt-nightly@5.0.0-2611052317-a04317f
         version: nuxt-nightly@5.0.0-2611052317-a04317f(2147a1c6abc518bdb8ea1be13f3b90c8)
@@ -6407,6 +6410,28 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
+  markshape@0.0.1:
+    resolution: {integrity: sha512-8sbPnyzApoVsg6sXxyisBKjHx7kyeIhZcOLa0Z+gj+CEIt7Ny8Hwldq8oAyomq8h4hGdQlPK0/8SDsubDiUqpA==}
+    engines: {node: '>=22.20.0'}
+    hasBin: true
+    peerDependencies:
+      comark: ^0.10.1
+      react: ^19.0.0
+      svelte: ^5.0.0
+      vite-doctor: ^0.3.3
+      vue: ^3.3.0
+    peerDependenciesMeta:
+      comark:
+        optional: true
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vite-doctor:
+        optional: true
+      vue:
+        optional: true
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -7283,6 +7308,10 @@ packages:
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
+
+  readerly@0.2.1:
+    resolution: {integrity: sha512-X/pWFdwo8qiapnDCgKw6A2NClwTjJQGn/lzZWcobIJZm+7B7s7z2JC/slefwm5rSxM5rc9WoxpVVptpYGL/oVQ==}
+    engines: {node: '>=22.12.0'}
 
   redis-errors@1.2.0:
     resolution: {integrity: sha512-1qny3OExCf0UvUV/5wpYKf2YwPcOqXzkwKKSmKHiE6ZMQs5heeE/c8eXK+PNllPvmjgAbfnsbpkGZWy8cBpn9w==}
@@ -11878,7 +11907,6 @@ snapshots:
   '@types/debug@4.1.13':
     dependencies:
       '@types/ms': 2.1.0
-    optional: true
 
   '@types/esrecurse@4.3.1': {}
 
@@ -11897,8 +11925,7 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  '@types/ms@2.1.0':
-    optional: true
+  '@types/ms@2.1.0': {}
 
   '@types/node@24.19.2':
     dependencies:
@@ -13916,7 +13943,6 @@ snapshots:
   decode-named-character-reference@1.3.0:
     dependencies:
       character-entities: 2.0.2
-    optional: true
 
   decompress-response@6.0.0:
     dependencies:
@@ -15546,8 +15572,7 @@ snapshots:
   lodash@4.18.1:
     optional: true
 
-  longest-streak@3.1.0:
-    optional: true
+  longest-streak@3.1.0: {}
 
   lru-cache@10.4.3:
     optional: true
@@ -15619,10 +15644,23 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 3.0.0
 
-  markdown-table@3.1.0:
-    optional: true
+  markdown-table@3.1.0: {}
 
   marked@17.0.6: {}
+
+  markshape@0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)):
+    dependencies:
+      mdast-util-from-markdown: 2.1.0
+      mdast-util-gfm: 3.1.0
+      micromark-extension-gfm: 3.0.0
+      readerly: 0.2.1
+      yaml: 2.9.1
+    optionalDependencies:
+      comark: 0.10.1
+      react: 19.3.1
+      vue: 3.5.45(typescript@5.9.3)
+    transitivePeerDependencies:
+      - supports-color
 
   math-intrinsics@1.1.0: {}
 
@@ -15632,7 +15670,6 @@ snapshots:
       escape-string-regexp: 5.0.0
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
-    optional: true
 
   mdast-util-from-markdown@2.1.0:
     dependencies:
@@ -15650,7 +15687,6 @@ snapshots:
       unist-util-stringify-position: 4.0.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-autolink-literal@2.1.0:
     dependencies:
@@ -15659,7 +15695,6 @@ snapshots:
       devlop: 1.1.0
       mdast-util-find-and-replace: 3.0.4
       micromark-util-character: 2.1.1
-    optional: true
 
   mdast-util-gfm-footnote@2.1.0:
     dependencies:
@@ -15670,7 +15705,6 @@ snapshots:
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-strikethrough@2.0.1:
     dependencies:
@@ -15679,7 +15713,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-table@2.0.1:
     dependencies:
@@ -15692,7 +15725,6 @@ snapshots:
       unist-util-visit: 5.2.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-task-list-item@2.0.1:
     dependencies:
@@ -15702,7 +15734,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm@3.1.0:
     dependencies:
@@ -15715,13 +15746,11 @@ snapshots:
       mdast-util-to-markdown: 2.2.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-phrasing@4.1.0:
     dependencies:
       '@types/mdast': 4.0.4
       unist-util-is: 6.0.1
-    optional: true
 
   mdast-util-to-hast@13.2.1:
     dependencies:
@@ -15748,12 +15777,10 @@ snapshots:
       micromark-util-html-tag-name: 2.0.1
       unist-util-visit: 5.2.0
       zwitch: 2.0.4
-    optional: true
 
   mdast-util-to-string@4.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-    optional: true
 
   mdn-data@2.27.1: {}
 
@@ -15793,7 +15820,6 @@ snapshots:
       micromark-util-subtokenize: 2.1.0
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-autolink-literal@2.1.0:
     dependencies:
@@ -15801,7 +15827,6 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-footnote@2.1.0:
     dependencies:
@@ -15813,7 +15838,6 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-strikethrough@2.1.0:
     dependencies:
@@ -15823,7 +15847,6 @@ snapshots:
       micromark-util-resolve-all: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-table@2.1.2:
     dependencies:
@@ -15832,12 +15855,10 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-tagfilter@2.0.0:
     dependencies:
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-task-list-item@2.1.0:
     dependencies:
@@ -15846,7 +15867,6 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm@3.0.0:
     dependencies:
@@ -15858,14 +15878,12 @@ snapshots:
       micromark-extension-gfm-task-list-item: 2.1.0
       micromark-util-combine-extensions: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-factory-destination@2.0.1:
     dependencies:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-factory-label@2.0.1:
     dependencies:
@@ -15873,13 +15891,11 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-factory-space@2.1.0:
     dependencies:
       micromark-util-character: 2.1.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-factory-title@2.0.1:
     dependencies:
@@ -15887,7 +15903,6 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-factory-whitespace@2.0.1:
     dependencies:
@@ -15895,7 +15910,6 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-character@2.1.1:
     dependencies:
@@ -15905,25 +15919,21 @@ snapshots:
   micromark-util-chunked@2.0.1:
     dependencies:
       micromark-util-symbol: 2.0.1
-    optional: true
 
   micromark-util-classify-character@2.0.1:
     dependencies:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-combine-extensions@2.0.1:
     dependencies:
       micromark-util-chunked: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-decode-numeric-character-reference@2.0.2:
     dependencies:
       micromark-util-symbol: 2.0.1
-    optional: true
 
   micromark-util-decode-string@2.0.1:
     dependencies:
@@ -15931,27 +15941,22 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-decode-numeric-character-reference: 2.0.2
       micromark-util-symbol: 2.0.1
-    optional: true
 
   micromark-util-edit-map@1.0.0:
     dependencies:
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-encode@2.0.1: {}
 
-  micromark-util-html-tag-name@2.0.1:
-    optional: true
+  micromark-util-html-tag-name@2.0.1: {}
 
   micromark-util-normalize-identifier@2.0.1:
     dependencies:
       micromark-util-symbol: 2.0.1
-    optional: true
 
   micromark-util-resolve-all@2.0.1:
     dependencies:
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-sanitize-uri@2.0.1:
     dependencies:
@@ -15965,7 +15970,6 @@ snapshots:
       micromark-util-chunked: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-util-symbol@2.0.1: {}
 
@@ -15993,7 +15997,6 @@ snapshots:
       micromark-util-types: 2.0.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   micromatch@4.0.8:
     dependencies:
@@ -17067,6 +17070,8 @@ snapshots:
     optional: true
 
   readdirp@5.1.1: {}
+
+  readerly@0.2.1: {}
 
   redis-errors@1.2.0:
     optional: true

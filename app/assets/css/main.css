@@ -240,7 +240,7 @@ section[id] {
    size before the demo loads, so the text under it stays where it is. */
 .live-demo {
   display: grid;
-  min-height: 52rem;
+  min-height: 56rem;
   margin-block: 2rem;
 }
 
@@ -258,7 +258,7 @@ section[id] {
 @media (min-width: 64rem) {
   .live-demo {
     width: min(68rem, 100vw - 3rem);
-    height: 36rem;
+    height: 40rem;
     min-height: 0;
     margin-inline: calc(50% - min(34rem, 50vw - 1.5rem));
   }

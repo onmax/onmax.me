@@ -36,15 +36,23 @@ useHead({
 })
 
 // A post component such as ::markshape-demo leaves a <div data-live="name"> around a picture. Its live version mounts
-// inside once the page runs, in its own chunk, so only the posts that have one load it.
+// inside when the reader scrolls near it, in its own chunk, so only who gets there loads it.
 const live: Record<string, Component> = {
   'markshape-demo': defineAsyncComponent(() => import('~/components/markshape/Demo.vue'))
 }
 const body = useTemplateRef('body')
 const mounts = shallowRef<{ to: HTMLElement, is: Component }[]>([])
 onMounted(() => {
-  mounts.value = [...body.value!.querySelectorAll<HTMLElement>('[data-live]')]
-    .map(to => ({ to, is: live[to.dataset.live!]! }))
+  const near = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue
+      const to = target as HTMLElement
+      near.unobserve(to)
+      mounts.value = [...mounts.value, { to, is: live[to.dataset.live!]! }]
+    }
+  }, { rootMargin: '200px 0px' })
+  body.value!.querySelectorAll('[data-live]').forEach(to => near.observe(to))
+  onBeforeUnmount(() => near.disconnect())
 })
 </script>
 

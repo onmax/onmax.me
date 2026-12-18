@@ -4,6 +4,8 @@ export default defineNuxtConfig({
   $development: { image: { provider: 'ipx' } },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  // Tiptap's node views (the editor in the markshape demo) hand over their content through the options API
+  vue: { optionsApi: true },
   site: { url: 'https://onmax.me', name: 'Maxi García' },
   // Source lives in /app (pages, components, app.vue, etc.)
   srcDir: 'app/',

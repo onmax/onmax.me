@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { safeParse, type Issue } from 'markshape'
-import { comark } from 'markshape/comark'
+import { EditorPreview } from 'vitehub-ui/editor-preview'
+import { createMarkdownParser } from 'comark'
+import { nodesOf, safeParse, type Issue, type Node } from 'markshape'
+import { comark, sourceOf, type ComarkChild } from 'markshape/comark'
 import { Nodes } from 'markshape/vue'
 import { TrailCard, type Trail } from './trail-card'
 
@@ -21,36 +23,94 @@ Save the [map](/map) offline.
 // The card keeps the last Markdown that passed the schema, so a half-typed line shows its diagnostic beside a whole card
 const trail = shallowRef<Trail>()
 const issues = shallowRef<Pick<Issue, 'message'>[]>([])
+// Where each part of the card sits in the Markdown, as EditorPreview links them: "0" is the first block of the
+// document, "0.2" the third block inside it
+const paths = shallowRef<{ card: string, title?: string, stats?: string, body: (string | undefined)[] }>()
+const parse = createMarkdownParser({ autoUnwrap: false, headingIds: false, autoClose: false })
 const reader = comark()
+const elements = (nodes: ComarkChild[]) => nodes.filter(node => Array.isArray(node))
 let run = 0
 
 watch(source, async (markdown) => {
   const id = ++run
-  const blocks = await reader.read(markdown)
+  const blocks = elements((await parse(markdown)).nodes)
   // Comark parses asynchronously, so an older read can finish after a newer one
   if (id !== run) return
-  const block = blocks.find(block => block.name === 'trail-card')
-  if (!block) {
+  const index = blocks.findIndex(node => node[0] === 'trail-card')
+  const node = blocks[index]
+  if (!node) {
     issues.value = [{ message: 'No trail-card here. Start the block with ::trail-card and close it with ::' }]
     return
   }
-  const result = safeParse(TrailCard, block)
+  const result = safeParse(TrailCard, reader.from(node))
   issues.value = result.issues
-  if (result.success) trail.value = result.output
+  if (!result.success) return
+  const inside = elements(node.slice(2))
+  const at = (part?: Node) => {
+    const child = part ? inside.indexOf(sourceOf(part)!) : -1
+    return child < 0 ? undefined : `${index}.${child}`
+  }
+  trail.value = result.output
+  paths.value = {
+    card: `${index}`,
+    title: at(nodesOf(result.output, 'title')[0]),
+    stats: at(nodesOf(result.output, 'stats')[0]),
+    body: result.output.body.map(at)
+  }
 }, { immediate: true })
+
+// TrailCard is the component of the post's "Vue" tab and knows nothing about the editor, so the link goes on its
+// elements once they are drawn. tabindex lets the keyboard reach each part: Enter moves the caret to its Markdown.
+const view = useTemplateRef('view')
+watchPostEffect(() => {
+  const card = view.value?.querySelector('.trail')
+  if (!card || !paths.value) return
+  const { title, stats, body } = paths.value
+  const link = (element: Element | null | undefined, path?: string) => {
+    if (!element || !path) return
+    element.setAttribute('data-source-path', path)
+    element.setAttribute('tabindex', '0')
+  }
+  link(card.querySelector('h2'), title)
+  card.querySelectorAll('dl > div').forEach((stat, item) => link(stat, stats && `${stats}.${item}`))
+  card.querySelectorAll(':scope > dl ~ *').forEach((element, item) => link(element, body[item]))
+})
+
+// The card's links are whatever the reader types, and this site has no /hike to go to
+function stay(event: MouseEvent) {
+  if ((event.target as Element).closest('a')) event.preventDefault()
+}
 </script>
 
 <template>
-  <div
-    v-if="trail"
-    class="md-demo"
+  <EditorPreview
+    v-if="trail && paths"
+    v-model="source"
+    class="ui-sdk md-demo"
+    window-url="console.vitehub.dev/cms/trails/marmot-ridge-loop"
+    :url="`trails.example${trail.href ?? ''}`"
+    editor-label="Markdown of the trail card"
+    preview-label="The trail card it renders"
   >
-    <div class="md-edit">
-      <textarea
-        v-model="source"
-        aria-label="Markdown of the trail card"
-        spellcheck="false"
-      />
+    <div
+      ref="view"
+      class="md-view"
+      :data-source-path="paths.card"
+      @click="stay"
+    >
+      <MarkshapeTrailCard
+        :href="trail.href"
+        :variant="trail.variant"
+        :title="trail.title"
+        :stats="trail.stats"
+      >
+        <Nodes :of="trail.body" />
+      </MarkshapeTrailCard>
+    </div>
+    <template
+      v-if="issues.length"
+      #status
+    >
       <ul
         class="md-issues"
         role="status"
@@ -62,65 +122,34 @@ watch(source, async (markdown) => {
           {{ issue.message }}
         </li>
       </ul>
-    </div>
-    <div
-      class="md-view"
-      :data-stale="issues.length > 0 || undefined"
-    >
-      <MarkshapeTrailCard
-        :href="trail.href"
-        :variant="trail.variant"
-        :title="trail.title"
-        :stats="trail.stats"
-      >
-        <Nodes :of="trail.body" />
-      </MarkshapeTrailCard>
-    </div>
-  </div>
+    </template>
+  </EditorPreview>
 </template>
+
+<style>
+@import "@vite-hub/kit/styles/default.scoped.css" layer(kit);
+@import "vitehub-ui/styles/core.css";
+
+/* On a phone the block's name would break at its hyphen */
+.md-demo .cev-name {
+  white-space: nowrap;
+}
+</style>
 
 <style scoped>
 .md-demo {
-  display: grid;
-  gap: 1rem;
   height: 100%;
 }
 
-.md-edit {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-height: 20rem;
-}
-
-textarea {
-  resize: none;
-  padding: 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: calc(var(--ui-radius) * 3);
-  background: var(--ui-bg-muted);
-  font: 0.8125rem / 1.7 var(--font-mono);
-}
-
 .md-issues {
-  font-size: 0.8125rem;
-  line-height: 1.5;
   color: var(--ui-error);
 }
 
-.md-issues li {
-  margin-top: 0.5rem;
-}
-
 .md-view {
-  align-self: center;
-  width: 100%;
-  max-width: 30rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 64rem) {
-  .md-demo {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
+  /* The outline of the linked part, in the card's own orange so it shows on the night sky */
+  --vh-source-link: #ffba7d;
+  width: min(100%, 30rem);
+  margin: auto;
+  padding: 1.5rem;
 }
 </style>

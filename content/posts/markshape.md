@@ -6,38 +6,17 @@ publishedAt: 2026-12-18
 
 If you build Markdown components that both people and agents write into, you end up describing the same block three times. `markshape` lets you describe a Markdown component once and get its reader, typed props, agent instructions, diagnostics that name the fix, and a Markdown writer.
 
-![A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks.](/images/posts/markshape-trail-card.webp){width=1600 height=1800}
-
 ```bash
 npm install markshape
 ```
 
 The code is at [words-with-agents/markshape](https://github.com/words-with-agents/markshape) and the docs are at [markshape.wordswithagents.com](https://markshape.wordswithagents.com). Every example here runs against version 0.0.1.
 
-## The problem
-
-Keeping component content in Markdown lets people and agents edit the same text file without touching JSX. That leaves the author writing a custom parser, repeating the shape as component types, and documenting the syntax for agents. Whenever a prop changes, those three descriptions drift apart.
-
-In `comark-ui`, three hand-written block readers alone take 2,435 lines (`charts`: 1,192, `annotate`: 773, `diff`: 470). Even a simple trail card ends up parsing `Label: value` items out of a raw slot and restyling `<ul>` with `:deep(ul)`.
-
 ## One trail card, end to end
 
-One block, five views: the Markdown a person or agent writes, the schema that describes it, the component in Vue and in React, and the card a reader sees.
+One block, five views: the schema that describes it, the component in Vue and in React, the Markdown a person or agent writes, and the card a reader sees.
 
 ::tabs
-:::tabs-item{label="Markdown" icon="simple-icons:markdown"}
-```md
-::trail-card{variant="outline" href="/routes/marmot-ridge"}
-## Marmot Ridge
-
-Download [the map](/maps/marmot.pdf) before you lose signal.
-
-- Distance: **8** km
-- Climb: 320 m
-::
-```
-:::
-
 :::tabs-item{label="Schema" icon="logos:typescript-icon"}
 ```ts
 import * as m from "markshape";
@@ -102,20 +81,34 @@ export const TrailCard = ({ variant, href, title, stats, children }: Props<Trail
 ```
 :::
 
-:::tabs-item{label="Rendered card" icon="lucide:eye"}
-::::card{title="Marmot Ridge"}
-Download [the map](#one-trail-card-end-to-end) before you lose signal.
+:::tabs-item{label="Markdown" icon="simple-icons:markdown"}
+```md
+::trail-card{variant="outline" href="/hike"}
+## Marmot Ridge Loop
 
-Distance
-: **8** km
+Save the [map](/map) offline.
 
-Climb
-: 320 m
-::::
+- Distance: **9 km** alpine loop
+- Climb: **640 m** rocky climb
+- Marmots: **Bold** summit marmots
+
+> *Hide your trail mix.*
+::
+```
+:::
+
+:::tabs-item{label="Rendered" icon="lucide:eye"}
+![A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks.](/images/posts/markshape-trail-card.webp){width=440 height=495}
 :::
 ::
 
 That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.rest()` collects any remaining Markdown.
+
+## The problem
+
+Keeping component content in Markdown lets people and agents edit the same text file without touching JSX. That leaves the author writing a custom parser, repeating the shape as component types, and documenting the syntax for agents. Whenever a prop changes, those three descriptions drift apart.
+
+In `comark-ui`, three hand-written block readers alone take 2,435 lines (`charts`: 1,192, `annotate`: 773, `diff`: 470). Even a simple trail card ends up parsing `Label: value` items out of a raw slot and restyling `<ul>` with `:deep(ul)`.
 
 ## What the schema can say
 
@@ -161,7 +154,7 @@ Svelte gets them from `markshape/svelte`, with `body` mapped to a snippet:
 </article>
 ```
 
-`stats` arrives as `{ label: string; value: Nodes }[]`, and only `m.rest()` goes to the default slot. One rule splits them: if the component branches on it, it is data; if a writer can bold it, it is nodes. Bold `**8**` reaches `<dd>` without parsing text or `:deep(ul)`.
+`stats` arrives as `{ label: string; value: Nodes }[]`, and only `m.rest()` goes to the default slot. One rule splits them: if the component branches on it, it is data; if a writer can bold it, it is nodes. Bold `**9 km**` reaches `<dd>` without parsing text or `:deep(ul)`.
 
 ### Agent instructions
 
@@ -178,10 +171,10 @@ Give the block an `example` and it is checked against the schema and printed bel
 
 ### Diagnostics
 
-If a writer or agent forgets the colon in the second stat and writes `- Climb 320 m`, `markshape` produces:
+If a writer or agent forgets the colon in the second stat and writes `- Climb **640 m** rocky climb`, `markshape` produces:
 
 ```text
-trail-card "Marmot Ridge", stats item 2: "Climb 320 m" has no colon. Write it as "Climb: 320 m".
+trail-card "Marmot Ridge Loop", stats item 2: "Climb 640 m rocky climb" has no colon. Write it as "Climb: 640 m rocky climb".
 ```
 
 Each diagnostic is one sentence that names the block the way a reader finds it and states the fix. Every issue also carries a structured path such as `["stats", 1]` for linters and editors.
@@ -200,19 +193,22 @@ A schema describes a block's content; an adapter says where the block sits in a 
 
 ### Plain Markdown
 
-`markshape/markdown` uses no fences and no new syntax. A file is one block: its front matter is `props` and its body is `fragments`, like `trails/marmot-ridge.md`:
+`markshape/markdown` uses no fences and no new syntax. A file is one block: its front matter is `props` and its body is `fragments`, like `trails/marmot-ridge-loop.md`:
 
 ```md
 ---
 variant: outline
-href: /routes/marmot-ridge
+href: /hike
 ---
-## Marmot Ridge
+## Marmot Ridge Loop
 
-Download [the map](/maps/marmot.pdf) before you lose signal.
+Save the [map](/map) offline.
 
-- Distance: **8** km
-- Climb: 320 m
+- Distance: **9 km** alpine loop
+- Climb: **640 m** rocky climb
+- Marmots: **Bold** summit marmots
+
+> *Hide your trail mix.*
 ```
 
 For several blocks in one plain file, `markdown({ name: "faq", split: "h2" })` reads each `##` section as one block, which fits a changelog or an FAQ. Because it reads an mdast tree, every issue carries a line number. Files agents already read share this shape: a `SKILL.md` or an `AGENTS.md` is plain Markdown with front matter and expected sections, and one schema can check it.

@@ -46,7 +46,11 @@ const ui = () => comarkUi({ shiki, typeset: false, chips: false, links: false, g
 const components = {
   ...ui().components,
   'inbox-watch': () => `<iframe src="/posts/inbox-watch.html" title="How a Drop vote gets back to Claude Code"
-    loading="lazy" style="display:block;width:100%;aspect-ratio:7/9;border:0"></iframe>`
+    loading="lazy" style="display:block;width:100%;aspect-ratio:7/9;border:0"></iframe>`,
+  // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
+  'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
+    src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"
+    alt="A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks."></div>`
 }
 const plugins = () => ui().plugins
 

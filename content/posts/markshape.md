@@ -105,40 +105,28 @@ That definition covers the attributes (`props`) and the Markdown inside (`fragme
 
 ## The problem
 
-Keeping component content in Markdown lets people and agents edit the same text file without touching JSX. That leaves the author writing a custom parser, repeating the shape as component types, and documenting the syntax for agents. Whenever a prop changes, those three descriptions drift apart.
+Keeping component content in Markdown lets people and agents edit the same text file without touching JSX. That leaves you writing a custom parser, component types, and agent docs separately, and they drift apart whenever a prop changes.
 
-In `comark-ui`, three hand-written block readers alone take 2,435 lines (`charts`: 1,192, `annotate`: 773, `diff`: 470). Even a simple trail card ends up parsing `Label: value` items out of a raw slot and restyling `<ul>` with `:deep(ul)`.
+In `comark-ui`, three hand-written block readers took 2,435 lines (`charts`: 1,192, `annotate`: 773, `diff`: 470). Even a simple trail card ends up parsing `Label: value` items out of a raw slot and restyling `<ul>` with `:deep(ul)`.
 
-## What the schema can say
+## One schema, five outputs
 
-Atoms group into four kinds:
+A schema combines four kinds of atoms:
 
 | Kind | Atoms |
 | --- | --- |
 | Props | `string`, `number`, `boolean`, `picklist`, `url`, or any Standard Schema validator |
 | Fragments | `heading`, `paragraph`, `list`, `entry`, `table`, `code`, `image`, `link`, `quote`, `rest` |
-| Inside a fragment | `text` (plain string), `inline` (keeps bold, links, code), `number`, `picklist` |
-| Limits and shape | `optional`, `variant`, `pipe` with `minLength`, `maxLength`, `maxWords`, `pattern`, and `custom` |
+| Inside a fragment | `text` (plain string), `inline` (bold, links, code), `number`, `picklist` |
+| Limits and shape | `optional`, `variant`, `pipe` (`minLength`, `maxLength`, `maxWords`, `pattern`, `custom`) |
 
-Options narrow the grammar inside a fragment, such as `m.entry({ label: m.text(), value: m.inline() }, { separator: ";" })` for a word, a semicolon, and a value. Wrapping any fragment in `m.pipe()` adds limits, such as `m.pipe(m.paragraph(), m.maxWords(40))` for a size cap.
+From that one schema, `markshape` produces five things:
 
-## Five things from one schema
+**Reader.** `m.safeParse(TrailCard, block)` never throws. A block with a mistake keeps every valid fragment and lists problems in `issues`, so the page renders what it can. Passing `{ partial: true }` leaves unfinished fragments pending while a model streams.
 
-### The reader
+**Component props.** `stats` arrives as `{ label: string; value: Nodes }[]` and only `m.rest()` goes to the default slot. Values the component branches on come in as data; formatted text comes in as nodes for `<Nodes>`. Vue wires props with `defineProps(propsOf(TrailCard))`; React and Svelte use `Props<Trail>`.
 
-```ts
-const { output, issues } = m.safeParse(TrailCard, block);
-```
-
-`safeParse` never throws. A block with a mistake keeps every valid fragment and lists the problems in `issues`, so the page still renders what it can.
-
-### Component props
-
-`stats` arrives as `{ label: string; value: Nodes }[]` and only `m.rest()` goes to the default slot. If the component branches on a value, it is data; if a writer can bold it, it is nodes, and `<Nodes>` renders them. Vue declares the props with `defineProps(propsOf(TrailCard))`; React and Svelte type them with `Props<Trail>`.
-
-### Agent instructions
-
-`m.library([TrailCard]).prompt()` writes what an agent needs to know about each block:
+**Agent instructions.** `m.library([TrailCard]).prompt()` writes the syntax guide per block, loaded when an agent writes that block or hits a diagnostic:
 
 ```md
 ### `::trail-card`
@@ -147,128 +135,25 @@ Props: `href` (optional URL), `variant` (`"plain"` | `"outline"`, default `"plai
 Fragments: heading (`title`), 1 to 4 bullet items as `Label: value` (`stats`), optional body (`body`).
 ```
 
-The instructions load per block, when an agent writes that block or hits a diagnostic.
-
-### Diagnostics
-
-Forget the colon in the second stat and you get one sentence that names the block and the fix:
+**Diagnostics.** Forget the colon in the second stat and you get a path (`["stats", 1]`) plus one sentence naming the block and the fix:
 
 ```text
 trail-card "Marmot Ridge Loop", stats item 2: "Climb 640 m rocky climb" has no colon. Write it as "Climb: 640 m rocky climb".
 ```
 
-Every issue also carries a path such as `["stats", 1]` for linters and editors.
+**Writer.** `m.write(TrailCard, data)` writes typed data back to Markdown, so an editor form can change `variant` or a stat without touching the rest of the file.
 
-### Writing Markdown
-
-`m.write(TrailCard, data)` writes typed data back to Markdown, so an editor form can change `variant` or a stat without touching the rest of the file.
-
-## Where a block lives: three adapters
-
-A schema describes a block's content; an adapter says where the block sits in a file. The same `TrailCard` schema works across three adapters.
-
-### Comark
-
-`markshape/comark` reads `::name{...}` fences and takes `props` from their attributes, so one file can hold many small blocks, as shown above.
-
-### Plain Markdown
-
-`markshape/markdown` uses no fences and no new syntax. A file is one block: its front matter is `props` and its body is `fragments`, like `trails/marmot-ridge-loop.md`:
-
-```md
----
-variant: outline
-href: /hike
----
-## Marmot Ridge Loop
-
-Save the [map](/map) offline.
-
-- Distance: **9 km** alpine loop
-- Climb: **640 m** rocky climb
-- Marmots: **Bold** summit marmots
-
-> *Hide your trail mix.*
-```
-
-For several blocks in one plain file, `markdown({ name: "faq", split: "h2" })` reads each `##` section as one block, which fits a changelog or an FAQ. Because it reads an mdast tree, every issue carries a line number. Files agents already read share this shape: a `SKILL.md` or an `AGENTS.md` is plain Markdown with front matter and expected sections, and one schema can check it.
-
-### Front matter
-
-Front matter is the props half of the plain-Markdown adapter. `m.frontmatter(props)` covers files where only the YAML matters.
-
-The adapter interface is public (a block is a name, props, and child nodes), so `remark-directive` or Markdoc tags can be added outside the core.
-
-## Streaming
-
-Pass `{ partial: true }` to `m.safeParse(TrailCard, block, { partial: true })` while a model is still writing. Fragments that have not arrived yet come back as pending instead of raising issues, so the card renders what exists and reports problems only when the block closes. With Comark, this uses its auto-close.
-
-## The command line
-
-Words With Agents tools share one shape: package, CLI, docs, and an agent skill. `npx markshape "docs/**/*.md"` checks files against the schemas in `markshape.config.ts` and prints one sentence per problem, shaped by `readerly` for a person, an agent, or CI, with `--json` for programs. `npx markshape prompt trail-card` prints one block's agent instructions.
-
-```bash
-npx markshape "docs/**/*.md"
-npx markshape "docs/**/*.md" --json
-npx markshape prompt trail-card
-```
-
-## How it is built
-
-`markshape` follows Valibot's API design: one small function per atom, `pipe()` for limits, inferred TypeScript types, and tree-shakeable modules, with no Valibot dependency.
-
-Every block implements Standard Schema, and `props` accepts any Standard Schema validator such as Valibot or Zod. `markshape` also generates JSON Schema for `props` only, giving visual editors attribute panels while leaving the Markdown body to the fragment atoms.
-
-One package ships separate entry points: `markshape`, `markshape/comark`, `markshape/markdown`, `markshape/vue`, `markshape/react`, and `markshape/svelte`. `markshape/doctor` reports the same issues through [Vite Doctor](https://markshape.wordswithagents.com/integrations/vite-doctor).
-
-## Where the ideas come from
-
-Several projects shaped `markshape`:
-
-- OpenUI by Thesys defines an allowed component library, generates model instructions, streams partial output, and feeds errors back to the model. `markshape` borrows that loop while keeping Markdown instead of OpenUI Lang.
-- The W3C Open UI community group gives us the idea of component anatomy for describing what a component is made of, modeled here as fragments.
-- Markdoc separates validation from rendering and checks tag attributes and child types, stopping short of patterns inside children such as `Label: value` list items.
-- Valibot and Standard Schema inform the composable atoms and keep scalar prop validators interoperable across libraries.
+The same schema works on fenced blocks or plain Markdown files (front matter as `props`, body or `##` sections as `fragments`), and `npx markshape "docs/**/*.md"` checks files from the command line.
 
 ## First consumer
 
-`comark-ui` is the first consumer: its `diff`, `charts`, and `annotate` readers now validate through schemas in [comark-ui#585](https://github.com/onmax/comark-ui/pull/585), and their existing tests pass with the same messages. The port drove new atoms for nested blocks, free table columns and checks across fragments. The code that reads the tree went from 2,435 lines to 1,115, and the rules that were spread through it are now 1,341 lines of schema, so the total barely moved (2,456). What changed is where a rule lives: one schema per block, next to its description and example. Words With Agents' own skill files come next, as the first plain-Markdown consumer.
-
-## Later
-
-- MDX support, since embedding JSX turns Markdown content into code.
-- A visual editor and a UI component set, though JSON Schema for `props` and `m.write()` prepare for them.
-- A Words With Agents guide on the idea once the first consumers are running.
+`comark-ui` is the first consumer: its `diff`, `charts`, and `annotate` readers now validate through schemas in [comark-ui#585](https://github.com/onmax/comark-ui/pull/585), and their existing tests pass with the same messages. The tree-reading code went from 2,435 lines to 1,115, and the rules that were spread through it are now 1,341 lines of schema (2,456 total). What changed is where a rule lives: one schema per block, next to its description and example. Words With Agents' own skill files come next, as the first plain-Markdown consumer.
 
 ## FAQ
 
 ### Why not Markdoc or MDX?
 
-Markdoc uses its own `{% %}` syntax and checks tag attributes and allowed child types without validating patterns inside a child, such as `Label: value` list items. MDX embeds JSX inside Markdown, which turns content into code and breaks plain Markdown editing. `markshape` keeps component content in Markdown and validates the shape inside it.
-
-### Why not run Valibot or Zod on the AST?
-
-Validating a raw AST by array index breaks as soon as a writer adds a blank line or moves a paragraph. Errors come back as raw paths like `children[3].children[2]`, which are hard for both people and agents to fix. You can still use Valibot or Zod inside `props` for scalar values.
-
-### How is this different from the `markdown-schema` package on npm?
-
-`markdown-schema` starts from a template document and returns structured data. `markshape` starts from a component, and the same schema also types the renderer and writes the agent's instructions. On whole plain files the two overlap, since both check document structure.
-
-### What happens to `comark-blocks` and `defineBlocks`?
-
-`markshape` schemas replace the content rules currently written in `defineBlocks`. That is a breaking change for existing `comark-blocks` users, so it ships with a migration guide in [comark-ui#589](https://github.com/onmax/comark-ui/pull/589).
-
-### Why props and not slots?
-
-Framework slots cannot be typed from a schema and cannot carry a list of structured items like `stats`. The rule passes parsed data and named `Nodes` fragments as typed props, leaving only `m.rest()` for the default slot (`children` in React, a snippet in Svelte).
-
-### Why no new syntax for components in plain Markdown?
-
-Using HTML comments as delimiters would reinvent fences poorly. A whole file and a heading section are boundaries Markdown already has, so existing tools handle them without special parsers. If you need small components mid-paragraph, that is what Comark is for.
-
-### Where are line numbers?
-
-In plain Markdown, every issue carries a line number because the adapter reads an mdast tree with positions. Comark nodes carry no positions yet, so inside a renderer `markshape` identifies the block by its heading or title. The CLI reads the file, so it adds the line of the fence's opening `::name`.
+Markdoc uses its own `{% %}` syntax and checks tag attributes and allowed child types, not patterns inside a child such as `Label: value` items. MDX embeds JSX inside Markdown, which turns content into code and breaks plain Markdown editing. `markshape` keeps component content in Markdown and validates the shape inside it.
 
 ### Is it a standard?
 

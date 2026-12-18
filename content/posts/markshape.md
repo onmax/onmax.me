@@ -6,6 +6,8 @@ publishedAt: 2026-12-18
 
 If you build Markdown components that both people and agents write into, you end up describing the same block three times. `markshape` lets you describe a Markdown component once and get its reader, typed props, agent instructions, diagnostics that name the fix, and a Markdown writer.
 
+![A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks.](/images/posts/markshape-trail-card.webp){width=1600 height=1800}
+
 ```bash
 npm install markshape
 ```

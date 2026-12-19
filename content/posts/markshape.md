@@ -4,17 +4,7 @@ description: "Describe a Markdown component once and get its reader, typed props
 publishedAt: 2026-12-18
 ---
 
-If you build Markdown components that both people and agents write into, you end up describing the same block three times. `markshape` lets you describe a Markdown component once and get its reader, typed props, agent instructions, diagnostics that name the fix, and a Markdown writer.
-
-```bash
-npm install markshape
-```
-
-The code is at [words-with-agents/markshape](https://github.com/words-with-agents/markshape) and the docs are at [markshape.wordswithagents.com](https://markshape.wordswithagents.com). Every example here runs against version 0.0.1.
-
-## One trail card, end to end
-
-One block, four views: the schema that describes it, the component in Vue and in React, and the Markdown a person or agent writes. Under them that Markdown is live: edit it on the left and the card on the right follows.
+I kept describing the same Markdown block three times: once to parse it, once to type it, once to explain it to agents. `markshape` is a schema that does all three, and this is what one looks like.
 
 ::tabs
 :::tabs-item{label="Schema" icon="logos:typescript-icon"}
@@ -96,12 +86,22 @@ Save the [map](/map) offline.
 ::
 ```
 :::
+
+:::tabs-item{label="Install" icon="lucide:terminal"}
+```bash
+npm install markshape
+```
+:::
 ::
+
+That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.rest()` collects any remaining Markdown.
+
+Edit the Markdown on the left and the card on the right follows.
 
 ::markshape-demo
 ::
 
-That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.rest()` collects any remaining Markdown.
+The code is at [words-with-agents/markshape](https://github.com/words-with-agents/markshape) and the docs are at [markshape.wordswithagents.com](https://markshape.wordswithagents.com). Every example here runs against version 0.0.1.
 
 ## The problem
 

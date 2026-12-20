@@ -140,6 +140,22 @@ export const projectGroups = [
     ]
   },
   {
+    title: 'Tools for sellers',
+    icon: 'i-lucide-store',
+    projects: [
+      {
+        title: 'LessonCrate',
+        description: 'Export a Teachers Pay Teachers store to Shopify, Etsy or Payhip.',
+        href: 'https://lessoncrate.onmax.me/'
+      },
+      {
+        title: 'Printable Pack Builder',
+        description: 'Turn one image into five printable sizes and a buyer’s guide.',
+        href: 'https://printable-pack-builder.pages.dev/'
+      }
+    ]
+  },
+  {
     title: 'MCP apps',
     icon: 'i-lucide-blocks',
     projects: [

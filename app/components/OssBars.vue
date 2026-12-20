@@ -7,7 +7,7 @@ defineProps<{ values: number[], weeks: string[], label: string }>()
 <template>
   <svg
     role="img"
-    :aria-label="`${label} by week from ${weeks[0]}: ${values.map(number).join(', ')}`"
+    :aria-label="$attrs['aria-hidden'] === 'true' ? undefined : `${label} by week from ${weeks[0]}: ${values.map(number).join(', ')}`"
     viewBox="0 0 240 34"
     preserveAspectRatio="none"
     class="w-full fill-current"

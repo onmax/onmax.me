@@ -1,5 +1,5 @@
 import { defineForm } from 'vite-hub/forms'
-import { ContactSchema } from '../../shared/contact'
+import { ContactSchema } from '../../shared/forms'
 
 // POST /_vitehub/forms/contact, from the home page. The note lands in the Console's Forms inbox, then mails Maxi
 // through the EMAIL binding of wrangler.json, which only sends to his address. A reply goes to the sender.

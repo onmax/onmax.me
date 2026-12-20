@@ -48,21 +48,25 @@ function projectIcon(slug: string) {
   return { name: brands[slug.split('-')[0]!] ?? 'i-lucide-package' }
 }
 
+const projects = computed(() => props.projects.flatMap((project) => {
+  const { downloads, count, stars, total } = activity([project], props.mode)
+  if (!count && !total) return []
+  const slug = project.key.split('/')[1]!
+  const name = projectName(slug)
+  return [{
+    project, name, icon: projectIcon(slug), count,
+    search: [name, project.key, ...Object.keys(project.packages)].map(value => value.toLowerCase()),
+    downloadWeeks: downloads.weeks, starWeeks: stars.weeks,
+    npm: downloads.current, growth: downloads.change, stars: stars.current, delta: stars.change, total
+  }]
+}))
+
 const rows = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return props.projects.flatMap((project) => {
-    const slug = project.key.split('/')[1]!
-    const name = projectName(slug)
-    if (![name, project.key, ...Object.keys(project.packages)].some(value => value.toLowerCase().includes(query))) return []
-    const { downloads, count, stars, total } = activity([project], props.mode)
-    if (!count && !total) return []
-    return [{
-      project, name, icon: projectIcon(slug), count,
-      weeks: showStars.value ? stars.weeks : downloads.weeks,
-      npm: downloads.current, growth: downloads.change, stars: stars.current, delta: stars.change, total
-    }]
-  }).sort((a, b) => (a[sort.value] - b[sort.value]) * (descending.value ? -1 : 1)
-    || b.npm - a.npm || b.stars - a.stars || a.name.localeCompare(b.name))
+  return projects.value
+    .filter(row => row.search.some(value => value.includes(query)))
+    .sort((a, b) => (a[sort.value] - b[sort.value]) * (descending.value ? -1 : 1)
+      || b.npm - a.npm || b.stars - a.stars || a.name.localeCompare(b.name))
 })
 </script>
 
@@ -123,7 +127,7 @@ const rows = computed(() => {
         </span>
         <OssBars
           aria-hidden="true"
-          :values="row.weeks"
+          :values="showStars ? row.starWeeks : row.downloadWeeks"
           :weeks="weeks"
           :label="showStars ? 'stars' : 'downloads'"
           class="hidden h-5 sm:block"

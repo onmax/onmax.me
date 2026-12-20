@@ -22,10 +22,30 @@ function order(key: Sort) {
   sort.value = key
 }
 
-function logo(name: string) {
-  if (name === 'vite-doctor') return '/logos/vite-doctor.png'
-  if (['readerly', 'is-mcp-ok', 'vitehub', 'comark-ui'].includes(name)) return `/logos/${name}.svg`
-  if (name.includes('nimiq')) return '/logos/nimiq.svg'
+const favicons = new Set([
+  'comark-ui', 'drop', 'everyplace', 'fleethosts', 'fleetjobs', 'fleetrc', 'glosslint', 'is-mcp-ok',
+  'loadsheet', 'nimiq-mcp', 'nimiq-ui', 'nuxt-convex', 'nuxt-formisch', 'nuxt-safe-runtime-config',
+  'nuxt-time-zone', 'skillrc', 'tailwindcss-nimiq', 'tiny', 'unagent', 'vitehub-fyi', 'whatfrees', 'whoasks'
+])
+
+const brands: Record<string, string> = {
+  astro: 'i-simple-icons-astro',
+  eslint: 'i-simple-icons-eslint',
+  nuxt: 'i-simple-icons-nuxt',
+  nuxthub: 'i-simple-icons-nuxt',
+  raycast: 'i-simple-icons-raycast',
+  tailwindcss: 'i-simple-icons-tailwindcss',
+  unocss: 'i-simple-icons-unocss',
+  vite: 'i-simple-icons-vite',
+  vue: 'i-simple-icons-vuedotjs'
+}
+
+function projectIcon(slug: string) {
+  if (slug === 'vite-doctor' || slug === 'nuxt-skill-hub') return { src: `/logos/${slug}.png` }
+  if (['db-compat', 'readerly', 'vitehub'].includes(slug)) return { src: `/logos/${slug}.svg`, invert: true }
+  if (favicons.has(slug)) return { src: `/logos/${slug}.svg` }
+  if (slug.includes('nimiq') || slug.startsWith('albatross-')) return { src: '/logos/nimiq.svg' }
+  return { name: brands[slug.split('-')[0]!] ?? 'i-lucide-package' }
 }
 
 const rows = computed(() => {
@@ -37,7 +57,7 @@ const rows = computed(() => {
     const { downloads, count, stars, total } = activity([project], props.mode)
     if (!count && !total) return []
     return [{
-      project, name, logo: logo(slug), count,
+      project, name, icon: projectIcon(slug), count,
       weeks: showStars.value ? stars.weeks : downloads.weeks,
       npm: downloads.current, growth: downloads.change, stars: stars.current, delta: stars.change, total
     }]
@@ -85,16 +105,18 @@ const rows = computed(() => {
         <span class="flex min-w-0 items-center gap-2 text-left font-medium sm:gap-3">
           <span class="flex size-6 shrink-0 items-center justify-center rounded-md border border-default bg-elevated">
             <img
-              v-if="row.logo"
-              :src="row.logo"
+              v-if="'src' in row.icon"
+              :src="row.icon.src"
+              loading="lazy"
               alt=""
-              class="size-3.5 object-contain scheme-light dark:scheme-dark"
-              :class="{ 'dark:invert': ['/logos/readerly.svg', '/logos/vitehub.svg', '/logos/comark-ui.svg'].includes(row.logo) }"
+              class="size-4 object-contain scheme-light dark:scheme-dark"
+              :class="{ 'dark:invert': row.icon.invert }"
             >
             <UIcon
               v-else
-              :name="row.name.startsWith('nuxt') ? 'i-simple-icons-nuxtdotjs' : 'i-lucide-package'"
-              class="size-3.5"
+              :name="row.icon.name"
+              class="size-4"
+              :class="{ 'text-sky-500': row.icon.name === 'i-simple-icons-tailwindcss' }"
             />
           </span>
           <span class="wrap-anywhere">{{ row.name }}</span>

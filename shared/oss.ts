@@ -8,18 +8,20 @@ export interface Project {
 
 export type Mode = 'main' | 'existing' | 'all'
 
-export const number = (value: number) => value.toLocaleString('en-US')
-export const signed = (value: number) => value.toLocaleString('en-US', { signDisplay: 'exceptZero' })
+export const number = new Intl.NumberFormat('en-US').format
+export const signed = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero' }).format
 export const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
 
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const fullDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
 export function dates(end: string) {
-  function ago(days: number, year = false) {
-    return new Date(Date.parse(end) - days * 86400000).toLocaleDateString('en-GB', {
-      day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: 'UTC'
-    })
+  const endTime = Date.parse(end)
+  function ago(days: number, formatter = day) {
+    return formatter.format(endTime - days * 86400000)
   }
   return {
-    current: `${ago(27)} – ${ago(0, true)}`,
+    current: `${ago(27)} – ${ago(0, fullDate)}`,
     previous: `${ago(55)} – ${ago(28)}`,
     ticks: [ago(83), ago(55), ago(27), ago(0)],
     weeks: Array.from({ length: 12 }, (_, i) => `${ago(83 - i * 7)} – ${ago(77 - i * 7)}`)

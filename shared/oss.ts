@@ -35,7 +35,11 @@ export function compare(weeks: number[]) {
 }
 
 function combine(series: number[][]) {
-  return compare(Array.from({ length: 12 }, (_, i) => sum(series.map(weeks => weeks[i]!))))
+  const totals = Array<number>(12).fill(0)
+  for (const weeks of series) {
+    for (let i = 0; i < totals.length; i++) totals[i]! += weeks[i]!
+  }
+  return compare(totals)
 }
 
 export function activity(projects: Project[], mode: Mode = 'main') {

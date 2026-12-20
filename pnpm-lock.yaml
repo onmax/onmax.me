@@ -67,10 +67,10 @@ importers:
         version: 0.17.0(crossws@0.4.17(srvx@1.0.8))(nitro@3.0.261103-rc)(ocache@0.3.2)(sharp@0.34.5)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       '@vite-hub/cms':
         specifier: 0.17.0
-        version: 0.17.0(9e982f37b74ca2e7a2d5d636d9aebc82)
+        version: 0.17.0(c78992cfe72d2e15bd00da95124c4b44)
       '@vite-hub/content':
         specifier: 0.17.0
-        version: 0.17.0(ef4106caa33c6404956e5fc95390df29)
+        version: 0.17.0(9609ea0ecd727027a02160de297e57f0)
       '@vite-hub/database':
         specifier: 0.17.0
         version: 0.17.0(crossws@0.4.17(srvx@1.0.8))(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(oxc-parser@0.153.0))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(ocache@0.3.2)(postgres@3.4.11)(srvx@1.0.8)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
@@ -94,7 +94,7 @@ importers:
         version: 0.10.1
       comark-ui:
         specifier: 0.18.1
-        version: 0.18.1(f4c9ae702007667684a36967aff19a47)
+        version: 0.18.1(1f4edb34e688837e4929578824349131)
       drizzle-orm:
         specifier: 1.0.0-rc.6
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
@@ -102,8 +102,8 @@ importers:
         specifier: ^11.5.3
         version: 11.5.3
       markshape:
-        specifier: 0.0.1
-        version: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
+        specifier: 0.1.3
+        version: 0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       nuxt:
         specifier: npm:nuxt-nightly@5.0.0-2611052317-a04317f
         version: nuxt-nightly@5.0.0-2611052317-a04317f(2147a1c6abc518bdb8ea1be13f3b90c8)
@@ -121,7 +121,7 @@ importers:
         version: 1.1.0(@nuxt/kit-nightly@5.0.0-2611052317-a04317f(@nuxt/schema-nightly@5.0.0-2611052317-a04317f)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.153.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.2)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))))(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       vite-hub:
         specifier: 0.17.0
-        version: 0.17.0(a0a9dfedff9fdd8cd53c85190528c34e)
+        version: 0.17.0(ae7521492e3d4cc44a552685820df718)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -6902,8 +6902,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  markshape@0.0.1:
-    resolution: {integrity: sha512-8sbPnyzApoVsg6sXxyisBKjHx7kyeIhZcOLa0Z+gj+CEIt7Ny8Hwldq8oAyomq8h4hGdQlPK0/8SDsubDiUqpA==}
+  markshape@0.1.3:
+    resolution: {integrity: sha512-JGGMpHK5vE2bS614tacFCNydx+hsuy1L51U2Zh7G3+aioK4quWtypyXmaFMrn+oL4OytZ5z900evhcpnx18FdQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
     peerDependencies:
@@ -13221,16 +13221,16 @@ snapshots:
       - ocache
       - typescript
 
-  '@vite-hub/cms@0.17.0(9e982f37b74ca2e7a2d5d636d9aebc82)':
+  '@vite-hub/cms@0.17.0(c78992cfe72d2e15bd00da95124c4b44)':
     dependencies:
       '@comark/html': 0.10.1
-      '@vite-hub/content': 0.17.0(ef4106caa33c6404956e5fc95390df29)
+      '@vite-hub/content': 0.17.0(9609ea0ecd727027a02160de297e57f0)
       '@vite-hub/database': 0.17.0(crossws@0.4.17(srvx@1.0.8))(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(oxc-parser@0.153.0))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(ocache@0.3.2)(postgres@3.4.11)(srvx@1.0.8)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       '@vite-hub/source': 0.17.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7))(@vite-hub/forge@0.17.0(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)(typescript@5.9.3))(crossws@0.4.17(srvx@1.0.8))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(nitro@3.0.261103-rc)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       '@vite-hub/workspace': 0.17.0(276b4ac3085d5cc6f598042858990985)
       comark: 0.10.1
-      comark-ui: 0.18.1(f4c9ae702007667684a36967aff19a47)
-      markshape: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
+      comark-ui: 0.18.1(1f4edb34e688837e4929578824349131)
+      markshape: 0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       nostics: 1.4.0
     optionalDependencies:
       '@vite-hub/blob': 0.17.0(crossws@0.4.17(srvx@1.0.8))(nitro@3.0.261103-rc)(ocache@0.3.2)(sharp@0.34.5)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
@@ -13343,7 +13343,7 @@ snapshots:
       - webpack
       - yjs
 
-  '@vite-hub/content@0.17.0(ef4106caa33c6404956e5fc95390df29)':
+  '@vite-hub/content@0.17.0(9609ea0ecd727027a02160de297e57f0)':
     dependencies:
       '@comark/html': 0.10.1
       '@mdream/js': 2.2.1
@@ -13356,9 +13356,9 @@ snapshots:
       '@vite-hub/source': 0.17.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7))(@vite-hub/forge@0.17.0(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)(typescript@5.9.3))(crossws@0.4.17(srvx@1.0.8))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(nitro@3.0.261103-rc)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       comark: 0.10.1
       comark-content: 0.7.0(unstorage@2.0.0-beta.0)
-      comark-ui: 0.18.1(f4c9ae702007667684a36967aff19a47)
+      comark-ui: 0.18.1(1f4edb34e688837e4929578824349131)
       diff: 9.0.0
-      markshape: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
+      markshape: 0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       nostics: 1.4.0
       slugify: 1.6.9
       valibot: 1.6.0(typescript@5.9.3)
@@ -14565,10 +14565,10 @@ snapshots:
       react: 19.3.1
       vue: 3.5.45(typescript@5.9.3)
 
-  comark-blocks@0.18.1(comark@0.10.1)(markshape@0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))):
+  comark-blocks@0.18.1(comark@0.10.1)(markshape@0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))):
     dependencies:
       comark: 0.10.1
-      markshape: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
+      markshape: 0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
 
   comark-bundle@0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)):
     dependencies:
@@ -14938,12 +14938,12 @@ snapshots:
       react: 19.3.1
       vue: 3.5.45(typescript@5.9.3)
 
-  comark-ui@0.18.1(f4c9ae702007667684a36967aff19a47):
+  comark-ui@0.18.1(1f4edb34e688837e4929578824349131):
     dependencies:
       comark: 0.10.1
       comark-annotate: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       comark-badge: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
-      comark-blocks: 0.18.1(comark@0.10.1)(markshape@0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)))
+      comark-blocks: 0.18.1(comark@0.10.1)(markshape@0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)))
       comark-bundle: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       comark-calendar: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)
       comark-cards: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
@@ -14994,7 +14994,7 @@ snapshots:
       comark-time: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
       comark-xref: 0.18.1(comark@0.10.1)
       comark-zoom: 0.18.1(@comark/html@0.10.1)(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
-      markshape: 0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
+      markshape: 0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3))
     optionalDependencies:
       '@comark/html': 0.10.1
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
@@ -16936,7 +16936,7 @@ snapshots:
 
   marked@17.0.6: {}
 
-  markshape@0.0.1(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)):
+  markshape@0.1.3(comark@0.10.1)(react@19.3.1)(vue@3.5.45(typescript@5.9.3)):
     dependencies:
       mdast-util-from-markdown: 2.1.0
       mdast-util-gfm: 3.1.0
@@ -19732,7 +19732,7 @@ snapshots:
       vite: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
     optional: true
 
-  vite-hub@0.17.0(a0a9dfedff9fdd8cd53c85190528c34e):
+  vite-hub@0.17.0(ae7521492e3d4cc44a552685820df718):
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@types/json-schema': 7.0.15
@@ -19764,9 +19764,9 @@ snapshots:
       '@vercel/functions': 3.11.0(@aws-sdk/credential-provider-web-identity@3.972.49)(ws@8.22.1)
       '@vite-hub/auth': 0.17.0(32488a2de7af01eebcd542a93b05b611)
       '@vite-hub/blob': 0.17.0(crossws@0.4.17(srvx@1.0.8))(nitro@3.0.261103-rc)(ocache@0.3.2)(sharp@0.34.5)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
-      '@vite-hub/cms': 0.17.0(9e982f37b74ca2e7a2d5d636d9aebc82)
+      '@vite-hub/cms': 0.17.0(c78992cfe72d2e15bd00da95124c4b44)
       '@vite-hub/comments': 0.17.0(8b43b549bc335f78561c8ff40a617b65)
-      '@vite-hub/content': 0.17.0(ef4106caa33c6404956e5fc95390df29)
+      '@vite-hub/content': 0.17.0(9609ea0ecd727027a02160de297e57f0)
       '@vite-hub/database': 0.17.0(crossws@0.4.17(srvx@1.0.8))(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(oxc-parser@0.153.0))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(ocache@0.3.2)(postgres@3.4.11)(srvx@1.0.8)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       '@vite-hub/email': 0.17.0(crossws@0.4.17(srvx@1.0.8))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261107.1)(@libsql/client@0.18.0)(better-sqlite3@12.6.2)(bun-types@1.4.4)(postgres@3.4.11)(sql.js@1.15.2)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7))(nitro@3.0.261103-rc)(ocache@0.3.2)(typescript@5.9.3)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.45(typescript@5.9.3))
       '@vite-hub/forge': 0.17.0(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)(typescript@5.9.3)

@@ -20,10 +20,10 @@ export const TrailCard = m.block("trail-card", {
   fragments: {
     title: m.heading(),
     stats: m.pipe(
-      m.list(m.entry({ label: m.text(), value: m.inline() })),
+      m.list(m.entry({ label: m.text(), value: m.richText() })),
       m.minLength(1), m.maxLength(4),
     ),
-    body: m.rest(),
+    body: m.richText(),
   },
 });
 export type Trail = m.InferOutput<typeof TrailCard>;
@@ -94,7 +94,7 @@ npm install markshape
 :::
 ::
 
-That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.rest()` collects any remaining Markdown.
+That definition covers the attributes (`props`) and the Markdown inside (`fragments`). `m.heading()` grabs the title, `m.list(m.entry(...))` splits each bullet at its colon into plain-text `label` data and inline `value` nodes, and `m.richText()` collects any remaining Markdown.
 
 Edit the Markdown on the left and the card on the right follows.
 
@@ -116,7 +116,7 @@ A schema combines four kinds of atoms:
 | Kind | Atoms |
 | --- | --- |
 | Props | `string`, `number`, `boolean`, `picklist`, `url`, or any Standard Schema validator |
-| Fragments | `heading`, `paragraph`, `list`, `entry`, `table`, `code`, `image`, `link`, `quote`, `rest` |
+| Fragments | `heading`, `paragraph`, `list`, `entry`, `table`, `code`, `image`, `link`, `quote`, `richText` |
 | Inside a fragment | `text` (plain string), `inline` (bold, links, code), `number`, `picklist` |
 | Limits and shape | `optional`, `variant`, `pipe` (`minLength`, `maxLength`, `maxWords`, `pattern`, `custom`) |
 
@@ -124,7 +124,7 @@ From that one schema, `markshape` produces five things:
 
 **Reader.** `m.safeParse(TrailCard, block)` never throws. A block with a mistake keeps every valid fragment and lists problems in `issues`, so the page renders what it can. Passing `{ partial: true }` leaves unfinished fragments pending while a model streams.
 
-**Component props.** `stats` arrives as `{ label: string; value: Nodes }[]` and only `m.rest()` goes to the default slot. Values the component branches on come in as data; formatted text comes in as nodes for `<Nodes>`. Vue wires props with `defineProps(propsOf(TrailCard))`; React and Svelte use `Props<Trail>`.
+**Component props.** `stats` arrives as `{ label: string; value: Nodes }[]` and only `body` goes to the default slot. Values the component branches on come in as data; formatted text comes in as nodes for `<Nodes>`. Vue wires props with `defineProps(propsOf(TrailCard))`; React and Svelte use `Props<Trail>`.
 
 **Agent instructions.** `m.library([TrailCard]).prompt()` writes the syntax guide per block, loaded when an agent writes that block or hits a diagnostic:
 

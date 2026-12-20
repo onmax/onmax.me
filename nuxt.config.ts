@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   $development: { image: { provider: 'ipx' } },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  // Tiptap's node views (the editor in the markshape demo) hand over their content through the options API
   site: { url: 'https://onmax.me', name: 'Maxi García' },
   // Source lives in /app (pages, components, app.vue, etc.)
   srcDir: 'app/',
@@ -87,6 +88,8 @@ export default defineNuxtConfig({
   vitehub: {
     // The Worker's name, which ViteHub would otherwise take from package.json
     name: 'onmax',
+    publicUrl: 'https://onmax.me',
+    seo: { sitemap: { exclude: ['/hire'] } },
     host: 'cloudflare',
     // The D1 database NuxtHub used. Content keeps editor sessions in it.
     database: { driver: 'cloudflare', binding: 'DB', databaseName: 'onmax-new-db', databaseId: '5a113631-37db-48a6-8520-e93358d2889d' },

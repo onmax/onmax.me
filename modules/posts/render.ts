@@ -25,10 +25,14 @@ const shiki = createLazyHighlighter({
   languages: {
     bash: () => import('shiki/langs/bash.mjs'),
     css: () => import('shiki/langs/css.mjs'),
+    javascript: () => import('shiki/langs/javascript.mjs'),
     markdown: () => import('shiki/langs/markdown.mjs'),
-    typescript: () => import('shiki/langs/typescript.mjs')
+    svelte: () => import('shiki/langs/svelte.mjs'),
+    tsx: () => import('shiki/langs/tsx.mjs'),
+    typescript: () => import('shiki/langs/typescript.mjs'),
+    vue: () => import('shiki/langs/vue.mjs')
   },
-  aliases: { ts: 'typescript', sh: 'bash', md: 'markdown' },
+  aliases: { js: 'javascript', ts: 'typescript', sh: 'bash', md: 'markdown' },
   themes: {
     light: () => import('shiki/themes/github-light.mjs'),
     dark: () => import('shiki/themes/github-dark.mjs')
@@ -36,10 +40,18 @@ const shiki = createLazyHighlighter({
 })
 
 // Every comark-ui block, minus the plugins that restyle plain Markdown the posts already have: app/assets/css/main.css
-// styles the article text (typeset), code keeps the site's own Shiki output (code), and @mentions, link favicons and
-// heading anchors stay plain (chips, github references, links).
-const ui = () => comarkUi({ shiki, typeset: false, chips: false, code: false, links: false, github: { references: false } })
-const { components } = ui()
+// styles the article text (typeset), and @mentions, link favicons and heading anchors stay plain (chips, github
+// references, links).
+const ui = () => comarkUi({ shiki, typeset: false, chips: false, links: false, github: { references: false } })
+const components = {
+  ...ui().components,
+  'inbox-watch': () => `<iframe src="/posts/inbox-watch.html" title="How a Drop vote gets back to Claude Code"
+    loading="lazy" style="display:block;width:100%;aspect-ratio:7/9;border:0"></iframe>`,
+  // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
+  'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
+    src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"
+    alt="A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks."></div>`
+}
 const plugins = () => ui().plugins
 
 // Comark's runtimes (zoom, carousel, annotate's copy button) come inline as <script> tags, which v-html never runs.

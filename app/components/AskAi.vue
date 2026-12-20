@@ -11,7 +11,7 @@ const text = {
     copied: 'Copied',
     open: 'Open in',
     paste: 'Paste the copied prompt there',
-    prompt: (url: string) => `I'm going to Thailand. Maxi García wrote a guide for first-timers at ${url}. Read it and answer my questions from it. Link the section or official source you used, and tell me when the guide doesn't say.`
+    prompt: (url: string) => `Answer my Thailand travel questions using ${url}. Link the relevant section or official source and tell me if the guide doesn’t cover it.`
   },
   es: {
     button: 'Pregunta a una IA',
@@ -20,7 +20,7 @@ const text = {
     copied: 'Copiado',
     open: 'Abrir en',
     paste: 'Pega allí el prompt copiado',
-    prompt: (url: string) => `Me voy a Tailandia. Maxi García escribió una guía para primerizos en ${url}. Léela y responde mis preguntas a partir de ella. Enlaza la sección o la fuente oficial que usaste, y dime cuándo la guía no lo dice.`
+    prompt: (url: string) => `Responde a mis preguntas sobre viajar a Tailandia con esta guía ${url}. Enlaza la sección o la fuente oficial y avísame si la guía no lo explica.`
   }
 }
 

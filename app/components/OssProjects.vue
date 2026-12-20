@@ -23,7 +23,7 @@ function order(key: Sort) {
 }
 
 const favicons = new Set([
-  'comark-ui', 'drop', 'everyplace', 'fleethosts', 'fleetjobs', 'fleetrc', 'glosslint',
+  'comark-ui', 'drop', 'everyplace', 'fleethosts', 'fleetjobs', 'fleetrc', 'glosslint', 'is-mcp-ok',
   'loadsheet', 'nimiq-mcp', 'nimiq-ui', 'nuxt-convex', 'nuxt-formisch', 'nuxt-safe-runtime-config',
   'nuxt-time-zone', 'skillrc', 'tailwindcss-nimiq', 'tiny', 'unagent', 'vitehub-fyi', 'whatfrees', 'whoasks'
 ])
@@ -42,7 +42,7 @@ const brands: Record<string, string> = {
 
 function projectIcon(slug: string) {
   if (slug === 'vite-doctor' || slug === 'nuxt-skill-hub') return { src: `/logos/${slug}.png` }
-  if (['db-compat', 'readerly', 'is-mcp-ok', 'vitehub'].includes(slug)) return { src: `/logos/${slug}.svg`, invert: true }
+  if (['db-compat', 'readerly', 'vitehub'].includes(slug)) return { src: `/logos/${slug}.svg`, invert: true }
   if (favicons.has(slug)) return { src: `/logos/${slug}.svg` }
   if (slug.includes('nimiq') || slug.startsWith('albatross-')) return { src: '/logos/nimiq.svg' }
   return { name: brands[slug.split('-')[0]!] ?? 'i-lucide-package' }

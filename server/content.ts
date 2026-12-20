@@ -1,4 +1,3 @@
-import { cms } from 'vite-hub/cms'
 import { defineContent } from 'vite-hub/content'
 import { documents } from 'vite-hub/content/collections'
 import { z } from 'zod'
@@ -42,8 +41,10 @@ const posts = documents({
 })
 
 export default defineContent({
-  extends: [cms, { repo: 'onmax/onmax.me', branch: 'main' }],
+  store: { repo: 'onmax/onmax.me', branch: 'main' },
   collections: { posts },
+  // The public pages come from the same build as #posts, independently of the editor workspace.
+  seo: { sitemap: false },
   // Posts are public, so the readers skip authorize and keep their cache headers
   access: 'public',
   // Only the hosted Console writes and publishes: it signs each call, and only Maxi's team has the app linked

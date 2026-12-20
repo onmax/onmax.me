@@ -42,7 +42,7 @@ useSeoMeta({
     >Skip to content</a>
 
     <div class="flex min-h-svh flex-col">
-      <header class="mx-auto flex h-20 w-full max-w-2xl items-center justify-between px-6 text-sm">
+      <header class="mx-auto flex h-20 w-full max-w-2xl items-center justify-between px-6 text-xs min-[380px]:text-sm">
         <NuxtLink
           to="/"
           class="shrink-0 font-medium text-highlighted"
@@ -58,7 +58,7 @@ useSeoMeta({
         </NuxtLink>
         <nav
           aria-label="Main navigation"
-          class="flex items-center gap-4 whitespace-nowrap sm:gap-5"
+          class="flex items-center gap-2 whitespace-nowrap min-[380px]:gap-4 sm:gap-5"
         >
           <NuxtLink
             v-for="item in navigation"

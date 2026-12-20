@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<g transform="rotate(-9 115 119)">
+<path fill="#994e2c" d="M28 211Q32 163 66 124C54 95 59 65 79 46Q77 16 101 27Q132 19 152 37C180 18 192 55 171 64Q182 97 170 118Q210 155 205 218Z"/>
+<path fill="#d87939" d="M79 55C67 21 93 21 101 32C137 18 168 47 171 72Q176 78 173 87Q170 82 169 82C175 101 163 132 157 136Q187 165 186 201L38 211Q35 162 63 130L57 133L68 116Q51 93 63 73L56 77Q57 65 79 55Z"/>
+<path fill="#6a351f" d="M85 47q-5-23 13-11ZM155 45q23-19 20 4q-1 10-9 11Z"/>
+<path fill="#fac77e" d="M61 88Q67 70 88 78Q100 61 119 74Q143 70 154 94Q153 114 130 123Q169 153 161 199L53 208Q39 166 82 121Q61 112 61 88Z"/>
+<path fill="#f3a955" d="M72 69Q76 40 112 37L105 43Q135 34 145 59Q122 49 117 72L103 64Q92 66 86 76Q82 68 72 69Z"/>
+<g fill="#2c1e1a">
+ <ellipse cx="76" cy="69" rx="6" ry="7.5"/><ellipse cx="129" cy="66" rx="7" ry="8"/>
+ <path d="M87 81C87 74 112 74 111 80Q100 97 87 81Z"/>
+ <path d="M88 96Q100 101 116 93Q111 114 101 113Q94 112 88 96Z"/>
+</g>
+<path stroke="#392119" stroke-width="3" stroke-linecap="round" fill="none" d="M99 84v9q11 11 22-4M99 93q-10 10-18 0"/>
+<path fill="#fff5c3" d="M94 98l6-3 6 2-1 9-5 1-1-6-1 6-4-1Z"/>
+<g fill="#fff4d2"><circle cx="74" cy="67" r="2"/><circle cx="127" cy="63" r="2.3"/></g>
+<path stroke="#7b4026" stroke-width="3" stroke-linecap="round" fill="none" d="M65 87l-22-3m21 10-22 4m98-15 25-8m-22 16 25-1"/>
+<path fill="#9b4e2c" d="M49 138q-19 38 29 38l4-22ZM150 151l32-9q17 33-38 36Z"/>
+<path fill="#e89b4c" stroke="#542f25" stroke-width="4" d="M76 190l-8-51 9-11 60-7 12 11-2 60Z"/>
+<path fill="#ffcd81" d="M68 137q27-29 80-5l-4 9-75 7Z"/>
+<path fill="#593727" d="M67 137q40-20 82-6Q106 149 67 137"/>
+<path fill="#ffda94" d="M76 137q2-18 17-11 4-18 20 2 7-14 17 2l-14 7Z"/>
+<path fill="#62351f" d="M53 156q8-15 31-7l-4 4q15-1 4 7l4 4q-11 12-29 4ZM162 142q-13-7-32 4l4 3q-11 5-2 8l-1 5q16 4 31-7Z"/>
+</g>
+<path fill="none" stroke="#ffba7d" stroke-width="4" stroke-linecap="round" d="M180 20l10-15m2 28 17-10m-9 24 14-1"/>
+</svg>

@@ -166,7 +166,9 @@ section[id] {
   color: var(--ui-text-highlighted);
 }
 
-.article-body > :where(pre) {
+/* comark-code wraps each block in .ck to hold its Copy and Wrap buttons */
+.article-body > :where(.ck) > :where(pre),
+.article-body :where(.ct-panel > .ck > pre) {
   overflow-x: auto;
   padding: 1rem 1.25rem;
   border: 1px solid var(--ui-border);
@@ -175,6 +177,24 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
+}
+
+.article-body :where([data-tabs-code] > .ct-panel > .ck > pre) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  padding-inline: 0.875rem;
+}
+
+/* The buttons float over the block's top right corner: same surface as the block, inside its border */
+.article-body .ck {
+  --ck-surface: var(--ui-bg-muted);
+}
+
+@media (hover: hover) {
+  .article-body .ck > .ck-bar {
+    margin: 1px;
+    border-start-end-radius: calc(var(--ui-radius) * 3 - 1px);
+  }
 }
 
 /* Shiki writes the light theme inline and the dark one as --shiki-dark */
@@ -216,6 +236,51 @@ section[id] {
   display: none;
 }
 
+/* A live demo (app/pages/posts/[...slug].vue mounts it) is wider than the text column on a wide screen. The box has its
+   size before the demo loads, so the text under it stays where it is. */
+/* comark-ui's script collapses the tabs to the active panel once it runs. Until then the server's markup stacks every
+   panel, and the page below jumps up by their height. Draw the collapsed state from the first paint. */
+@media (scripting: enabled) {
+  .article-body .ct .ct-list {
+    display: flex;
+  }
+
+  .article-body .ct .ct-caption,
+  .article-body .ct .ct-panel[data-inactive] {
+    display: none;
+  }
+
+  .article-body .ct .ct-panel {
+    margin-top: var(--ct-gap, 0.75rem);
+  }
+}
+
+.live-demo {
+  display: grid;
+  min-height: 56rem;
+  margin-block: 2rem;
+}
+
+.live-demo > .live-fallback {
+  place-self: center;
+  width: min(100%, 27.5rem);
+  height: auto;
+  border-radius: calc(var(--ui-radius) * 2);
+}
+
+.live-demo:has(> :not(.live-fallback)) > .live-fallback {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .live-demo {
+    width: min(68rem, 100vw - 3rem);
+    height: 40rem;
+    min-height: 0;
+    margin-inline: calc(50% - min(34rem, 50vw - 1.5rem));
+  }
+}
+
 /* comark-details draws ::details. Same radius as code blocks; its own rules sit in a layer, so these win */
 .article-body .cdt {
   border-radius: calc(var(--ui-radius) * 3);
@@ -225,7 +290,7 @@ section[id] {
   border-radius: calc(var(--ui-radius) * 3);
 }
 
-.article-body .cdt-summary > span {
+.article-body .cdt-summary > span:not(.cdt-chevron) {
   display: flex;
   flex: 1;
   align-items: baseline;

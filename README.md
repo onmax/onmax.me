@@ -2,7 +2,7 @@
 
 Maxi García's site: the homepage, work, AI workflows, and the posts in `content/posts`. Nuxt 5 on Cloudflare Workers, with [ViteHub](https://vitehub.dev) for Content, Forms, Email and the Console.
 
-- **Posts** are Markdown in `content/posts`. `modules/posts` renders them with [Comark](https://comark.dev) and [Comark UI](https://comark-ui.onmax.me) at build time, so the Worker ships HTML and no parser. Every page is prerendered, OG images too.
+- **Posts** are Markdown in `content/posts`. `modules/posts` renders them with [Comark](https://comark.dev) and [Comark UI](https://comark-ui.onmax.me) at build time, so the Worker ships HTML and no parser. Posts and their OG images are prerendered.
 - **Editing** happens in the hosted [ViteHub Console](https://console.vitehub.dev). `server/content.ts` defines the `posts` collection, and a publish commits to `main`.
 - **Two forms**: the request form on `/ai-workflows` is `server/forms/workflow-review.ts`, and the contact form on the homepage is `server/forms/contact.ts`. Each message lands in the Console's Forms inbox and is mailed through the `EMAIL` binding in `wrangler.json`.
 
@@ -14,6 +14,12 @@ pnpm dev
 ```
 
 CI runs `pnpm lint` and `pnpm typecheck`.
+
+## Open source activity
+
+`/oss` and the GitHub profile chart at `/api/oss.svg` use the same 12 weeks of public GitHub and npm activity. The daily Open source activity workflow writes `oss.json` to the `oss-data` branch. The Worker caches it for an hour and starts with `server/oss-seed.json` before the first refresh.
+
+Run `node scripts/oss.mjs server/oss-seed.json` with an authenticated GitHub CLI to refresh the bundled snapshot. The collector uses the latest complete npm day in UTC. For monorepos, set the main package in `scripts/oss.mjs` when its name differs from the repository.
 
 ## Deploy
 

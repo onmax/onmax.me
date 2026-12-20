@@ -34,6 +34,26 @@ useHead({
   // Comark's runtimes for what the post uses, such as annotate's copy button and zoom
   script: post.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' }))
 })
+
+// A post component such as ::markshape-demo leaves a <div data-live="name"> around a picture. Its live version mounts
+// inside when the reader scrolls near it, in its own chunk, so only who gets there loads it.
+const live: Record<string, Component> = {
+  'markshape-demo': defineAsyncComponent(() => import('~/components/markshape/Demo.vue'))
+}
+const body = useTemplateRef('body')
+const mounts = shallowRef<{ to: HTMLElement, is: Component }[]>([])
+onMounted(() => {
+  const near = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue
+      const to = target as HTMLElement
+      near.unobserve(to)
+      mounts.value = [...mounts.value, { to, is: live[to.dataset.live!]! }]
+    }
+  }, { rootMargin: '200px 0px' })
+  body.value!.querySelectorAll('[data-live]').forEach(to => near.observe(to))
+  onBeforeUnmount(() => near.disconnect())
+})
 </script>
 
 <template>
@@ -54,10 +74,18 @@ useHead({
     </header>
 
     <div
+      ref="body"
       class="article-body enter mt-10"
       style="--i: 1"
       v-html="post.html"
     />
+    <Teleport
+      v-for="mount in mounts"
+      :key="mount.to.dataset.live"
+      :to="mount.to"
+    >
+      <component :is="mount.is" />
+    </Teleport>
 
     <NuxtLink
       to="/posts"

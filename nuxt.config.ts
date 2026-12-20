@@ -4,11 +4,13 @@ export default defineNuxtConfig({
   $development: { image: { provider: 'ipx' } },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  // Tiptap's node views (the editor in the markshape demo) hand over their content through the options API
   site: { url: 'https://onmax.me', name: 'Maxi García' },
   // Source lives in /app (pages, components, app.vue, etc.)
   srcDir: 'app/',
   routeRules: {
     '/': { prerender: true },
+    '/oss': { prerender: false },
     '/ai-workflows': { prerender: true },
     '/posts/**': { prerender: true },
     // content/guides, in English and Spanish, and their Markdown for the Ask AI menu

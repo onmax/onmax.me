@@ -14,7 +14,7 @@ export interface Post {
   publishedAt?: string
   // Shown under the title in the post's OG image; posts without one get the default OG design
   cover?: string
-  // Changes when the OG template or the cover does, see ogVersion below
+  // Changes when the OG template, avatar or cover does
   ogVersion: string
   html: string
   scripts: string[]
@@ -94,21 +94,22 @@ export async function renderPost(source: string, slug: string): Promise<Post> {
   }
 }
 
-// nuxt-og-image names each OG image after its props, and Cloudflare caches /_og/s/ for a year, so a new template
-// design or a replaced cover would keep serving the old image. The page passes this hash as the image's cacheKey,
-// which goes into the name.
-async function ogVersion(root: string, post: Post) {
-  const hash = createHash('sha256').update(await readFile(join(root, 'app/components/OgImage/Post.takumi.vue')))
-  if (post.cover) hash.update(await readFile(join(root, 'public', post.cover)))
-  return hash.digest('hex').slice(0, 12)
-}
-
 export async function renderPosts(dir: string): Promise<Post[]> {
   const root = join(dir, '../..')
   const files = (await readdir(dir)).filter(file => file.endsWith('.md'))
+  if (!files.length) return []
+
+  // Both card layouts show the avatar. Replacing it or a cover at the same path needs a new cached image URL.
+  const [template, avatar] = await Promise.all([
+    readFile(join(root, 'app/components/OgImage/Post.takumi.vue')),
+    readFile(join(root, 'public/me.webp'))
+  ])
+  const base = createHash('sha256').update(template).update(avatar)
   const posts = await Promise.all(files.map(async (file) => {
     const post = await renderPost(await readFile(join(dir, file), 'utf8'), file.slice(0, -3))
-    return { ...post, ogVersion: await ogVersion(root, post) }
+    const hash = base.copy()
+    if (post.cover) hash.update(await readFile(join(root, 'public', post.cover)))
+    return { ...post, ogVersion: hash.digest('hex').slice(0, 12) }
   }))
   return posts.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
 }

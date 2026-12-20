@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { addServerHandler, addServerTemplate, addTypeTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
-import { renderGuides, renderPosts } from './render.ts'
+import { isPage, renderGuides, renderPosts } from './render.ts'
 
 // Posts are Markdown in content/posts, rendered with Comark when the app builds and served as `#posts` to the
 // server routes. Guides in content/guides render the same way as `#guides`, each at /<file name> with its source
@@ -30,7 +30,7 @@ export default defineNuxtModule({
       }, { nitro: true, nuxt: true })
     }
 
-    for (const file of readdirSync(resolve('content/guides')).filter(file => file.endsWith('.md'))) {
+    for (const file of readdirSync(resolve('content/guides')).filter(isPage)) {
       addServerHandler({ route: `/${file}`, method: 'get', handler: resolve('server/guide-markdown') })
     }
   }

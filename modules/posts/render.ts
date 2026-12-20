@@ -7,6 +7,8 @@ import { parseMarkdown } from 'comark'
 import comarkUi from 'comark-ui/html'
 import { createLazyHighlighter } from 'comark-ui/shiki'
 
+export const isPage = (file: string) => !file.startsWith('.') && file.endsWith('.md')
+
 export interface Post {
   path: string
   title: string
@@ -96,7 +98,7 @@ export async function renderPost(source: string, slug: string): Promise<Post> {
 
 export async function renderPosts(dir: string): Promise<Post[]> {
   const root = join(dir, '../..')
-  const files = (await readdir(dir)).filter(file => file.endsWith('.md'))
+  const files = (await readdir(dir)).filter(isPage)
   if (!files.length) return []
 
   // Both card layouts show the avatar. Replacing it or a cover at the same path needs a new cached image URL.
@@ -127,7 +129,7 @@ export interface Guide {
 }
 
 export async function renderGuides(dir: string): Promise<Guide[]> {
-  const files = (await readdir(dir)).filter(file => file.endsWith('.md'))
+  const files = (await readdir(dir)).filter(isPage)
   return Promise.all(files.map(async (file) => {
     const source = await readFile(join(dir, file), 'utf8')
     const { title, frontmatter, body, scripts } = await render(source, `content/guides/${file}`)

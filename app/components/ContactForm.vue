@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
-import type { z } from 'zod'
+import type { z } from 'zod/mini'
 import { submitForm } from 'vite-hub/forms/client'
 import { FormHoneypot } from 'vite-hub/forms/vue'
-import { ContactSchema } from '~~/shared/contact'
+import { ContactSchema } from '~~/shared/forms'
 
 type Schema = z.output<typeof ContactSchema>
 

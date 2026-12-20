@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
 import { submitForm } from 'vite-hub/forms/client'
-import { z } from 'zod'
-import { WorkflowReviewSchema } from '~~/shared/workflow-review'
+import { z } from 'zod/mini'
+import { WorkflowReviewSchema } from '~~/shared/forms'
 
 // website is the honeypot that server/forms/workflow-review.ts drops: people leave it empty, bots fill it
-const schema = WorkflowReviewSchema.extend({ website: z.string().max(0).optional() })
+const schema = z.object({ ...WorkflowReviewSchema.shape, website: z.optional(z.string().check(z.maxLength(0))) })
 
 type Schema = z.output<typeof schema>
 

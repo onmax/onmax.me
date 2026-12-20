@@ -6,7 +6,10 @@ import type { Guide } from '~~/modules/posts/render'
 definePageMeta({ path: '/:guide(thailand|tailandia)' })
 
 const route = useRoute()
-const { data: guide } = await useFetch<Guide>(`/api/guides${route.path}`, { key: `guide-${route.path}` })
+const { data: guide } = await useFetch<Guide>(`/api/guides${route.path}`, {
+  key: `guide-${route.path}`,
+  pick: ['lang', 'title', 'path', 'description', 'scripts', 'html']
+})
 
 if (!guide.value) {
   throw createError({ statusCode: 404, statusMessage: 'Guide not found' })

@@ -66,6 +66,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <UForm
       :schema="ContactSchema"
       :state="state"
+      :validate-on-input-delay="0"
       class="mt-6 space-y-4"
       @error="onError"
       @submit="onSubmit"
@@ -104,6 +105,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         color="neutral"
         :loading="submitting"
         class="active:scale-[0.97] transition-transform"
+        @mousedown.left.prevent
       >
         Send
       </UButton>

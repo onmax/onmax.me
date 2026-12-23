@@ -6,13 +6,13 @@ publishedAt: 2024-06-15
 
 > This post is a continuation of the [Nimiq UI](/posts/the-evolution-of-nimiq-ui) post. If you haven't read it yet, I recommend you to do so before continuing.
 
-At Nimiq we have our own icon set to make the interface more consistent and have a unique style. It's a great thing.
+At Nimiq we have our own icon set to make the interface more consistent and have a unique style.
 
-But the process of using these icons was not as great as the icons themselves. In order to use a custom icon in a project, you had to go through a lot of steps: copy the icon as SVG, optimise it using the [svgomg online tool](https://jakearchibald.github.io/svgomg/), put it in the right folder with an appropriate name, wrap it in its own Vue component, change the colour to `currentColor` and then finally use it in your components.
+But the process of using these icons was not as great as the icons themselves. To use a custom icon in a project, you had to go through a lot of steps: copy the icon as SVG, optimise it using the [svgomg online tool](https://jakearchibald.github.io/svgomg/), put it in the right folder with an appropriate name, wrap it in its own Vue component, change the colour to `currentColor` and then finally use it in your components.
 
 This process was time-consuming and error-prone. I had so many problems. For example, in Safari you have to explicitly set the height or it won't display. Another example, it is that with Prismic you are forced to use an image and you cannot use a SVG. I was tired of that and wanted to make something that was easy to use.
 
-Creating an icon set that is both easy to maintain and easy to use can be challenging. At first I was intimidated by the complexity of the problem and also by the fact that I couldn't find a similar solution to use as a reference.
+At first I was intimidated by the complexity of the problem and also by the fact that I couldn't find a similar solution to use as a reference.
 
 I wanted a solution that was easy to use, quick to develop and easy to maintain. Like good nikers say: _"just do it"_, and so I did.
 
@@ -44,7 +44,7 @@ As you might be thinking, this solution was not very scalable or easy to use. To
 
 I realised that I was trying to solve the wrong problem. I was only addressing discoverability, but still was hard to use and a pain to develop with. It required many manual steps and was not easy to maintain.
 
-I had to think outside the box. And one day I had an epiphany.
+One day I had an epiphany.
 
 > Designers want to craft new icons.
 > Developers want to use them easily.
@@ -59,13 +59,13 @@ Investigating further, I found that @antfu himself relies on the `@iconify` libr
 
 ---
 
-`Iconify` is just a json file with all the icons and their metadata. But, this doesn't mean that the whole JSON file will be part of your final bundle. The library is smart enough to only include the icons on demand. This is great for performance. Apart from that, `Iconify` has a lot of [integrations](https://iconify.design/docs/icon-components) with different libraries like React, Vue, Svelte, Astro, etc. This means that you can use the icons in your project without any extra configuration. Just install the library and you are good to go.
+`Iconify` is just a json file with all the icons and their metadata. But, this doesn't mean that the whole JSON file will be part of your final bundle. The library is smart enough to only include the icons on demand. Apart from that, `Iconify` has a lot of [integrations](https://iconify.design/docs/icon-components) with different libraries like React, Vue, Svelte, Astro, etc. This means that you can use the icons in your project without any extra configuration. Just install the library and you are good to go.
 
 ---
 
 Luckily for me, I found that `Iconify` already had a function for importing from Figma called [`importFromFigma()`](https://iconify.design/docs/libraries/tools/import/figma/). Obviously someone smart had thought of my situation beforehand. Thank you very much [@cyberalien](https://github.com/cyberalien).
 
-This function is very easy to use and does all the heavy lifting for you. All you have to do is provide the Figma URL and your Figma API key, and it will fetch the `Frame` objects you choose and convert them to the `Iconify` format.
+You provide the Figma URL and your Figma API key, and it will fetch the `Frame` objects you choose and convert them to the `Iconify` format.
 
 In my case, I decided that the [Figma file with the icons](https://www.figma.com/file/iyfVJafk18HfrYLXukpf0n/Nimiq-Icons) would contain 4 top level `Frames`. One frame for each variant of the icon set: Normal Icons, Large Icons, Logos and Flags. This way we can organise the icons a bit better. The top level `Frames` that start with an underscore are ignored by the [script](https://github.com/onmax/nimiq-ui/blob/main/packages/nimiq-icons/src/client.ts#L18).
 
@@ -75,10 +75,6 @@ Then you can run custom functions. In my case, the `spinner` icon is processed b
 
 Once the script has finished processing the icons, it generates the `iconify` JSON file and publishes it to `npm` using [`exportJSONPackage`](https://iconify.design/docs/libraries/tools/export/json-package.html).
 
-This whole process has been automated using the [GitHub Action](https://github.com/onmax/nimiq-ui/blob/main/.github/workflows/icons.yml). But unlike my first attempt, the action simply executes a TypeScript script where all the magic happens. Much easier to maintain, understand and can be easily moved to another CI provider if needed.
+This whole process has been automated using the [GitHub Action](https://github.com/onmax/nimiq-ui/blob/main/.github/workflows/icons.yml). But unlike my first attempt, the action only runs a TypeScript script. Much easier to maintain, understand and can be easily moved to another CI provider if needed.
 
-You can explore all the icons in the [new Icons Explorer](https://nimiq.com/developers/build/ui/design/icons). For now, this icons set is not publicly available, but I am working on it. Stay tuned.
-
-If you have any questions or suggestions, feel free to reach out to me!
-
-Happy coding!
+You can explore all the icons in the [new Icons Explorer](https://nimiq.com/developers/build/ui/design/icons). For now, this icons set is not publicly available, but I am working on it.

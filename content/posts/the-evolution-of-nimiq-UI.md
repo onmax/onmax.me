@@ -16,7 +16,7 @@ However, I didn't want to start from scratch. I wanted to learn from our current
 
 > The core principles of the library are simplicity and [composability](https://en.wikipedia.org/wiki/Composability).
 
-I wanted to make it stupidly simple. A class should only do one thing. The key here is that you get the power from combining classes.
+I wanted to make it stupidly simple. A class should only do one thing. You combine classes to get the rest.
 
 This is the same philosophy that [Tailwind CSS](https://tailwindcss.com/) and [Vue](https://vuejs.org/) follow, and I love it. It allows developers to build complex interfaces with simple building blocks.
 
@@ -31,9 +31,7 @@ But under the hood, I use a few little tricks to make this component simple and 
 1. I use the `arrow` class for both elements and automatically change the orientation of the arrow depending on the `href` attribute.
 2. I use the `::after` pseudo-element to add the arrow icon as a background image with a mask.
 
-As you can see, these components are simple in themselves. They only focus on one thing, but the great thing about composability is that we can combine these little utilities to make something more complex.
-
-This is the power of composability.
+As you can see, these components are simple in themselves. They only focus on one thing, and we can combine these little utilities to make something more complex.
 
 ---
 
@@ -71,5 +69,3 @@ A fun little easter egg is that Chat GPT made me a story with different typograp
 If you want to know more about the library, you can check the [GitHub repository](https://github.com/onmax/nimiq-ui/tree/main/packages/nimiq-css). Any feedback is welcome.
 
 > I also wrote about my adventure in building the [Nimiq Icons](/posts/nimiq-icons) library, which is a continuation of this post. I suggest you read it to get the full picture.
-
-Happy coding!

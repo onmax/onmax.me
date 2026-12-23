@@ -4,62 +4,52 @@ description: 'Key takeaways from Alexander Lichter talk at Vue.js Amsterdam 2025
 publishedAt: 2025-01-15
 ---
 
-Vue 3's Composition API has become the go-to for building modern components—but that doesn't mean every composable is good by default. At **Vue.js Amsterdam 2025**, [Alexander Lichter](https://lichter.io) shared what makes composables clean, predictable, and reusable.
+These are my notes from [Alexander Lichter](https://lichter.io)'s talk at Vue.js Amsterdam 2025, ["The Composable Handbook: Stop Writing Bad Composables"](https://github.com/TheAlexLichter/talk-composables-vue-ams-25/tree/main).
 
-> Follow [@TheAlexLichter](https://github.com/TheAlexLichter) for more Vue insight. Check out the [DejaVue podcast](https://dejavue.fm/)
-
-This post summarizes the key takeaways from his talk: ["**The Composable Handbook: Stop Writing Bad Composables**"](https://github.com/TheAlexLichter/talk-composables-vue-ams-25/tree/main).
-
----
+> Follow [@TheAlexLichter](https://github.com/TheAlexLichter) for more Vue, or listen to his [DejaVue podcast](https://dejavue.fm/).
 
 ## Why Composables?
 
 The Options API still works, but the Composition API gives you:
 
-- **Future-proof design** (e.g., upcoming [Vapor](https://github.com/vuejs/rfcs/discussions/472))
-- **Stronger TypeScript support**
-- **Cleaner code-sharing** (hooks, watchers, and reactive state in one place)
-- **Better separation of concerns**
-- **A more "JavaScript-like" structure**
+- A design ready for what comes next, such as [Vapor](https://github.com/vuejs/rfcs/discussions/472)
+- Stronger TypeScript support
+- Easier code sharing (hooks, watchers, and reactive state in one place)
+- Better separation of concerns
+- A more "JavaScript-like" structure
 
-Downside: without patterns, Composition API can be harder to get right.
-
----
+The downside is that without patterns it can be harder to get right.
 
 ## What *is* a Composable?
 
-> "A composable is a function that uses Vue's Composition API to encapsulate and reuse **stateful** logic."
+> "A composable is a function that uses Vue's Composition API to encapsulate and reuse stateful logic."
 
 ### A function is a composable if it:
-- Uses **another composable**
-- Uses **lifecycle hooks** (`onMounted`, `onUnmounted`, etc.)
-- Uses the **Reactivity API** (`ref`, `reactive`, `computed`)
-- Uses **dependency injection** (`provide` / `inject`)
+- Uses another composable
+- Uses lifecycle hooks (`onMounted`, `onUnmounted`, etc.)
+- Uses the Reactivity API (`ref`, `reactive`, `computed`)
+- Uses dependency injection (`provide` / `inject`)
 
-If none of those apply, it's probably just a plain old utility function.
-
----
+If none of those apply, it's probably a plain utility function.
 
 ## Organizing Your Composables
 
 Think like a vanilla JS dev:
 
-- **Colocate** logic by concern or feature
-- **Encapsulate** logic in functions
-- **Compose** those into more complex behavior
-- Build **layers of abstraction**
+- Colocate logic by concern or feature
+- Encapsulate logic in functions
+- Compose those into more complex behavior
+- Build layers of abstraction
 
-Even **inline composables** (functions declared inside components) are fine when scoped properly.
-
----
+Inline composables (functions declared inside components) are fine too when scoped properly.
 
 ## 5 Rules for Better Composables
 
 ### 1. Don't Reinvent the Wheel
-Use [VueUse](https://vueuse.org/)—it has over 200 proven composables.
+Use [VueUse](https://vueuse.org/). It has over 200 composables.
 
 ### 2. Don't Make Composables Async
-You can `await` them in your component, but **not inside another composable**. Otherwise, you risk losing lifecycle context.
+You can `await` them in your component, but not inside another composable. Otherwise, you risk losing lifecycle context.
 
 ### 3. Don't Call Them in the Wrong Place
 Composables must be called at the top level of:
@@ -95,10 +85,7 @@ Use this (Nuxt example):
 const user = useState(() => null)
 ```
 
-## Next Steps
+## Read more
 
-- Read [Vue's Composition API Guide](https://vuejs.org/guide/extras/composition-api-faq.html)
-- Explore [VueUse](https://vueuse.org/)
-- Try extracting a composable from one of your components today
-
-Good composables are predictable, reusable, and often boring—and that's a good thing.
+- [Vue's Composition API FAQ](https://vuejs.org/guide/extras/composition-api-faq.html)
+- [VueUse](https://vueuse.org/)

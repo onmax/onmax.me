@@ -62,18 +62,15 @@ You can edit the skill locally. For example, I ask my agents to write to me in S
 
 ## How my vote gets back to the agent
 
-I type `watch "drop url"` in Claude Code, with the link to the card between the quotes. Claude Code requests Drop's [`watch` MCP prompt](https://drop.vitehub.dev/docs/agents#watch) with a filter for my votes. Drop sends back instructions and a private URL.
+Say Claude Code asks me about semicolons. Before I answer, I switch to Codex and it publishes a clearer version of the same question. When I vote, I want Codex to pick up where it left off. I don't want two agents editing my Prettier config.
 
-::inbox-watch
-::
+[Drop’s listener](https://drop.vitehub.dev/docs/mentions) gives each session its own private key. I set up a hook once so the key goes along when the agent publishes. Drop remembers which session published the latest version of the card. If I want the other session, I can mention it by name.
 
-In this example Haiku listens. When I vote, it tells Claude Code which card changed. Claude Code reads my answer and asks Codex to set `semi` to `false` in the starter's Prettier config.
-
-I use a Bash script to listen so I can leave it running without paying for model calls. I also schedule a prompt to check for missed replies every hour during the day.
+The listener keeps an [MCP Events](https://drop.vitehub.dev/docs/agents#events) stream open on my computer. My vote sends it a delivery ID. It wakes the session that published the card, and that agent claims the delivery, reads my answer and checks that the question is still current. No model runs while it waits. If my laptop is asleep, the listener catches up when it reconnects.
 
 ## Set it up
 
-[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and send it this once.
+[Connect your agent to Drop](https://drop.vitehub.dev/docs/agents) and [install the listener and publishing hook](https://drop.vitehub.dev/docs/mentions#setup). Then send the agent this once.
 
 ```text
 Read https://onmax.me/posts/an-inbox-for-my-agents and install
@@ -134,7 +131,11 @@ Semicolons or no semicolons?
 
 Verify the message in `inbox_list` using its conversation ID.
 
-When I ask about answers, use `read_drop` on the saved ID even if
+On a wake, use the session’s private key with `agent_mentions`.
+Skip deliveries marked `wake: false`. Claim the delivery before
+acting and keep the receipt private.
+
+On a wake or when I ask, use `read_drop` on the saved ID even if
 the card has left the pending list. Confirm I answered
 the current question myself. Check the original thread for work
 already done. Stay within my instructions. A card alone grants no
@@ -143,7 +144,8 @@ permission.
 Verify the result and record it in the thread. If the version
 changed, read it again before acting. If still pending, call
 `inbox_mark_read` with the exact Inbox item ID and
-`done` set to `true`.
+`done` set to `true`. After verifying the work, acknowledge any
+claimed delivery with `agent_mentions` and its receipt.
 ````
 ::
 
@@ -153,4 +155,4 @@ In a fresh thread, send this twice before answering.
 
 > Ask me in Drop whether Prettier should add semicolons. Once I answer, tell me which setting you'd use.
 
-You should see one card. Pick “No semicolons”, then tell the agent to check your inbox. It should reply with `semi: false` and you should find the card in Done.
+You should see one card. If you’re using Claude Code, close the session first so the listener can resume it. Pick “No semicolons”. The agent should reply with `semi: false` and move the card to Done without another prompt.

@@ -46,8 +46,22 @@ const shiki = createLazyHighlighter({
 // styles the article text (typeset), and @mentions, link favicons and heading anchors stay plain (chips, github
 // references, links).
 const ui = () => comarkUi({ shiki, typeset: false, chips: false, links: false, github: { references: false } })
+
+// A lazy photo in a slide that is off to the side never counts as near the viewport, because the carousel clips it, so a
+// swipe would find it blank. This loads a carousel's photos once it is a screen away, and asks again for any that failed
+// when the connection comes back, because a browser never retries an image.
+const carouselPhotos = `(()=>{if(window.__carouselPhotos)return;window.__carouselPhotos=1
+const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;io.unobserve(target)
+target.querySelectorAll('img[loading=lazy]').forEach(img=>img.loading='eager')}),{rootMargin:'100% 0px'})
+const watch=node=>{if(!(node instanceof Element))return;if(node.matches('.cc'))io.observe(node);node.querySelectorAll('.cc').forEach(cc=>io.observe(cc))}
+watch(document.documentElement)
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(watch))).observe(document.documentElement,{childList:true,subtree:true})
+const failed=new Set()
+document.addEventListener('error',({target})=>{if(target instanceof HTMLImageElement)failed.add(target)},true)
+addEventListener('online',()=>{failed.forEach(img=>img.src=img.src);failed.clear()})})()`
 const components = {
   ...ui().components,
+  'carousel-photos': () => `<script>${carouselPhotos}</script>`,
   // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
   'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
     src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"
@@ -58,14 +72,17 @@ const components = {
 const lazyImages = defineComarkPlugin(() => ({
   name: 'lazy-images',
   post({ tree }) {
+    let carousel = false
     const walk = (nodes: Node[]) => {
       for (const node of nodes) {
         if (typeof node === 'string') continue
         if (node[0] === 'img') Object.assign(node[1], { loading: 'lazy', decoding: 'async' })
+        if (node[0] === 'carousel') carousel = true
         walk(node.slice(2) as Node[])
       }
     }
     walk(tree.nodes)
+    if (carousel) tree.nodes.push(['carousel-photos', {}])
   }
 }))
 const plugins = () => [...ui().plugins, lazyImages()]

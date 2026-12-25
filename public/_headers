@@ -1,19 +1,20 @@
-# A repeat visit paints from the browser cache and checks for a newer file in the background, so a replaced file shows one view late.
+# A repeat visit within a day paints from the browser cache and asks for nothing, so a replaced file can show up to a day late.
+# No stale-while-revalidate: Safari then downloads the whole file again on every view, where it otherwise gets a 304.
 # No `/*` rule here: Nitro would stop adding its own rules to this file.
 /images/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /images/thailand/og.jpg
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 /w1248/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /w1000/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /logos/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /audio/*
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /posts/drop-inbox.mp4
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400
 /posts/drop-inbox.webp
-  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
+  Cache-Control: public, max-age=86400

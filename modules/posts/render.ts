@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { renderHtmlFromDocument } from '@comark/html'
-import { parseMarkdown } from 'comark'
+import { defineComarkPlugin, parseMarkdown } from 'comark'
+import type { Node } from 'comark'
 import comarkUi from 'comark-ui/html'
 import { createLazyHighlighter } from 'comark-ui/shiki'
 
@@ -52,7 +53,22 @@ const components = {
     src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"
     alt="A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks."></div>`
 }
-const plugins = () => ui().plugins
+
+// Photos load as the reader scrolls near them. Carousel slides keep their ratio from the carousel's CSS, so nothing shifts.
+const lazyImages = defineComarkPlugin(() => ({
+  name: 'lazy-images',
+  post({ tree }) {
+    const walk = (nodes: Node[]) => {
+      for (const node of nodes) {
+        if (typeof node === 'string') continue
+        if (node[0] === 'img') Object.assign(node[1], { loading: 'lazy', decoding: 'async' })
+        walk(node.slice(2) as Node[])
+      }
+    }
+    walk(tree.nodes)
+  }
+}))
+const plugins = () => [...ui().plugins, lazyImages()]
 
 // Comark's runtimes (zoom, carousel, annotate's copy button) come inline as <script> tags, which v-html never runs.
 // They're pulled out here and the page adds them to its head; each one starts once per page and ignores a second run.

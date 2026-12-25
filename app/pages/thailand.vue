@@ -53,7 +53,7 @@ useHead({
   ],
   // Comark's runtimes for the guide's galleries and folded sections
   script: [
-    ...guide.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' as const })),
+    ...guide.value.scripts.map(innerHTML => ({ innerHTML, tagPosition: 'bodyClose' as const })),
     ...guide.value.runtimes.map(src => ({ key: src, src, async: true, tagPosition: 'bodyClose' as const }))
   ]
 })

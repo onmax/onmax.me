@@ -22,7 +22,10 @@ export interface Post {
   // Changes when the OG template, avatar or cover does
   ogVersion: string
   html: string
+  // Runtimes the page runs inline, before it paints
   scripts: string[]
+  // The motion layer's code as rendered; modules/posts/index.ts writes it to a file and serves its URL in its place
+  runtimes: string[]
 }
 
 // Shiki loads only the grammars the posts' fences use; a fence in another language stays plain.
@@ -61,12 +64,16 @@ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(
 const failed=new Set()
 document.addEventListener('error',({target})=>{if(target instanceof HTMLImageElement)failed.add(target)},true)
 addEventListener('online',()=>{failed.forEach(img=>img.src=img.src);failed.clear()})})()`
-const { media, ...blocks } = ui().components
+const { 'motion-runtime': motion, media, ...blocks } = ui().components
 const components = {
   ...blocks,
   'carousel-photos': () => `<script>${carouselPhotos}</script>`,
   // A player's metadata request is answered with the whole file by Cloudflare's cache, so an unplayed video downloads in full.
   'media': (...args: Parameters<NonNullable<typeof media>>) => String(media!(...args)).replace(' preload="metadata"', ' preload="none"'),
+  // The motion layer (press feedback, disclosure, tooltips) acts on the whole page and nothing waits for it, so it
+  // becomes a file shared by every page. The blocks' runtimes set the attributes their styles need for the first paint,
+  // so those stay inline.
+  'motion-runtime': (...args: Parameters<NonNullable<typeof motion>>) => String(motion!(...args)).replace('<script>', '<script data-file>'),
   // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
   'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
     src="${demoPicture}" width="440" height="495" loading="lazy"
@@ -127,11 +134,12 @@ const withVariants = (html: string, variants: Variants) =>
 // They're pulled out here and the page adds them to its head; each one starts once per page and ignores a second run.
 const splitScripts = (html: string) => {
   const scripts: string[] = []
-  const body = html.replace(/<script>([\s\S]*?)<\/script>/g, (_, code: string) => {
-    scripts.push(code)
+  const runtimes: string[] = []
+  const body = html.replace(/<script( data-file)?>([\s\S]*?)<\/script>/g, (_, file: string | undefined, code: string) => {
+    (file ? runtimes : scripts).push(code)
     return ''
   })
-  return { body, scripts }
+  return { body, scripts, runtimes }
 }
 
 const date = (value: unknown) =>
@@ -151,7 +159,7 @@ async function render(source: string, file: string, images?: Images) {
 }
 
 export async function renderPost(source: string, slug: string, images?: Images): Promise<Post> {
-  const { title, frontmatter: { description, publishedAt, cover }, body, scripts } = await render(source, `content/posts/${slug}.md`, images)
+  const { title, frontmatter: { description, publishedAt, cover }, body, scripts, runtimes } = await render(source, `content/posts/${slug}.md`, images)
   return {
     // Nuxt Content lowercased paths, so old links such as /posts/the-evolution-of-nimiq-ui keep working
     path: `/posts/${slug.toLowerCase()}`,
@@ -161,7 +169,8 @@ export async function renderPost(source: string, slug: string, images?: Images):
     cover: typeof cover === 'string' ? cover : undefined,
     ogVersion: '',
     html: body,
-    scripts
+    scripts,
+    runtimes
   }
 }
 
@@ -196,13 +205,14 @@ export interface Guide {
   markdown: string
   html: string
   scripts: string[]
+  runtimes: string[]
 }
 
 export async function renderGuides(dir: string): Promise<Guide[]> {
   const files = (await readdir(dir)).filter(isPage)
   return Promise.all(files.map(async (file) => {
     const source = await readFile(join(dir, file), 'utf8')
-    const { title, frontmatter, body, scripts } = await render(source, `content/guides/${file}`)
+    const { title, frontmatter, body, scripts, runtimes } = await render(source, `content/guides/${file}`)
     const { description, lang } = frontmatter as Partial<Guide>
     if (!description || !lang) throw new Error(`content/guides/${file} needs a description and lang in its frontmatter.`)
     return {
@@ -212,7 +222,8 @@ export async function renderGuides(dir: string): Promise<Guide[]> {
       description,
       markdown: `# ${title}\n\n${source.replace(/^---\n[\s\S]*?\n---\n/, '').trim()}\n`,
       html: body,
-      scripts
+      scripts,
+      runtimes
     }
   }))
 }

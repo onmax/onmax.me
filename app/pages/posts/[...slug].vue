@@ -33,7 +33,7 @@ useHead({
   link: [{ rel: 'canonical', href: canonical }],
   // Comark's runtimes for what the post uses, such as annotate's copy button and zoom, then the motion layer's file
   script: [
-    ...post.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' as const })),
+    ...post.value.scripts.map(innerHTML => ({ innerHTML, tagPosition: 'bodyClose' as const })),
     ...post.value.runtimes.map(src => ({ key: src, src, async: true, tagPosition: 'bodyClose' as const }))
   ]
 })

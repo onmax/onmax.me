@@ -10,7 +10,8 @@ const navigation = [
   { label: 'Contact', to: '/#contact', class: 'hidden sm:inline' }
 ]
 
-const greetingTime = { mode: 'uncontrolled', duration: 2.2 } as const
+const greetingDone = ref(false)
+const greetingTime = computed(() => ({ mode: 'uncontrolled', duration: 2.2, playing: !greetingDone.value }) as const)
 
 useHead({
   meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
@@ -54,6 +55,7 @@ useSeoMeta({
             reduced-motion="user"
             :aria-label="greeting"
             class="inline-block align-middle text-[1.15em]"
+            @complete="greetingDone = true"
           />
         </NuxtLink>
         <nav

@@ -18,8 +18,7 @@ const snapshot = z.object({
 let latest = snapshot.parse(initial)
 let expires = 0
 
-export async function getActivity() {
-  if (Date.now() < expires) return latest
+async function refresh() {
   try {
     const response = await fetch('https://raw.githubusercontent.com/onmax/onmax.me/oss-data/oss.json', {
       signal: AbortSignal.timeout(3000)
@@ -31,5 +30,17 @@ export async function getActivity() {
     console.warn(`Using OSS data through ${latest.end}`, error)
   }
   expires = Date.now() + 3600000
+}
+
+// A new Worker waits for the data. Once it has some, the hourly refresh finishes after the reply. Requests never await
+// each other's fetch, because one that is cut off would leave the rest waiting. The prerender has no waitUntil and waits.
+export async function getActivity(event: { req: Request & { waitUntil?: (promise: Promise<unknown>) => void } }) {
+  if (Date.now() < expires) return latest
+  if (expires && event.req.waitUntil) {
+    expires = Date.now() + 3600000
+    event.req.waitUntil(refresh())
+  } else {
+    await refresh()
+  }
   return latest
 }

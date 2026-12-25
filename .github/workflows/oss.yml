@@ -24,7 +24,13 @@ jobs:
       - name: Collect public weekly counts
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/oss.mjs "$RUNNER_TEMP/oss.json"
+        run: |
+          if git fetch --depth=1 origin refs/heads/oss-data; then
+            git show FETCH_HEAD:oss.json > "$RUNNER_TEMP/previous.json"
+          else
+            cp server/oss-seed.json "$RUNNER_TEMP/previous.json"
+          fi
+          node scripts/oss.mjs "$RUNNER_TEMP/oss.json" "$RUNNER_TEMP/previous.json"
       - name: Publish the snapshot separately from the site
         run: |
           if git ls-remote --exit-code origin refs/heads/oss-data; then

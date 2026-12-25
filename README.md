@@ -17,7 +17,7 @@ CI runs `pnpm lint` and `pnpm typecheck`.
 
 ## Open source activity
 
-`/oss` and the GitHub profile chart at `/api/oss.svg` use the same 12 weeks of public GitHub and npm activity. The daily Open source activity workflow writes `oss.json` to the `oss-data` branch. `/oss` is prerendered with the data of the last build, and the page asks `/api/oss` after it loads and shows that answer when it is newer. The Worker caches it for an hour and starts with `server/oss-seed.json` before the first refresh.
+`/oss` and the GitHub profile chart at `/api/oss.svg` use the same 12 weeks of public GitHub and npm activity. The daily Open source activity workflow writes `oss.json` to the `oss-data` branch. GitHub does not tell the workflow when another repository was starred, so it compares star counts with the last snapshot and dates new stars on the day it runs. `/oss` is prerendered with the data of the last build, and the page asks `/api/oss` after it loads and shows that answer when it is newer. The Worker caches it for an hour and starts with `server/oss-seed.json` before the first refresh.
 
 Run `node scripts/oss.mjs server/oss-seed.json` with an authenticated GitHub CLI to refresh the bundled snapshot. The collector uses the latest complete npm day in UTC. For monorepos, set the main package in `scripts/oss.mjs` when its name differs from the repository.
 

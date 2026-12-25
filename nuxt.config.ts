@@ -24,19 +24,7 @@ export default defineNuxtConfig({
   // The vitehub host also sets Nitro's preset (cloudflare-module), so nitro.preset stays unset
   nitro: {
     // posts/<slug>.html, so Cloudflare serves /posts/<slug> without a trailing-slash redirect, as before
-    prerender: { crawlLinks: true, autoSubfolderIndex: false, ignore: ['/hire'] },
-    // Workers have no import.meta.url, and Nitro 3 no longer replaces it as Nitro 2 did. tegaki's font module calls
-    // new URL('./caveat.ttf', import.meta.url) when it loads, so every page that the Worker renders failed with a 500.
-    // Only tegaki gets the fixed URL: a global nitro.replace also rewrites import.meta.url inside other packages' strings.
-    rolldownConfig: {
-      plugins: [{
-        name: 'tegaki-import-meta-url',
-        transform: {
-          filter: { id: /[\\/]tegaki[\\/]/, code: 'import.meta.url' },
-          handler: code => ({ code: code.replaceAll('import.meta.url', JSON.stringify('file:///_entry.js')), map: null })
-        }
-      }]
-    }
+    prerender: { crawlLinks: true, autoSubfolderIndex: false, ignore: ['/hire'] }
   },
   eslint: {
     config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } }

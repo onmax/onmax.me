@@ -11,20 +11,28 @@ useHead({ link: [{ rel: 'canonical', href: 'https://onmax.me/oss' }] })
 const { data } = await useFetch('/api/oss')
 if (!data.value) throw createError({ statusCode: 503, statusMessage: 'Open source activity unavailable' })
 
-const { end, totals, projects } = data.value
-const period = dates(end)
+// The page is prerendered, so the visitor first sees the snapshot from the last deploy. A newer one replaces it after load.
+onMounted(async () => {
+  const latest = await $fetch<NonNullable<typeof data.value>>('/api/oss').catch(() => data.value!)
+  if (latest.end > data.value!.end) data.value = latest
+})
+
+const totals = computed(() => data.value!.totals)
+const projects = computed(() => data.value!.projects)
+const period = computed(() => dates(data.value!.end))
 const owners: Record<string, string> = {
   '': 'All accounts', 'onmax': 'onmax', 'vite-hub': 'ViteHub', 'words-with-agents': 'Words with Agents', 'handfast-studio': 'Handfast Studio'
 }
 const modes = { main: 'Main packages', existing: 'Existing only', all: 'All packages' } as const
 const owner = ref('')
 const mode = ref<Mode>('main')
-const project = ref<Project>()
+const selected = ref<string>()
+const project = computed(() => projects.value.find(p => p.key === selected.value))
 const heading = useTemplateRef('heading')
 let lastRow: HTMLElement | null = null
 
 function select(item?: Project) {
-  project.value = item
+  selected.value = item?.key
   if (item) {
     if (document.activeElement instanceof HTMLElement) lastRow = document.activeElement
     heading.value?.focus({ preventScroll: true })
@@ -34,8 +42,8 @@ function select(item?: Project) {
   }
 }
 
-const repos = computed(() => projects.filter(p => !owner.value || p.key.startsWith(`${owner.value}/`)))
-const repoCount = computed(() => owner.value ? totals[owner.value] : sum(Object.values(totals)))
+const repos = computed(() => projects.value.filter(p => !owner.value || p.key.startsWith(`${owner.value}/`)))
+const repoCount = computed(() => owner.value ? totals.value[owner.value] : sum(Object.values(totals.value)))
 const metrics = computed(() => activity(project.value ? [project.value] : repos.value, mode.value))
 const chart = computed(() => [
   { label: 'npm downloads', icon: 'i-lucide-download', color: 'text-[#366ea6] dark:text-[#80b3e4]', data: metrics.value.downloads },

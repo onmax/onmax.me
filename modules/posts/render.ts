@@ -59,9 +59,12 @@ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(
 const failed=new Set()
 document.addEventListener('error',({target})=>{if(target instanceof HTMLImageElement)failed.add(target)},true)
 addEventListener('online',()=>{failed.forEach(img=>img.src=img.src);failed.clear()})})()`
+const { media, ...blocks } = ui().components
 const components = {
-  ...ui().components,
+  ...blocks,
   'carousel-photos': () => `<script>${carouselPhotos}</script>`,
+  // A player's metadata request is answered with the whole file by Cloudflare's cache, so an unplayed video downloads in full.
+  'media': (...args: Parameters<NonNullable<typeof media>>) => String(media!(...args)).replace(' preload="metadata"', ' preload="none"'),
   // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
   'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
     src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"

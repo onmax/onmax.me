@@ -4,9 +4,11 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { renderHtmlFromDocument } from '@comark/html'
 import { defineComarkPlugin, parseMarkdown } from 'comark'
-import type { Node } from 'comark'
+import type { ComarkPlugin, Node } from 'comark'
 import comarkUi from 'comark-ui/html'
 import { createLazyHighlighter } from 'comark-ui/shiki'
+import { demoPicture, smaller, widths } from './images.ts'
+import type { Images } from './images.ts'
 
 export const isPage = (file: string) => !file.startsWith('.') && file.endsWith('.md')
 
@@ -64,7 +66,7 @@ const components = {
   'carousel-photos': () => `<script>${carouselPhotos}</script>`,
   // The post page mounts app/components/markshape/Demo.vue here. The picture is what shows until then, and without JavaScript.
   'markshape-demo': () => `<div class="live-demo" data-live="markshape-demo"><img class="live-fallback"
-    src="/images/posts/markshape-trail-card.webp" width="440" height="495" loading="lazy"
+    src="${demoPicture}" width="440" height="495" loading="lazy"
     alt="A trail card for Marmot Ridge Loop at sunset over a mountain lake. A Markdown list becomes three columns with icons: a 9 km alpine loop, a 640 m rocky climb and bold summit marmots. The quote “Hide your trail mix.” appears in handwriting beside a marmot holding a bag of snacks."></div>`
 }
 
@@ -85,7 +87,38 @@ const lazyImages = defineComarkPlugin(() => ({
     if (carousel) tree.nodes.push(['carousel-photos', {}])
   }
 }))
-const plugins = () => [...ui().plugins, lazyImages()]
+
+// Pictures get a smaller copy, and zoom keeps opening the original (see ./images.ts). A Comark plugin finds each picture
+// and makes its copy. The pictures are in the HTML by the time they get their attributes, since the ::screenshot
+// component draws its own <img>.
+// A picture shown in two places keeps the larger copy, so neither draws it soft.
+type Variants = Map<string, { width: number, attrs: string }>
+const smallerImages = (images: Images, variants: Variants): ComarkPlugin => ({
+  name: 'smaller-images',
+  async post({ tree }) {
+    const walk = async (nodes: Node[], width: number) => {
+      for (const node of nodes) {
+        if (typeof node === 'string') continue
+        const demo = node[0] === 'markshape-demo'
+        const src = demo ? demoPicture : node[0] === 'img' || node[0] === 'screenshot' ? node[1].src as string : undefined
+        const size = demo ? widths.demo : width
+        const small = src && await smaller(src, images, size)
+        if (small && size > (variants.get(src)?.width ?? 0)) {
+          variants.set(src, { width: size, attrs: `src="${small}"${demo ? '' : ` data-zoom-src="${src}"`}` })
+        }
+        await walk(node.slice(2) as Node[], node[0] === 'compare' ? widths.compare : width)
+      }
+    }
+    await walk(tree.nodes, widths.column)
+  }
+})
+const plugins = (images?: Images, variants?: Variants) => [
+  ...ui().plugins,
+  lazyImages(),
+  ...(images ? [smallerImages(images, variants!)] : [])
+]
+const withVariants = (html: string, variants: Variants) =>
+  html.replace(/<img\b[^>]*>/g, tag => tag.replace(/ src="([^"]+)"/, (match, src: string) => variants.has(src) ? ` ${variants.get(src)!.attrs}` : match))
 
 // Comark's runtimes (zoom, carousel, annotate's copy button) come inline as <script> tags, which v-html never runs.
 // They're pulled out here and the page adds them to its head; each one starts once per page and ignores a second run.
@@ -102,18 +135,20 @@ const date = (value: unknown) =>
   value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'string' ? value : undefined
 
 // `file` names the source in errors, such as content/posts/nimiq-icons.md
-async function render(source: string, file: string) {
-  const document = await parseMarkdown(source, { plugins: plugins() })
+async function render(source: string, file: string, images?: Images) {
+  const variants: Variants = new Map()
+  const document = await parseMarkdown(source, { plugins: plugins(images, variants) })
   const frontmatter = document.frontmatter as Record<string, unknown>
   const { title } = frontmatter
   if (typeof title !== 'string') throw new Error(`${file} needs a title in its frontmatter.`)
   const issues = (document.meta as { issues?: string[] }).issues ?? []
   if (issues.length) throw new Error(`${file}:\n${issues.join('\n')}`)
-  return { title, frontmatter, ...splitScripts(await renderHtmlFromDocument(document, { components })) }
+  const html = withVariants(await renderHtmlFromDocument(document, { components }), variants)
+  return { title, frontmatter, ...splitScripts(html) }
 }
 
-export async function renderPost(source: string, slug: string): Promise<Post> {
-  const { title, frontmatter: { description, publishedAt, cover }, body, scripts } = await render(source, `content/posts/${slug}.md`)
+export async function renderPost(source: string, slug: string, images?: Images): Promise<Post> {
+  const { title, frontmatter: { description, publishedAt, cover }, body, scripts } = await render(source, `content/posts/${slug}.md`, images)
   return {
     // Nuxt Content lowercased paths, so old links such as /posts/the-evolution-of-nimiq-ui keep working
     path: `/posts/${slug.toLowerCase()}`,
@@ -127,7 +162,8 @@ export async function renderPost(source: string, slug: string): Promise<Post> {
   }
 }
 
-export async function renderPosts(dir: string): Promise<Post[]> {
+// `out` is where the smaller copies of the posts' pictures go
+export async function renderPosts(dir: string, out: string): Promise<Post[]> {
   const root = join(dir, '../..')
   const files = (await readdir(dir)).filter(isPage)
   if (!files.length) return []
@@ -139,7 +175,7 @@ export async function renderPosts(dir: string): Promise<Post[]> {
   ])
   const base = createHash('sha256').update(template).update(avatar)
   const posts = await Promise.all(files.map(async (file) => {
-    const post = await renderPost(await readFile(join(dir, file), 'utf8'), file.slice(0, -3))
+    const post = await renderPost(await readFile(join(dir, file), 'utf8'), file.slice(0, -3), { source: join(root, 'public'), out })
     const hash = base.copy()
     if (post.cover) hash.update(await readFile(join(root, 'public', post.cover)))
     return { ...post, ogVersion: hash.digest('hex').slice(0, 12) }

@@ -7,14 +7,14 @@ text { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace
 .ink { fill:var(--ink); }
 .muted { fill:var(--muted); }
 
-.motion-float { animation: work-float 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.motion-float-delayed { animation: work-float 6.5s ease-in-out .55s infinite; transform-box: fill-box; transform-origin: center; }
-.motion-dash { animation: work-dash 4s linear infinite; }
-.motion-pulse { animation: work-pulse 3.5s ease-in-out infinite; }
-.motion-orbit { animation: work-orbit 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+.motion-float { animation: work-float 5.5s ease-in-out 3 forwards; transform-box: fill-box; transform-origin: center; }
+.motion-float-delayed { animation: work-float 6.5s ease-in-out .55s 3 forwards; transform-box: fill-box; transform-origin: center; }
+.motion-dash { animation: work-dash 4s linear 3 forwards; }
+.motion-pulse { animation: work-pulse 3.5s ease-in-out 3 forwards; }
+.motion-orbit { animation: work-orbit 24s linear 1 forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes work-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes work-dash { to { stroke-dashoffset: -42; } }
-@keyframes work-pulse { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+@keyframes work-dash { to { stroke-dashoffset: var(--dash, -40); } }
+@keyframes work-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
 @keyframes work-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .motion-float, .motion-float-delayed, .motion-dash, .motion-pulse, .motion-orbit { animation: none !important; } }
 </style>
@@ -31,7 +31,7 @@ text { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace
   <path d="M155 157 1025 92l42 214-871 68Z" fill="var(--panel)" stroke="var(--line)" stroke-width="3"/>
   <path d="m193 182 808-60M206 222l808-60M218 262l808-60M231 301l807-60" class="line" opacity=".7"/>
   <path d="M203 288C323 212 376 256 472 185s166 83 265-6 159 30 264-43" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/>
-  <path d="M935 133c52-24 74-32 105-40" fill="none" class="motion-dash" stroke="var(--accent2)" stroke-width="12" stroke-dasharray="18 16" stroke-linecap="round"/>
+  <path d="M935 133c52-24 74-32 105-40" fill="none" class="motion-dash" style="--dash:-34" stroke="var(--accent2)" stroke-width="12" stroke-dasharray="18 16" stroke-linecap="round"/>
   <circle cx="203" cy="288" r="10" fill="var(--accent)"/><circle cx="472" cy="185" r="10" fill="var(--accent)"/><circle cx="737" cy="179" r="10" fill="var(--accent)"/><circle cx="1001" cy="93" r="10" fill="var(--accent2)"/>
   <text x="196" y="145" font-size="18" class="muted">DEMAND SIGNAL</text>
 </g>

@@ -1,3 +1,5 @@
+@layer theme, base, kit, comark, components, utilities;
+@import "@vite-hub/kit/styles/tokens.css" layer(theme);
 @import "tailwindcss";
 @import "@nuxt/ui";
 

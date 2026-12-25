@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TegakiRenderer } from 'tegaki/vue'
 import caveat from 'tegaki/fonts/caveat'
+import { greeting } from '#shared/greeting'
 
 const navigation = [
   { label: 'AI workflows', to: '/ai-workflows' },
@@ -9,7 +10,6 @@ const navigation = [
   { label: 'Contact', to: '/#contact', class: 'hidden sm:inline' }
 ]
 
-const greeting = 'Hola, I am Maxi!'
 const greetingTime = { mode: 'uncontrolled', duration: 2.2 } as const
 
 useHead({
@@ -52,7 +52,7 @@ useSeoMeta({
             :text="greeting"
             :time="greetingTime"
             reduced-motion="user"
-            aria-label="Hola, I am Maxi!"
+            :aria-label="greeting"
             class="inline-block align-middle text-[1.15em]"
           />
         </NuxtLink>

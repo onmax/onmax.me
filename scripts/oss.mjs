@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 
 const owners = ['onmax', 'vite-hub', 'words-with-agents', 'handfast-studio']
@@ -13,23 +13,32 @@ function github(query, variables) {
   return JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${query}`, ...args])).data
 }
 
-const stars = `stargazers(first: 100, after: $after, orderBy: {field: STARRED_AT, direction: DESC}) {
-  edges { starredAt }
-  pageInfo { hasNextPage endCursor }
-}`
+// GitHub shows an Actions token how many stars other repositories have, but not when they came. So the daily job passes the
+// last snapshot and dates the stars added since then today. Without a snapshot, a personal login reads the real dates.
+const [, , output, previousFile] = process.argv
+const previous = previousFile && new Map(JSON.parse(readFileSync(previousFile, 'utf8')).projects.map(repo => [repo.key, repo]))
+const today = new Date().toISOString().slice(0, 10)
 
-function weeklyStars(owner, name, page) {
-  const counts = Array(12).fill(0)
+function countedDates(total, last = { total: 0, starDates: [] }, date) {
+  const added = total - last.total
+  return added < 0 ? last.starDates.slice(0, added) : [...last.starDates, ...Array(added).fill(date)]
+}
+
+function githubDates(owner, name) {
+  const dates = []
+  let after
   while (true) {
-    for (const { starredAt } of page.edges) {
-      const week = Math.floor((Date.parse(starredAt) - start) / (7 * day))
-      if (week < 0) return counts
-      if (week < 12) counts[week]++
-    }
-    if (!page.pageInfo.hasNextPage) return counts
-    page = github(`query ($owner: String!, $name: String!, $after: String) {
-      repository(owner: $owner, name: $name) { ${stars} }
-    }`, { owner, name, after: page.pageInfo.endCursor }).repository.stargazers
+    const { edges, pageInfo } = github(`query ($owner: String!, $name: String!, $after: String) {
+      repository(owner: $owner, name: $name) {
+        stargazers(first: 100, after: $after, orderBy: {field: STARRED_AT, direction: DESC}) {
+          edges { starredAt }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }`, { owner, name, after }).repository.stargazers
+    dates.unshift(...edges.map(edge => edge.starredAt.slice(0, 10)).reverse())
+    if (!pageInfo.hasNextPage || Date.parse(dates[0]) < start) return dates
+    after = pageInfo.endCursor
   }
 }
 
@@ -39,18 +48,25 @@ for (const owner of owners) {
   let cursor
   totals[owner] = 0
   do {
-    const { nodes, pageInfo } = github(`query ($owner: String!, $cursor: String, $after: String) {
+    const { nodes, pageInfo } = github(`query ($owner: String!, $cursor: String) {
       repositoryOwner(login: $owner) {
         repositories(first: 50, after: $cursor, privacy: PUBLIC, isFork: false, ownerAffiliations: [OWNER]) {
-          nodes { name stargazerCount ${stars} }
+          nodes { name stargazerCount }
           pageInfo { hasNextPage endCursor }
         }
       }
     }`, { owner, cursor }).repositoryOwner.repositories
     totals[owner] += nodes.length
-    for (const { name, stargazerCount, stargazers } of nodes) {
+    for (const { name, stargazerCount: total } of nodes) {
       const key = `${owner}/${name}`
-      repos.set(key, { key, total: stargazerCount, stars: weeklyStars(owner, name, stargazers), packages: {} })
+      const dates = previous ? countedDates(total, previous.get(key), today) : total ? githubDates(owner, name) : []
+      const starDates = dates.filter(date => Date.parse(date) >= start)
+      const stars = Array(12).fill(0)
+      for (const date of starDates) {
+        const week = Math.floor((Date.parse(date) - start) / (7 * day))
+        if (week < 12) stars[week]++
+      }
+      repos.set(key, { key, total, stars, starDates, packages: {} })
     }
     cursor = pageInfo.hasNextPage && pageInfo.endCursor
   } while (cursor)
@@ -112,4 +128,4 @@ for (const repo of projects) {
   if (repo.main && !repo.packages[repo.main]) throw new Error(`Choose a main package for ${repo.key}`)
 }
 console.log(end, totals, projects.length, 'projects with stars or packages')
-writeFileSync(process.argv[2], JSON.stringify({ end, totals, projects }) + '\n')
+writeFileSync(output, JSON.stringify({ end, totals, projects }) + '\n')

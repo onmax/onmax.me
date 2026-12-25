@@ -26,6 +26,13 @@ export default defineNuxtConfig({
     // posts/<slug>.html, so Cloudflare serves /posts/<slug> without a trailing-slash redirect, as before
     prerender: { crawlLinks: true, autoSubfolderIndex: false, ignore: ['/hire'] }
   },
+  hooks: {
+    // The editor demo loads when a reader scrolls to it on /posts/markshape, so the other pages should not prefetch its chunks
+    'build:manifest': (manifest) => {
+      const demo = manifest['components/markshape/Demo.vue']!
+      for (const id of ['components/markshape/Demo.vue', ...demo.css!, ...demo.dynamicImports!]) manifest[id]!.prefetch = false
+    }
+  },
   eslint: {
     config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } }
   },

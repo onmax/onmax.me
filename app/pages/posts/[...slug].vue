@@ -36,9 +36,10 @@ useHead({
 })
 
 // A post component such as ::markshape-demo leaves a <div data-live="name"> around a picture. Its live version mounts
-// inside when the reader scrolls near it, in its own chunk, so only who gets there loads it.
+// inside when the reader scrolls near it, in its own chunk, so only who gets there loads it. If the chunk or its styles
+// fail to load, the picture stays.
 const live: Record<string, Component> = {
-  'markshape-demo': defineAsyncComponent(() => import('~/components/markshape/Demo.vue'))
+  'markshape-demo': defineAsyncComponent(() => importWithStyles(() => import('~/components/markshape/Demo.vue')))
 }
 const body = useTemplateRef('body')
 const mounts = shallowRef<{ to: HTMLElement, is: Component }[]>([])

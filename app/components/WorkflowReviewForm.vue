@@ -26,7 +26,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   submitted.value = false
   submitError.value = ''
 
-  const [error] = await submitForm('workflow-review', event.data)
+  const [error] = await submitForm('workflow-review', event.data, { signal: AbortSignal.timeout(15000) })
   submitting.value = false
   if (error) {
     submitError.value = 'I could not send this request. Please email me at hello@onmax.me.'

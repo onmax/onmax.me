@@ -26,10 +26,10 @@ function cacheControl(path) {
 
 const files = dir => readdirSync(new URL(`../public/${dir}/`, import.meta.url), { recursive: true }).filter(file => extname(file)).map(file => `/${dir}/${file}`)
 
-test('images, logos, audio and the post video are served from cache while a newer copy is checked in the background', () => {
+test('images, logos, audio and the post video are served from cache for a day, without the stale-while-revalidate that makes Safari download them again', () => {
   const media = [...files('images'), ...files('logos'), ...files('audio'), '/posts/drop-inbox.mp4', '/posts/drop-inbox.webp', '/w1248/images/posts/beaf-hero-after.webp', '/w1000/images/posts/beaf-hero-after.webp'].filter(p => p !== '/images/thailand/og.jpg')
   assert.ok(media.length > 80)
-  for (const path of media) assert.equal(cacheControl(path), 'public, max-age=0, stale-while-revalidate=31536000', path)
+  for (const path of media) assert.equal(cacheControl(path), 'public, max-age=86400', path)
 })
 
 test('pages, payloads, text files, social images and Nitro rules keep their headers', () => {

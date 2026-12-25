@@ -3,7 +3,7 @@ import { activity, bars, dates, number } from '#shared/oss'
 import { getActivity } from '../oss'
 
 export default defineEventHandler(async (event) => {
-  const { projects, end } = await getActivity()
+  const { projects, end } = await getActivity(event)
   const { downloads, stars, total } = activity(projects)
   const { current, ticks } = dates(end)
   const { theme, size } = getQuery(event)

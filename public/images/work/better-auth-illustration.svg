@@ -7,14 +7,14 @@ text { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace
 .ink { fill:var(--ink); }
 .muted { fill:var(--muted); }
 
-.motion-float { animation: work-float 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.motion-float-delayed { animation: work-float 6.5s ease-in-out .55s infinite; transform-box: fill-box; transform-origin: center; }
-.motion-dash { animation: work-dash 4s linear infinite; }
-.motion-pulse { animation: work-pulse 3.5s ease-in-out infinite; }
-.motion-orbit { animation: work-orbit 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+.motion-float { animation: work-float 5.5s ease-in-out 3 forwards; transform-box: fill-box; transform-origin: center; }
+.motion-float-delayed { animation: work-float 6.5s ease-in-out .55s 3 forwards; transform-box: fill-box; transform-origin: center; }
+.motion-dash { animation: work-dash 4s linear 3 forwards; }
+.motion-pulse { animation: work-pulse 3.5s ease-in-out 3 forwards; }
+.motion-orbit { animation: work-orbit 24s linear 1 forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes work-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes work-dash { to { stroke-dashoffset: -42; } }
-@keyframes work-pulse { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+@keyframes work-dash { to { stroke-dashoffset: var(--dash, -40); } }
+@keyframes work-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
 @keyframes work-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .motion-float, .motion-float-delayed, .motion-dash, .motion-pulse, .motion-orbit { animation: none !important; } }
 </style>

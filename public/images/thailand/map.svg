@@ -6,12 +6,12 @@ text { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace
 .line { fill:none; stroke:var(--line); stroke-width:2; }
 .ink { fill:var(--ink); }
 .muted { fill:var(--muted); }
-.motion-float { animation: work-float 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.motion-dash { animation: work-dash 4s linear infinite; }
-.motion-pulse { animation: work-pulse 3.5s ease-in-out infinite; }
+.motion-float { animation: work-float 5.5s ease-in-out 3 forwards; transform-box: fill-box; transform-origin: center; }
+.motion-dash { animation: work-dash 4s linear 3 forwards; }
+.motion-pulse { animation: work-pulse 3.5s ease-in-out 3 forwards; }
 @keyframes work-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes work-dash { to { stroke-dashoffset: -32; } }
-@keyframes work-pulse { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+@keyframes work-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
 @media (prefers-reduced-motion: reduce) { .motion-float, .motion-dash, .motion-pulse { animation: none !important; } }
 </style>
 <defs>

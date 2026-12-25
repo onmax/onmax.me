@@ -31,8 +31,11 @@ defineOgImage('Post', {
 
 useHead({
   link: [{ rel: 'canonical', href: canonical }],
-  // Comark's runtimes for what the post uses, such as annotate's copy button and zoom
-  script: post.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' }))
+  // Comark's runtimes for what the post uses, such as annotate's copy button and zoom, then the motion layer's file
+  script: [
+    ...post.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' as const })),
+    ...post.value.runtimes.map(src => ({ key: src, src, async: true, tagPosition: 'bodyClose' as const }))
+  ]
 })
 
 // A post component such as ::markshape-demo leaves a <div data-live="name"> around a picture. Its live version mounts

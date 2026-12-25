@@ -8,7 +8,7 @@ definePageMeta({ path: '/:guide(thailand|tailandia)' })
 const route = useRoute()
 const { data: guide } = await useFetch<Guide>(`/api/guides${route.path}`, {
   key: `guide-${route.path}`,
-  pick: ['lang', 'title', 'path', 'description', 'scripts', 'html']
+  pick: ['lang', 'title', 'path', 'description', 'scripts', 'runtimes', 'html']
 })
 
 if (!guide.value) {
@@ -52,7 +52,10 @@ useHead({
     { rel: 'alternate', type: 'text/markdown', href: `https://onmax.me${path}.md` }
   ],
   // Comark's runtimes for the guide's galleries and folded sections
-  script: guide.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' }))
+  script: [
+    ...guide.value.scripts.map((innerHTML, index) => ({ key: `comark-${index}`, innerHTML, tagPosition: 'bodyClose' as const })),
+    ...guide.value.runtimes.map(src => ({ key: src, src, async: true, tagPosition: 'bodyClose' as const }))
+  ]
 })
 </script>
 

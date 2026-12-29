@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { data: posts } = await useFetch('/api/posts', { key: 'posts' })
-
 const title = 'Writing — Maxi García'
 const description = 'Notes on Nuxt, frontend architecture, open source, and developer tooling.'
 
@@ -31,31 +29,9 @@ useHead({
       </p>
     </header>
 
-    <ul
+    <PostList
       class="enter mt-8"
       style="--i: 1"
-    >
-      <li
-        v-for="post in posts"
-        :key="post.path"
-      >
-        <NuxtLink
-          :to="post.path"
-          class="row block py-3 text-sm"
-        >
-          <span class="flex items-baseline justify-between gap-6">
-            <span class="font-medium text-highlighted">{{ post.title }}</span>
-            <time
-              v-if="post.publishedAt"
-              class="shrink-0 tabular-nums text-dimmed"
-            >{{ formatDate(post.publishedAt) }}</time>
-          </span>
-          <span
-            v-if="post.description"
-            class="mt-1 block text-muted"
-          >{{ post.description }}</span>
-        </NuxtLink>
-      </li>
-    </ul>
+    />
   </div>
 </template>

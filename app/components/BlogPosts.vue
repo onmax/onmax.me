@@ -1,10 +1,3 @@
-<script setup lang="ts">
-const { data: posts } = await useFetch('/api/posts', {
-  key: 'recent-posts',
-  transform: posts => posts.slice(0, 3)
-})
-</script>
-
 <template>
   <section
     id="writing"
@@ -15,27 +8,11 @@ const { data: posts } = await useFetch('/api/posts', {
       Writing
     </h2>
 
-    <ul>
-      <li
-        v-for="post in posts"
-        :key="post.path"
-      >
-        <NuxtLink
-          :to="post.path"
-          class="row flex items-baseline justify-between gap-6 py-2.5 text-sm"
-        >
-          <span class="truncate font-medium text-highlighted">{{ post.title }}</span>
-          <time
-            v-if="post.publishedAt"
-            class="shrink-0 tabular-nums text-dimmed"
-          >{{ formatDate(post.publishedAt) }}</time>
-        </NuxtLink>
-      </li>
-    </ul>
+    <PostList recent />
 
     <NuxtLink
       to="/posts"
-      class="link mt-5 inline-block text-sm"
+      class="link mt-2 inline-flex min-h-11 items-center text-sm"
     >
       All writing
     </NuxtLink>
